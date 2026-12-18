@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página no encontrada · GeomatiX</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 100'%3E%3Cpath fill='%232138CE' d='M0 0H17L25 38L33 0H50L34 50L50 100H33L25 62L17 100H0L16 50Z'/%3E%3C/svg%3E">
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  try {
+    var t = localStorage.getItem('geomatix-tema');
+    if (t === 'claro' || t === 'oscuro') { raiz.setAttribute('data-tema', t); }
+  } catch (e) { /* sin almacenamiento: se sigue al sistema */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
+<link rel="stylesheet" href="/tokens.css?v=cac424c9">
+<link rel="stylesheet" href="/estilos.css?v=8d589143">
+</head>
+<body class="pagina-404">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <a class="marca" href="/" aria-label="GeomatiX, ir al portafolio">GEOMATI<span>X</span></a>
+  <div class="cabecera__acciones">
+    <button class="tema" type="button" aria-pressed="false" aria-label="Modo oscuro">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="campo portada portada--404" aria-labelledby="titulo-404">
+    <div class="portada__texto">
+      <h1 class="lema" id="titulo-404">Esta página no está aquí.</h1>
+      <p class="linea">La dirección cambió o no existe. Vuelve al portafolio o mira las piezas.</p>
+      <div class="acciones">
+        <a class="boton" href="/">Volver al portafolio</a>
+        <a class="enlace-fila" href="/piezas.html">Ver las piezas</a>
+        <a class="enlace-fila" href="https://geomatix7.github.io/edicion/">Portafolio de edición</a>
+      </div>
+      <p class="firma">Lo que no se ve, se mide.</p>
+    </div>
+    <figure class="portada__datos">
+      <img class="portada__puntos" src="/assets/colombia-puntos.svg" width="726" height="1000"
+           alt="Colombia dibujada con 827 puntos; el tamaño de cada punto es la altitud del terreno.">
+    </figure>
+  </section>
+</main>
+
+<script>
+/* Botón de modo: alterna data-tema="claro|oscuro" en <html> y lo guarda con la clave geomatix-tema.
+   El estado de aria-pressed dice si el modo oscuro está encendido (el del sistema, si no se ha elegido). */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.querySelector('.tema');
+  if (!boton) { return; }
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function actual() {
+    var t = raiz.getAttribute('data-tema');
+    if (t === 'claro' || t === 'oscuro') { return t; }
+    return sistema && sistema.matches ? 'oscuro' : 'claro';
+  }
+  function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
+  boton.addEventListener('click', function () {
+    var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.setAttribute('data-tema', nuevo);
+    try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+    pintar();
+  });
+  if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
+  pintar();
+})();
+</script>
+</body>
+</html>

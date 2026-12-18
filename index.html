@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhon Quevedo · GeomatiX · Mapeo terrenos, negocios y procesos</title>
+<meta name="description" content="Portafolio de Jhon Quevedo (GeomatiX), estudiante de Ingeniería Geomática en Univalle: mapas, páginas para negocios y automatizaciones con IA. Escríbeme por WhatsApp.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Jhon Quevedo · GeomatiX · Mapeo terrenos, negocios y procesos">
+<meta property="og:description" content="Mapas, páginas para negocios y automatizaciones con IA. Mira el trabajo real, por área.">
+<meta property="og:url" content="https://geomatix7.github.io/">
+<meta property="og:image" content="https://geomatix7.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://geomatix7.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 100'%3E%3Cpath fill='%232138CE' d='M0 0H17L25 38L33 0H50L34 50L50 100H33L25 62L17 100H0L16 50Z'/%3E%3C/svg%3E">
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  try {
+    var t = localStorage.getItem('geomatix-tema');
+    if (t === 'claro' || t === 'oscuro') { raiz.setAttribute('data-tema', t); }
+  } catch (e) { /* sin almacenamiento: se sigue al sistema */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
+<link rel="stylesheet" href="tokens.css?v=cac424c9">
+<link rel="stylesheet" href="estilos.css?v=8d589143">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+
+<svg class="solo-lectores" width="1" height="1" aria-hidden="true" focusable="false">
+  <symbol id="sim-terrenos" viewBox="0 0 36 24"><circle cx="7" cy="12" r="3"/><circle cx="18" cy="12" r="4.5"/><circle cx="30" cy="12" r="6"/></symbol>
+  <symbol id="sim-negocios" viewBox="0 0 36 24"><rect x="5" y="4" width="26" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="sim-procesos" viewBox="0 0 36 24"><path d="M6 19L18 6L30 19" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="3.2"/><circle cx="18" cy="6" r="3.2"/><circle cx="30" cy="19" r="3.2"/></symbol>
+</svg>
+
+<header class="cabecera" id="inicio">
+  <a class="marca" href="#inicio" aria-current="page" aria-label="GeomatiX, portafolio (página actual)">GEOMATI<span>X</span></a>
+  <div class="cabecera__acciones">
+    <button class="tema" type="button" aria-pressed="false" aria-label="Modo oscuro">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="boton boton--cab" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme<span class="solo-lectores"> por WhatsApp</span></a>
+  </div>
+  <nav class="nav" aria-label="Secciones del sitio">
+    <a href="#trabajo">Trabajo</a>
+    <a href="piezas.html">Piezas</a>
+    <a href="#ofertas">Ofertas</a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="cv.html">Hoja de vida</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  
+  <section class="campo portada" aria-labelledby="titulo-portada" data-pgstyl3-recurso="oscuro-con-neon">
+    <div class="portada__texto">
+      <h1 class="lema" id="titulo-portada">Mapeo <a href="#terrenos">terrenos</a>, <a href="#negocios">negocios</a> y <a href="#procesos">procesos</a>.</h1>
+      <p class="linea">Soy Jhon Quevedo, estudiante de Ingeniería Geomática en Univalle. Hago mapas, webs y automatizaciones con IA.</p>
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a>
+        <a class="enlace-fila" href="cv.html">Ver mi hoja de vida</a>
+      </div>
+    </div>
+    <figure class="portada__datos">
+      <img class="portada__puntos" src="assets/colombia-puntos.svg" width="726" height="1000" fetchpriority="high"
+           alt="Colombia dibujada con 827 puntos; el tamaño de cada punto es la altitud del terreno.">
+      <figcaption>Colombia en 827 puntos: cada uno es una celda de altitud y su tamaño es la altura (SRTM/Terrarium).</figcaption>
+    </figure>
+  </section>
+
+  
+  <div class="contenedor">
+  <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
+    <div class="trabajo__intro">
+      <h2 class="titular" id="trabajo-titulo">Trabajo real, por área</h2>
+      <div>
+        <p>Cada pieza viene con su fuente. Si un área no te interesa, apágala.</p>
+        <p><a class="enlace-fila" href="piezas.html">Ver las 10 piezas</a></p>
+      </div>
+    </div>
+
+    <div class="filtro">
+      <fieldset>
+        <legend class="solo-lectores">Áreas de trabajo: enciende o apaga</legend>
+        <div class="chips">
+          <label class="chip">
+            <input type="checkbox" id="capa-terrenos" checked>
+            <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><svg class="sim chip__sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg><span>Terrenos</span></span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" id="capa-negocios" checked>
+            <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><svg class="sim chip__sim" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg><span>Negocios</span></span>
+          </label>
+          <label class="chip">
+            <input type="checkbox" id="capa-procesos" checked>
+            <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><svg class="sim chip__sim" aria-hidden="true" focusable="false"><use href="#sim-procesos"/></svg><span>Procesos</span></span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <p class="vacio" role="status"><strong>No hay ningún área encendida.</strong> Enciende Terrenos, Negocios o Procesos para ver su trabajo.</p>
+
+    
+    <section class="grupo" id="terrenos" data-capa="terrenos" aria-labelledby="g-terrenos">
+      <header class="grupo__cab">
+        <svg class="sim sim--g" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg>
+        <div>
+          <h3 class="grupo__titulo" id="g-terrenos">Terrenos</h3>
+          <p class="grupo__sub">Mapas, SIG y análisis espacial</p>
+        </div>
+      </header>
+      <div class="fichas" data-pgstyl3-recurso="rejilla-bento">
+
+        <article class="est est--ancha est--g7" id="est-t1" data-bloque="mapa-g7">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/img/mapa-error-digitalizacion.jpg" target="_blank" rel="noopener" aria-label="Abrir el mapa del error de digitalización a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/img/mapa-error-digitalizacion.jpg" width="1600" height="1132" loading="lazy"
+                     alt="Mapa en ArcGIS Pro de una zona de Trujillo, Valle del Cauca: ortofoto con las construcciones digitalizadas en rojo, los predios en amarillo y el área de trabajo en cian, con localización general, escala 1:4.000, leyenda y el cálculo del error.">
+              </a>
+            </div>
+            <figcaption class="credito">Elaboración propia, 2026. Imagen: ortofoto de Trujillo.</figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Trujillo, Valle del Cauca</p>
+            <h4 class="est__titulo">Error de digitalización de construcciones</h4>
+            <p>Se digitalizaron 278&nbsp;construcciones de una zona de Trujillo sobre la ortofoto y se comparó su área con la de 265&nbsp;predios. El mapa calcula el error: área real de los predios menos área medida de las construcciones.</p>
+            <dl class="datos">
+              <div><dt>Resultado del mapa</dt><dd>Real (predios): 69.559,50&nbsp;m². Medida (digitalizada): 24.683,37&nbsp;m². Error relativo: 64,5&nbsp;%</dd></div>
+              <div><dt>Sistema de referencia</dt><dd>MAGNA-SIRGAS Colombia Oeste · EPSG:3115</dd></div>
+            </dl>
+            <a class="abrir" href="assets/img/mapa-error-digitalizacion.jpg" target="_blank" rel="noopener">Abrir el mapa a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <details class="ficha-tecnica">
+              <summary>Ficha técnica</summary>
+              <dl class="datos">
+                <div><dt>Programa</dt><dd>ArcGIS Pro, mapa a 1:4.000</dd></div>
+                <div><dt>Fuentes</dt><dd>Capa Predios_SOLO_Trujillo; digitalización propia sobre la ortofoto de Trujillo; límites municipales: CVC</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <article class="est" id="est-a1">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="piezas.html#a1" aria-label="Ver la pieza A1 en las piezas">
+                <img src="assets/piezas/a1-1-m.jpg" width="495" height="640" loading="lazy" decoding="async"
+                     alt="Mapa de aptitud para el cultivo de zanahoria en el Valle del Cauca, calculado con seis criterios.">
+              </a>
+            </div>
+            <figcaption class="credito">Elaboración propia, 2023</figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A1 · Valle del Cauca</p>
+            <h4 class="est__titulo">Aptitud de cuatro cultivos</h4>
+            <p>Mapas de aptitud de zanahoria, papa, cebolla y tomate con seis criterios.</p>
+            <a class="abrir" href="piezas.html#a1">Ver en las piezas<span class="solo-lectores">: aptitud de cuatro cultivos</span></a>
+          </div>
+        </article>
+
+        <article class="est" id="est-t2">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy"
+                   alt="Portada del vídeo «¿Por qué tiembla en Chaparral?»: mapa con los epicentros de magnitud 4,1 o más cerca de Chaparral, Tolima, y la cifra 280.">
+            </div>
+            <figcaption class="credito">Portada · GeomatiX</figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Vídeo · Chaparral, Tolima</p>
+            <h4 class="est__titulo">¿Por qué tiembla en Chaparral?</h4>
+            <p>Vídeo de GeomatiX sobre los sismos de Chaparral (Tolima), con el boletín del SGC y los epicentros del USGS sobre el mapa.</p>
+            <dl class="datos">
+              <div><dt>Cifra</dt><dd>Al menos 280&nbsp;sismos de M&nbsp;≥&nbsp;2,0</dd></div>
+            </dl>
+            <details class="ficha-tecnica">
+              <summary>Ficha técnica</summary>
+              <dl class="datos">
+                <div><dt>Fuentes</dt><dd>SGC, boletín del 22-sep-2026; USGS, epicentros M&nbsp;≥&nbsp;4,1 del 21 y 22-sep</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <details class="mas">
+          <summary>Ver más trabajos de Terrenos (4)</summary>
+          <div class="fichas">
+
+            <article class="est" id="est-t3">
+              <figure class="est__fig">
+                <div class="est__ventana">
+                  <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy"
+                       alt="Portada del vídeo «El mar se está comiendo a Colombia»: dos imágenes de satélite de Isla Salamanca, 1985 y 2026, con la línea de costa nueva en rojo.">
+                </div>
+                <figcaption class="credito">Portada · GeomatiX</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo · Isla Salamanca</p>
+                <h4 class="est__titulo">El mar se está comiendo a Colombia</h4>
+                <p>Vídeo de GeomatiX sobre la erosión costera en el Caribe: Isla Salamanca en 1985 y en 2026, imagen contra imagen.</p>
+                <dl class="datos">
+                  <div><dt>Cifra</dt><dd>Hasta 20&nbsp;m por año (máximo local, 2009-2019)</dd></div>
+                </dl>
+                <details class="ficha-tecnica">
+                  <summary>Ficha técnica</summary>
+                  <dl class="datos">
+                    <div><dt>Fuente</dt><dd>Landsat / USGS</dd></div>
+                  </dl>
+                </details>
+              </div>
+            </article>
+
+            <article class="est" id="est-t4">
+              <figure class="est__fig">
+                <div class="est__ventana">
+                  <img src="assets/img/carrusel-oro.jpg" width="720" height="900" loading="lazy"
+                       alt="Primera lámina del carrusel «El oro que se ve desde el espacio»: imagen de satélite del Río Quito, Chocó, con el cauce y la minería a la vista entre nubes.">
+                </div>
+                <figcaption class="credito">Lámina 1 de 8 · GeomatiX</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Carrusel · Río Quito, Chocó</p>
+                <h4 class="est__titulo">El oro que se ve desde el espacio</h4>
+                <p>Carrusel de 8 láminas de GeomatiX con una imagen de satélite del Río Quito, en el Chocó.</p>
+                <dl class="datos">
+                  <div><dt>Fecha de la imagen</dt><dd>22-oct-2026</dd></div>
+                </dl>
+                <details class="ficha-tecnica">
+                  <summary>Ficha técnica</summary>
+                  <dl class="datos">
+                    <div><dt>Fuente</dt><dd>Contains modified Copernicus Sentinel data 2026</dd></div>
+                  </dl>
+                </details>
+              </div>
+            </article>
+
+            <article class="est" id="est-t5">
+              <figure class="est__fig">
+                <div class="est__ventana">
+                  <img src="assets/img/video-facsat2.jpg" width="960" height="540" loading="lazy"
+                       alt="Miniatura del vídeo «FACSAT-2, la historia completa, 2007 a 2025»: el título sobre el Sol y un dibujo del satélite.">
+                </div>
+                <figcaption class="credito">Miniatura · GeomatiX. Imagen del Sol: NASA/SDO (SVS 14683).</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo · En órbita</p>
+                <h4 class="est__titulo">FACSAT-2, la historia completa</h4>
+                <p>Vídeo de GeomatiX sobre el satélite colombiano FACSAT-2, de 2007 a 2025.</p>
+                <dl class="datos">
+                  <div><dt>Cifra</dt><dd>2,5&nbsp;años en órbita, no casi 4</dd></div>
+                </dl>
+                <details class="ficha-tecnica">
+                  <summary>Ficha técnica</summary>
+                  <dl class="datos">
+                    <div><dt>Fuente</dt><dd>Celestrak; Universidad Nacional (preprint)</dd></div>
+                  </dl>
+                </details>
+              </div>
+            </article>
+
+            <article class="est" id="est-t6">
+              <figure class="est__fig">
+                <div class="est__ventana">
+                  <img src="assets/img/video-centro.jpg" width="960" height="540" loading="lazy"
+                       alt="Miniatura del vídeo «3 centros, 1 obelisco»: foto de un obelisco y una recta con tres puntos, A, B y C, a 4, 29 y 88 kilómetros.">
+                </div>
+                <figcaption class="credito">Miniatura · GeomatiX</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo</p>
+                <h4 class="est__titulo">3 centros, 1 obelisco</h4>
+                <p>Vídeo de GeomatiX sobre tres «centros»: obelisco, centroide y polo (A, B y C en la miniatura).</p>
+                <dl class="datos">
+                  <div><dt>En la miniatura</dt><dd>4, 29 y 88&nbsp;km</dd></div>
+                </dl>
+              </div>
+            </article>
+
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    
+    <section class="grupo" id="negocios" data-capa="negocios" aria-labelledby="g-negocios">
+      <header class="grupo__cab">
+        <svg class="sim sim--g" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg>
+        <div>
+          <h3 class="grupo__titulo" id="g-negocios">Negocios</h3>
+          <p class="grupo__sub">Landings, Google Maps y contenido</p>
+        </div>
+      </header>
+      <div class="fichas">
+
+        <article class="est est--ancha est--texto" id="est-n1">
+          <div class="est__texto">
+            <p class="est__rotulo">Demo en Cali</p>
+            <h4 class="est__titulo">Tu negocio en el mapa</h4>
+            <p>Generador de páginas para negocios locales: a partir de un archivo con los datos del negocio arma una landing de una página con portada de plano de calles y pin del negocio, servicios con precios, horario y ubicación, razones para elegirlo, preguntas frecuentes y botón de WhatsApp con mensaje listo.</p>
+          </div>
+          <div class="est__texto">
+            <dl class="datos">
+              <div><dt>Demo</dt><dd>«Panadería La Ceiba», un negocio ficticio en el barrio San Antonio, Cali. Está marcada como demo y fuera de los buscadores.</dd></div>
+            </dl>
+            <a class="abrir" href="/demos/panaderia-la-ceiba/">Ver la demo (negocio ficticio)</a>
+            <details class="ficha-tecnica">
+              <summary>Ficha técnica</summary>
+              <dl class="datos">
+                <div><dt>Paletas</dt><dd>6 preestablecidas; el texto contrasta con el fondo al menos 4,5:1</dd></div>
+                <div><dt>Estado</dt><dd>Proyecto propio, 2026</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+
+        <article class="est est--ancha" id="est-a3">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="piezas.html#a3" aria-label="Ver la pieza A3 en las piezas">
+                <img src="assets/piezas/a3-1-m.jpg" width="452" height="640" loading="lazy" decoding="async"
+                     alt="Mapa de isócronas de los tiempos de entrega de un negocio en Cali.">
+              </a>
+            </div>
+            <figcaption class="credito">Elaboración propia, 2023</figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A3 · Cali</p>
+            <h4 class="est__titulo">Tiempos de entrega de un negocio</h4>
+            <p>Isócronas de los tiempos de entrega de un negocio en Cali.</p>
+            <a class="abrir" href="piezas.html#a3">Ver en las piezas<span class="solo-lectores">: tiempos de entrega de un negocio</span></a>
+          </div>
+        </article>
+
+        <article class="est est--ancha est--duo" id="est-n2">
+          <div class="est__figs">
+            <figure class="est__fig">
+              <div class="est__ventana">
+                <img src="assets/img/video-terremoto.jpg" width="640" height="1138" loading="lazy"
+                     alt="Portada del vídeo «¿Por qué tembló Colombia?» en piel noche: ondas sísmicas en círculos azules sobre el mapa de Colombia y la magnitud M 7,4.">
+              </div>
+              <figcaption class="credito">Piel noche · SGC, 10-ago-2026</figcaption>
+            </figure>
+            <figure class="est__fig">
+              <div class="est__ventana">
+                <img src="assets/img/video-panama.jpg" width="640" height="1138" loading="lazy"
+                     alt="Portada del vídeo «Terremoto en Panamá» en piel papel: magnitud 7,7 en grande, un mapa de Azuero y la fuente USGS.">
+              </div>
+              <figcaption class="credito">Piel papel · USGS, 9-oct-2026</figcaption>
+            </figure>
+          </div>
+          <div class="est__texto">
+            <p class="est__rotulo">Diseño de contenido</p>
+            <h4 class="est__titulo">Contenido con identidad propia</h4>
+            <p>Dos portadas de vídeo de GeomatiX con el mismo sistema (Anton, retícula, la fuente siempre en pantalla) en dos pieles, noche y papel. Es la muestra de diseño de contenido para redes que ofrezco a negocios.</p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    
+    <section class="grupo" id="procesos" data-capa="procesos" aria-labelledby="g-procesos">
+      <header class="grupo__cab">
+        <svg class="sim sim--g" aria-hidden="true" focusable="false"><use href="#sim-procesos"/></svg>
+        <div>
+          <h3 class="grupo__titulo" id="g-procesos">Procesos</h3>
+          <p class="grupo__sub">Automatización y agentes de IA</p>
+        </div>
+      </header>
+      <div class="fichas">
+
+        <article class="est est--texto" id="est-p1">
+          <div class="est__texto">
+            <p class="est__rotulo">Plugin de Claude Code</p>
+            <h4 class="est__titulo est__titulo--marca">BdH</h4>
+            <p>Plugin de Claude Code: un equipo de agentes que especifica, escribe los tests antes del código, implementa y revisa cada cambio por separado, con telemetría por proyecto. Proyecto propio, 2026.</p>
+            <dl class="datos">
+              <div><dt>Agentes</dt><dd>7</dd></div>
+              <div><dt>Pruebas documentadas</dt><dd>13, de costo y acierto</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est est--texto" id="est-p2">
+          <div class="est__texto">
+            <p class="est__rotulo">Sistema de diseño web</p>
+            <h4 class="est__titulo est__titulo--marca">PgStyl3</h4>
+            <p>Sistema de diseño web asistido por IA: brief, DESIGN.md compatible con Stitch y revisión medida en el navegador. Esta página parte de su brief y su DESIGN.md. Proyecto propio, 2026.</p>
+            <dl class="datos">
+              <div><dt>Skills</dt><dd>8</dd></div>
+              <div><dt>Revisión</dt><dd>En Edge, a 3 anchos (390, 768 y 1.440&nbsp;px)</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <details class="mas">
+          <summary>Ver más trabajos de Procesos (3)</summary>
+          <div class="fichas fichas--3">
+
+            <article class="est est--texto" id="est-p3">
+              <div class="est__texto">
+                <p class="est__rotulo">Agentes de IA</p>
+                <h4 class="est__titulo est__titulo--marca">Cronista</h4>
+                <p>Sistema de agentes de IA que construye y automatiza flujos de trabajo completos. Funciona sobre Hermes Agent. Proyecto propio, 2026.</p>
+              </div>
+            </article>
+
+            <article class="est est--texto" id="est-p4">
+              <div class="est__texto">
+                <p class="est__rotulo">App de escritorio</p>
+                <h4 class="est__titulo est__titulo--marca">Libriki</h4>
+                <p>App de escritorio con instalador: una biblioteca de PDF con portadas. <a href="https://github.com/GeomatiX7/Libriki-app">Ver en GitHub</a>. Proyecto propio, 2026.</p>
+              </div>
+            </article>
+
+            <article class="est est--texto" id="est-p5">
+              <div class="est__texto">
+                <p class="est__rotulo">Espacio de trabajo</p>
+                <h4 class="est__titulo est__titulo--marca">Yuva</h4>
+                <p>Espacio de trabajo local-first, sin cuenta ni internet: editor de bloques, bases de datos con 11&nbsp;vistas, 12&nbsp;plantillas, recordatorios y copias cifradas, en español e inglés, con un servidor MCP para Claude. TypeScript, Electron y React; instalador de Windows y versión web. En desarrollo: <a href="https://github.com/GeomatiX7/YuvaX">ver en GitHub</a>. Proyecto propio, 2026.</p>
+              </div>
+            </article>
+
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </section>
+  </div>
+
+  
+  <div class="contenedor">
+  <section class="seccion" id="ofertas" aria-labelledby="ofertas-titulo">
+    <h2 class="titular" id="ofertas-titulo">Tres áreas, tres ofertas</h2>
+    <p class="seccion__intro">Cada oferta cubre un área. Pulsa el botón y se abre WhatsApp con el mensaje ya escrito.</p>
+    <p class="nota-lanzamiento">Lanzamiento para los 3 primeros cupos de cada área</p>
+
+    <div class="ofertas">
+      <article class="oferta" aria-labelledby="of-1">
+        <div class="oferta__id">
+          <p class="oferta__area"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg>Terrenos</p>
+          <h3 class="oferta__nombre" id="of-1">Mapa para tu trabajo</h3>
+          <p>Tienes un informe, una propuesta, una licitación o un proyecto y necesitas un mapa claro y correcto ya.</p>
+        </div>
+        <div class="oferta__que">
+          <ul role="list">
+            <li>1 mapa de localización o temático en PDF y PNG de alta resolución</li>
+            <li>Con norte, escala gráfica, leyenda, fuente de los datos y sistema de referencia</li>
+            <li>Crédito de autoría «Jhon Quevedo · GeomatiX» y 2 rondas de ajustes</li>
+          </ul>
+          <p><strong>Plazo:</strong> 48 horas desde que recibo los datos. <strong>Necesito:</strong> la zona (coordenadas, dirección o archivo), el propósito y los datos que tengas.</p>
+          <p class="oferta__no">No incluye trabajo de campo, levantamientos con equipo, firmas profesionales (todavía no tengo tarjeta profesional) ni hacer el trabajo académico de otra persona.</p>
+        </div>
+        <div class="oferta__pago">
+          <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
+          <p class="oferta__msg">Mensaje que se envía: <q>Hola Jhon, vi tu portafolio de GeomatiX. Quiero un mapa para mi trabajo. Te cuento la zona y para qué lo necesito.</q></p>
+          <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX.%20Quiero%20un%20mapa%20para%20mi%20trabajo.%20Te%20cuento%20la%20zona%20y%20para%20qu%C3%A9%20lo%20necesito."><span class="solo-lectores">Quiero un mapa por WhatsApp. </span>Escríbeme para cotizar</a>
+        </div>
+      </article>
+
+      <article class="oferta" aria-labelledby="of-2">
+        <div class="oferta__id">
+          <p class="oferta__area"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg>Negocios</p>
+          <h3 class="oferta__nombre" id="of-2">Tu negocio en el mapa</h3>
+          <p>Tu negocio tiene buenas reseñas, pero no aparece bien en internet: sin web, con una web vieja o con el perfil de Google incompleto.</p>
+        </div>
+        <div class="oferta__que">
+          <ul role="list">
+            <li>Landing de una página: inicio, servicios o productos, ubicación con mapa, preguntas frecuentes y botón de WhatsApp con mensaje listo; adaptada a celular y publicada en un alojamiento gratuito</li>
+            <li>Perfil de Empresa en Google (ubicación, horarios, fotos, categorías y descripción), enviado a verificación: la aprobación la decide Google</li>
+            <li>Revisión medida en 3 tamaños de pantalla y 1 ronda de cambios</li>
+          </ul>
+          <p><strong>Plazo:</strong> 3 días hábiles desde que recibo los datos. <strong>Necesito:</strong> logo (si hay), fotos, servicios con precios, WhatsApp, dirección, horarios y acceso al correo con el que se administrará el perfil de Google.</p>
+          <p class="oferta__no">No incluye dominio propio (lo pagas tú, a tu nombre, cada año), tienda con pagos en línea ni sesión de fotos.</p>
+        </div>
+        <div class="oferta__pago">
+          <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
+          <p class="oferta__msg">Mensaje que se envía: <q>Hola Jhon, vi tu portafolio de GeomatiX. Quiero mi negocio en el mapa: una página y mi perfil de Google. Mi negocio se llama:</q></p>
+          <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX.%20Quiero%20mi%20negocio%20en%20el%20mapa%3A%20una%20p%C3%A1gina%20y%20mi%20perfil%20de%20Google.%20Mi%20negocio%20se%20llama%3A%20"><span class="solo-lectores">Quiero mi negocio en el mapa por WhatsApp. </span>Escríbeme para cotizar</a>
+        </div>
+      </article>
+
+      <article class="oferta" aria-labelledby="of-3">
+        <div class="oferta__id">
+          <p class="oferta__area"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-procesos"/></svg>Procesos</p>
+          <h3 class="oferta__nombre" id="of-3">WhatsApp y datos en orden</h3>
+          <p>Respondes lo mismo todo el día, pierdes pedidos o copias datos a mano.</p>
+        </div>
+        <div class="oferta__que">
+          <ul role="list">
+            <li>WhatsApp Business organizado: catálogo, respuestas rápidas, etiquetas, mensaje de bienvenida y de ausencia</li>
+            <li>Formulario u hoja de cálculo que se llena sola con tus pedidos o citas, y un aviso cuando llega uno</li>
+            <li>Informe semanal automático (ventas, pedidos o citas) a tu correo</li>
+            <li>Manual de una página y 2 semanas de soporte</li>
+          </ul>
+          <p><strong>Plazo:</strong> 5 días hábiles.</p>
+          <p class="oferta__no">No incluye la API oficial de WhatsApp ni costos de terceros.</p>
+        </div>
+        <div class="oferta__pago">
+          <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
+          <p class="oferta__msg">Mensaje que se envía: <q>Hola Jhon, vi tu portafolio de GeomatiX. Quiero ordenar mi WhatsApp y mis datos. Esto es lo que hoy hago a mano:</q></p>
+          <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX.%20Quiero%20ordenar%20mi%20WhatsApp%20y%20mis%20datos.%20Esto%20es%20lo%20que%20hoy%20hago%20a%20mano%3A%20"><span class="solo-lectores">Quiero ordenar mi WhatsApp por WhatsApp. </span>Escríbeme para cotizar</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="ofertas__pie" id="complementos">
+      <p><strong>Cómo se aplica el lanzamiento:</strong> los 3 primeros clientes de cada área tienen precio de lanzamiento, a cambio de permiso para mostrar el trabajo y una reseña real. Pago: anticipo del 50&nbsp;% y el resto al recibir.</p>
+      <p><strong>Desarrollo a medida y en remoto,</strong> también para clientes de otros países: agentes y plugins de IA, automatizaciones, webs y widgets, apps y herramientas. Escríbeme para cotizar.</p>
+      <p>También hago asesoría de QGIS, ArcGIS Pro o R, digitalización y limpieza de capas, mantenimiento, contenido del mes, webs de varias páginas, identidad visual y asistentes con IA para WhatsApp (más costos de Meta o del modelo, que se explican antes). Pídeme el detalle por WhatsApp.</p>
+    </div>
+  </section>
+
+  
+  <section class="seccion" id="como" aria-labelledby="como-titulo">
+    <h2 class="titular" id="como-titulo">Cómo trabajo</h2>
+    <ol class="ruta" role="list">
+      <li class="paso"><span class="paso__num">Paso 1</span><span class="paso__verbo">Levanto</span><p>Pregunto lo justo y miro lo que ya tienes.</p></li>
+      <li class="paso"><span class="paso__num">Paso 2</span><span class="paso__verbo">Mido</span><p>Propuesta escrita con alcance, plazo y precio. Anticipo del 50&nbsp;%.</p></li>
+      <li class="paso"><span class="paso__num">Paso 3</span><span class="paso__verbo">Construyo</span><p>Con mis herramientas de IA y control de calidad propio.</p></li>
+      <li class="paso"><span class="paso__num">Paso 4</span><span class="paso__verbo">Verifico</span><p>Reviso medido (pantallas, enlaces, datos) antes de entregarte. Pagas el 50&nbsp;% restante al recibir.</p></li>
+    </ol>
+  </section>
+
+  
+  <section class="seccion" id="sobre" aria-labelledby="sobre-titulo">
+    <h2 class="titular" id="sobre-titulo">Sobre mí</h2>
+    <div class="sobre">
+      <div class="sobre__texto">
+        <p>Soy Jhon Quevedo y estudio Ingeniería Geomática en la Universidad del Valle: la ciencia de medir la Tierra con satélites, sensores y mapas. Lo uso para tres cosas: terrenos, negocios y procesos.</p>
+        <p>Busco negocios y equipos que necesiten un mapa, una web que traiga clientes o automatizar lo que hoy hacen a mano. Y prácticas, monitorías o proyectos en SIG, catastro, teledetección o análisis de datos espaciales.</p>
+        <p class="sobre__nota">Soy estudiante de Ingeniería Geomática en Univalle; los primeros trabajos con clientes aparecerán aquí con su permiso.</p>
+      </div>
+      <aside class="canal" aria-labelledby="canal-titulo">
+        <h3 id="canal-titulo">GeomatiX</h3>
+        <p>Colombia explicada con mapas y datos de fuentes oficiales (SGC, IDEAM, IGAC), con la fuente siempre en pantalla. Los vídeos se animan con Remotion.</p>
+        <a class="boton boton--sec" href="https://www.youtube.com/@GeomatiX7" target="_blank" rel="noopener">YouTube<span class="solo-lectores"> · @GeomatiX7 (se abre en otra pestaña)</span></a>
+        <a class="boton boton--sec" href="https://www.tiktok.com/@geomatix7" target="_blank" rel="noopener">TikTok<span class="solo-lectores"> · @geomatix7 (se abre en otra pestaña)</span></a>
+        <a class="boton boton--sec" href="https://geomatix7.github.io/edicion/">Portafolio de edición</a>
+      </aside>
+    </div>
+  </section>
+  </div>
+</main>
+
+
+<footer class="campo pie" id="contacto">
+  <div class="pie__izq">
+    <h2 class="titular">Escríbeme</h2>
+    <p>Cuéntame qué necesitas: la zona, tu negocio o lo que hoy haces a mano. Te respondo con una propuesta escrita de alcance, plazo y precio.</p>
+    <p><a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a></p>
+    <p class="firma">Lo que no se ve, se mide.</p>
+  </div>
+  <div class="pie__der">
+    <dl class="pie__datos">
+      <div><dt>Rol</dt><dd>Estudiante · Ing. Geomática · Univalle</dd></div>
+      <div><dt>Lugar</dt><dd>Cali, Colombia</dd></div>
+    </dl>
+    <ul class="pie__enlaces" role="list">
+      <li><a href="mailto:jhon.quevedooh@gmail.com">Correo</a></li>
+      <li><a href="https://www.linkedin.com/in/jhon-quevedooh/" target="_blank" rel="noopener">LinkedIn<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://github.com/geomatix7" target="_blank" rel="noopener">GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://geomatix7.github.io/edicion/">Portafolio de edición</a></li>
+      <li><a href="piezas.html">Piezas</a></li>
+      <li><a href="cv.html">Hoja de vida</a></li>
+    </ul>
+  </div>
+  <p class="pie__legal">Imágenes: archivo de GeomatiX, mapa de elaboración propia y piezas también de elaboración propia; cada pieza cita su fuente y su mapa base. «Panadería La Ceiba» es un negocio ficticio de demostración.</p>
+</footer>
+
+<script>
+/* Botón de modo: alterna data-tema="claro|oscuro" en <html> y lo guarda con la clave geomatix-tema.
+   El estado de aria-pressed dice si el modo oscuro está encendido (el del sistema, si no se ha elegido). */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.querySelector('.tema');
+  if (!boton) { return; }
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function actual() {
+    var t = raiz.getAttribute('data-tema');
+    if (t === 'claro' || t === 'oscuro') { return t; }
+    return sistema && sistema.matches ? 'oscuro' : 'claro';
+  }
+  function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
+  boton.addEventListener('click', function () {
+    var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.setAttribute('data-tema', nuevo);
+    try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+    pintar();
+  });
+  if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
+  pintar();
+})();
+</script>
+<script>
+/* Mejora progresiva (opcional): a cada enlace https://wa.me/573150822371 le agrega el mensaje
+   ya codificado de su botón (data-mensaje). Sin JS, el botón abre WhatsApp sin mensaje. */
+document.querySelectorAll('a[data-mensaje]').forEach(function (a) {
+  var h = a.getAttribute('href') || '';
+  if (/^https:\/\/wa\.me\/\d+$/.test(h)) { a.setAttribute('href', h + '?text=' + a.getAttribute('data-mensaje')); }
+});
+</script>
+</body>
+</html>

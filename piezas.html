@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piezas · Jhon Quevedo · GeomatiX · Mapas y análisis espacial</title>
+<meta name="description" content="Galería de mapas y análisis espacial de Jhon Quevedo (GeomatiX): aptitud de cultivos, tiempos de entrega, censo arbóreo, cobertura de la tierra y más. Trabajos propios, 2022-2026.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Piezas · Jhon Quevedo · GeomatiX">
+<meta property="og:description" content="Mapas y análisis espacial hechos con ArcGIS Pro, QGIS y AutoCAD. Trabajos propios, 2022-2026.">
+<meta property="og:url" content="https://geomatix7.github.io/piezas.html">
+<meta property="og:image" content="https://geomatix7.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://geomatix7.github.io/piezas.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 100'%3E%3Cpath fill='%232138CE' d='M0 0H17L25 38L33 0H50L34 50L50 100H33L25 62L17 100H0L16 50Z'/%3E%3C/svg%3E">
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  try {
+    var t = localStorage.getItem('geomatix-tema');
+    if (t === 'claro' || t === 'oscuro') { raiz.setAttribute('data-tema', t); }
+  } catch (e) { /* sin almacenamiento: se sigue al sistema */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
+<link rel="stylesheet" href="tokens.css?v=cac424c9">
+<link rel="stylesheet" href="estilos.css?v=8d589143">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+
+<svg class="solo-lectores" width="1" height="1" aria-hidden="true" focusable="false">
+  <symbol id="sim-terrenos" viewBox="0 0 36 24"><circle cx="7" cy="12" r="3"/><circle cx="18" cy="12" r="4.5"/><circle cx="30" cy="12" r="6"/></symbol>
+  <symbol id="sim-negocios" viewBox="0 0 36 24"><rect x="5" y="4" width="26" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<header class="cabecera" id="inicio">
+  <a class="marca" href="index.html#inicio" aria-label="GeomatiX, ir al portafolio">GEOMATI<span>X</span></a>
+  <div class="cabecera__acciones">
+    <button class="tema" type="button" aria-pressed="false" aria-label="Modo oscuro">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="boton boton--cab" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tus%20piezas%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme<span class="solo-lectores"> por WhatsApp</span></a>
+  </div>
+  <nav class="nav" aria-label="Secciones del sitio">
+    <a href="index.html#trabajo">Trabajo</a>
+    <a href="piezas.html" aria-current="page">Piezas</a>
+    <a href="index.html#ofertas">Ofertas</a>
+    <a href="index.html#sobre">Sobre mí</a>
+    <a href="cv.html">Hoja de vida</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="contenedor piezas">
+
+  <header class="piezas__portada">
+    <h1 class="titular titular--grande">Piezas: mapas y análisis</h1>
+    <p class="piezas__contexto">Trabajos propios, 2022-2026. Los primeros trabajos con clientes aparecerán aquí con su permiso.</p>
+    <a class="enlace-fila" href="index.html#inicio">Volver al portafolio</a>
+  </header>
+
+  
+  <form class="filtro" id="filtro-piezas" method="dialog" aria-labelledby="filtro-titulo">
+    <h2 class="filtro__titulo" id="filtro-titulo">Filtrar las piezas</h2>
+    <fieldset>
+      <legend>Área · enciende o apaga</legend>
+      <div class="chips chips--capa">
+        <label class="chip">
+          <input type="checkbox" id="capa-terrenos" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><svg class="sim chip__sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg><span>Terrenos</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="capa-negocios" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><svg class="sim chip__sim" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg><span>Negocios</span></span>
+        </label>
+      </div>
+    </fieldset>
+    <details class="filtro__mas">
+      <summary>Filtrar por herramienta (6)</summary>
+    <fieldset>
+      <legend>Herramienta · enciende o apaga</legend>
+      <div class="chips chips--herr">
+        <label class="chip">
+          <input type="checkbox" id="herr-arcgis" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>ArcGIS Pro</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="herr-qgis" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>QGIS</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="herr-autocad" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>AutoCAD</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="herr-canva" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>Canva</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="herr-sas" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>SAS Planet</span></span>
+        </label>
+        <label class="chip">
+          <input type="checkbox" id="herr-magna" checked>
+          <span class="chip__cuerpo"><span class="chip__caja" aria-hidden="true"></span><span>MAGNA Pro</span></span>
+        </label>
+      </div>
+    </fieldset>
+    </details>
+    <div class="filtro__acciones">
+      <button class="boton boton--sec" type="reset">Mostrar todas</button>
+    </div>
+    <p class="filtro__nota">Procesos (automatización y agentes de IA) no tiene piezas aquí: sus trabajos están en el <a href="index.html#procesos">portafolio</a>.</p>
+  </form>
+
+  <div class="galeria" id="galeria">
+    <div class="vacio vacio--piezas" role="status">
+      <p><strong>No hay piezas con esa combinación.</strong> Enciende otra área u otra herramienta, o muestra todas las piezas.</p>
+      <button class="boton boton--sec" type="reset" form="filtro-piezas">Mostrar todas</button>
+    </div>
+
+    <section class="grupo" data-capa="terrenos" aria-labelledby="g-terrenos">
+      <header class="grupo__cab">
+        <svg class="sim sim--g" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg>
+        <div>
+                    <h2 class="grupo__titulo" id="g-terrenos">Terrenos</h2>
+          <p class="grupo__sub">Mapas, SIG y análisis espacial</p>
+        </div>
+      </header>
+      <div class="fichas">
+
+        <article class="est pieza" id="a1" data-herr="arcgis canva" aria-labelledby="a1-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a1-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Aptitud de cuatro cultivos en el Valle del Cauca» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a1-1-m.jpg" width="495" height="640" fetchpriority="high" decoding="async" alt="Mapa de aptitud para el cultivo de zanahoria en el Valle del Cauca, calculado con seis criterios.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2023.</span> <span class="credito__base">Mapa base: Esri, NASA, NGA, USGS; Esri, HERE, Garmin, Foursquare, FAO, METI/NASA, USGS.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A1 · Valle del Cauca</p>
+            <h3 class="est__titulo" id="a1-t">Aptitud de cuatro cultivos en el Valle del Cauca</h3>
+            <a class="abrir" href="assets/piezas/a1-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a1-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 5 de «Aptitud de cuatro cultivos en el Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a1-2-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa de aptitud para el cultivo de papa en el Valle del Cauca, calculado con seis criterios."></a></li>
+              <li><a href="assets/piezas/a1-3.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 3 de 5 de «Aptitud de cuatro cultivos en el Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a1-3-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa de aptitud para el cultivo de cebolla en el Valle del Cauca, calculado con seis criterios."></a></li>
+              <li><a href="assets/piezas/a1-4.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 4 de 5 de «Aptitud de cuatro cultivos en el Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a1-4-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa de aptitud para el cultivo de tomate en el Valle del Cauca, calculado con seis criterios."></a></li>
+              <li><a href="assets/piezas/a1-5.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 5 de 5 de «Aptitud de cuatro cultivos en el Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a1-5-m.jpg" width="640" height="480" loading="lazy" decoding="async" alt="Lámina del marco metodológico de los mapas de aptitud de cultivos del Valle del Cauca."></a></li>
+            </ul>
+            <p class="pieza__desc">Mapas de aptitud del Valle del Cauca para zanahoria, papa, cebolla y tomate, calculados con seis criterios, y una lámina con el marco metodológico.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Combinar varios criterios en un solo mapa de decisión y explicar el método paso a paso.</dd></div>
+              <div><dt>Herramientas</dt><dd>ArcGIS Pro, Canva</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a2" data-herr="arcgis canva" aria-labelledby="a2-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a2-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Análisis multicriterio para identificar posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a2-1-m.jpg" width="427" height="640" loading="lazy" decoding="async" alt="Póster del análisis multicriterio de posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2023.</span> <span class="credito__base">Mapa base: Esri, NASA, NGA, USGS; Esri, HERE, Garmin, Foursquare, FAO, METI/NASA, USGS.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A2 · Cordillera Central, Valle del Cauca</p>
+            <h3 class="est__titulo" id="a2-t">Análisis multicriterio para identificar posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca</h3>
+            <a class="abrir" href="assets/piezas/a2-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a2-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 2 de «Análisis multicriterio para identificar posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a2-2-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa del análisis multicriterio de posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca."></a></li>
+              <li><a href="assets/piezas/a2-1-d1.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 1 de 2 de «Análisis multicriterio para identificar posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a2-1-d1.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del póster: resultados finales con el mapa de la zona calificable para el cultivo de coca."></a></li>
+              <li><a href="assets/piezas/a2-1-d2.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 2 de 2 de «Análisis multicriterio para identificar posibles zonas de cultivos ilícitos en la cordillera Central del Valle del Cauca» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a2-1-d2.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del póster: resultados parciales con el modelo de alturas."></a></li>
+            </ul>
+            <p class="pieza__desc">Póster y mapa de un análisis multicriterio en ArcGIS Pro sobre posibles zonas de cultivos ilícitos, con dos recortes de detalle legibles del póster.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Plantear un análisis multicriterio sobre una zona real y presentarlo en un póster y en un mapa.</dd></div>
+              <div><dt>Herramientas</dt><dd>ArcGIS Pro, Canva</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a4" data-herr="arcgis" aria-labelledby="a4-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a4-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Censo arbóreo de las comunas 17 y 18 de Cali» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a4-1-m.jpg" width="452" height="640" loading="lazy" decoding="async" alt="Mapa del censo arbóreo de las comunas 17 y 18 de Cali.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2023.</span> <span class="credito__base">Mapa base: OpenStreetMap contributors, Microsoft, Facebook, Inc. and its affiliates, Esri Community Maps contributors (Map layer by Esri).</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A4 · Cali, comunas 17 y 18</p>
+            <h3 class="est__titulo" id="a4-t">Censo arbóreo de las comunas 17 y 18 de Cali</h3>
+            <a class="abrir" href="assets/piezas/a4-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a4-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 2 de «Censo arbóreo de las comunas 17 y 18 de Cali» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a4-2-m.jpg" width="452" height="640" loading="lazy" decoding="async" alt="Segunda lámina del censo arbóreo de las comunas 17 y 18 de Cali."></a></li>
+            </ul>
+            <p class="pieza__desc">Censo arbóreo de las comunas 17 y 18 de Cali presentado en dos láminas.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Representar un censo de árboles de dos comunas en mapas claros.</dd></div>
+              <div><dt>Herramientas</dt><dd>ArcGIS Pro</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a5" data-herr="qgis" aria-labelledby="a5-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a5-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Vulnerabilidad a inundaciones e incendios forestales en Cali» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a5-1-m.jpg" width="640" height="452" loading="lazy" decoding="async" alt="Mapa de vulnerabilidad a inundaciones en Cali, periodo 1971-2010.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2022.</span> <span class="credito__base">Mapa base: OpenStreetMap.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A5 · Cali</p>
+            <h3 class="est__titulo" id="a5-t">Vulnerabilidad a inundaciones e incendios forestales en Cali</h3>
+            <a class="abrir" href="assets/piezas/a5-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a5-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 2 de «Vulnerabilidad a inundaciones e incendios forestales en Cali» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a5-2-m.jpg" width="640" height="452" loading="lazy" decoding="async" alt="Mapa de vulnerabilidad a incendios forestales en Cali."></a></li>
+            </ul>
+            <p class="pieza__desc">Vulnerabilidad a inundaciones (1971-2010) y a incendios forestales en Cali, en dos mapas.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Cruzar amenazas distintas para mostrar qué zonas de una ciudad son más vulnerables.</dd></div>
+              <div><dt>Herramientas</dt><dd>QGIS</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a6" data-herr="arcgis qgis sas" aria-labelledby="a6-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a6-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Cobertura de la tierra en Jamundí y su cambio» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a6-1-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa de cobertura de la tierra en Jamundí a partir de imágenes del primer sensor aéreo.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2023.</span> <span class="credito__base">Mapa base: Esri, Maxar, Earthstar Geographics; Esri, HERE, Garmin, © OpenStreetMap.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A6 · Jamundí, Valle del Cauca</p>
+            <h3 class="est__titulo" id="a6-t">Cobertura de la tierra en Jamundí y su cambio</h3>
+            <a class="abrir" href="assets/piezas/a6-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a6-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 3 de «Cobertura de la tierra en Jamundí y su cambio» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a6-2-m.jpg" width="453" height="640" loading="lazy" decoding="async" alt="Mapa de cobertura de la tierra en Jamundí a partir de imágenes del segundo sensor aéreo."></a></li>
+              <li><a href="assets/piezas/a6-3.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 3 de 3 de «Cobertura de la tierra en Jamundí y su cambio» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a6-3-m.jpg" width="453" height="640" loading="lazy" decoding="async" alt="Mapa del cambio multitemporal de la cobertura de la tierra en Jamundí."></a></li>
+            </ul>
+            <p class="pieza__desc">Cobertura de la tierra en Jamundí con imágenes de dos sensores aéreos y un mapa del cambio multitemporal.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Clasificar la cobertura con imágenes aéreas de dos sensores y medir el cambio entre fechas.</dd></div>
+              <div><dt>Herramientas</dt><dd>ArcGIS Pro, QGIS, SAS Planet</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a7" data-herr="autocad" aria-labelledby="a7-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a7-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a7-1-m.jpg" width="640" height="452" loading="lazy" decoding="async" alt="Plano digitalizado en AutoCAD con la planta, los perfiles y el cuadro de coordenadas.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2022.</span> <span class="credito__base">Sin mapa base.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A7 · Dibujo técnico</p>
+            <h3 class="est__titulo" id="a7-t">Plano digitalizado en AutoCAD y planimetría con curvas de nivel</h3>
+            <a class="abrir" href="assets/piezas/a7-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a7-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 2 de «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a7-2-m.jpg" width="640" height="452" loading="lazy" decoding="async" alt="Planimetría con curvas de nivel dibujada en AutoCAD."></a></li>
+              <li><a href="assets/piezas/a7-1-d1.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 1 de 4 de «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a7-1-d1.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del plano digitalizado en AutoCAD: manzanas con sus lotes y cotas."></a></li>
+              <li><a href="assets/piezas/a7-1-d2.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 2 de 4 de «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a7-1-d2.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del plano digitalizado en AutoCAD: secciones viales."></a></li>
+              <li><a href="assets/piezas/a7-2-d1.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 3 de 4 de «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a7-2-d1.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle de la planimetría: curvas de nivel con sus cotas, zona oeste."></a></li>
+              <li><a href="assets/piezas/a7-2-d2.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 4 de 4 de «Plano digitalizado en AutoCAD y planimetría con curvas de nivel» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a7-2-d2.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle de la planimetría: curvas de nivel con sus cotas, zona este."></a></li>
+            </ul>
+            <p class="pieza__desc">Un plano en papel digitalizado en AutoCAD (planta, perfiles y cuadro de coordenadas) y una planimetría con curvas de nivel.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Pasar un plano en papel a dibujo digital preciso, con sus perfiles y su cuadro de coordenadas.</dd></div>
+              <div><dt>Herramientas</dt><dd>AutoCAD</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#complementos">Digitalización y limpieza de capas</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a8" data-herr="canva qgis magna" aria-labelledby="a8-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a8-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Predio rural: marco de referencia y conversión de coordenadas» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a8-1-m.jpg" width="448" height="640" loading="lazy" decoding="async" alt="Póster técnico del marco de referencia y la conversión de coordenadas de un predio rural.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2026.</span> <span class="credito__base">Mapa base: Google Earth Pro (2025).</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A8 · Predio rural</p>
+            <h3 class="est__titulo" id="a8-t">Predio rural: marco de referencia y conversión de coordenadas</h3>
+            <a class="abrir" href="assets/piezas/a8-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a8-1-d1.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 1 de 2 de «Predio rural: marco de referencia y conversión de coordenadas» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a8-1-d1.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del póster técnico: tabla comparativa de los sistemas de referencia."></a></li>
+              <li><a href="assets/piezas/a8-1-d2.jpg" target="_blank" rel="noopener" aria-label="Abrir el recorte de detalle 2 de 2 de «Predio rural: marco de referencia y conversión de coordenadas» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a8-1-d2.jpg" width="1600" height="1100" loading="lazy" decoding="async" alt="Recorte de detalle del póster técnico: gráficas de distorsión y sistema de referencia seleccionado."></a></li>
+            </ul>
+            <p class="pieza__desc">Póster técnico sobre el marco de referencia de un predio rural y la conversión de sus coordenadas, con dos recortes de detalle legibles.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Manejar el sistema de referencia de un predio y convertir coordenadas entre sistemas.</dd></div>
+              <div><dt>Herramientas</dt><dd>Canva, QGIS, MAGNA Pro</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a9" data-herr="qgis" aria-labelledby="a9-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a9-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Cobertura de biciparqueaderos de un campus» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a9-1-m.jpg" width="640" height="453" loading="lazy" decoding="async" alt="Mapa de la cobertura de los biciparqueaderos de un campus, con un radio de 85 metros.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2026.</span> <span class="credito__base">Mapa base: Bing Satellite.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A9 · Campus</p>
+            <h3 class="est__titulo" id="a9-t">Cobertura de biciparqueaderos de un campus</h3>
+            <a class="abrir" href="assets/piezas/a9-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <p class="pieza__desc">Mapa de la cobertura de los biciparqueaderos de un campus con un radio de 85 m.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Medir hasta dónde llega un servicio con un radio de influencia.</dd></div>
+              <div><dt>Herramientas</dt><dd>QGIS</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-1">Mapa para tu trabajo</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="est pieza" id="a10" data-herr="arcgis" aria-labelledby="a10-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a10-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Error de digitalización de construcciones» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a10-1-m.jpg" width="640" height="453" loading="lazy" decoding="async" alt="Mapa en ArcGIS Pro de una zona de Trujillo, Valle del Cauca: ortofoto con las construcciones digitalizadas en rojo, los predios en amarillo y el área de trabajo en cian, con localización general, escala 1:4.000, leyenda y el cálculo del error.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2026.</span> <span class="credito__base">Mapa base: Ortofoto de Trujillo.</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A10 · Trujillo, Valle del Cauca</p>
+            <h3 class="est__titulo" id="a10-t">Error de digitalización de construcciones</h3>
+            <a class="abrir" href="assets/piezas/a10-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <p class="pieza__desc">Se digitalizaron 278 construcciones de una zona de Trujillo sobre una ortofoto y se comparó su área con la de 265 predios para calcular el error.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Medir el error de una digitalización comparando áreas medidas con áreas reales.</dd></div>
+              <div><dt>Herramientas</dt><dd>ArcGIS Pro</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#complementos">Digitalización y limpieza de capas</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="grupo" data-capa="negocios" aria-labelledby="g-negocios">
+      <header class="grupo__cab">
+        <svg class="sim sim--g" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg>
+        <div>
+                    <h2 class="grupo__titulo" id="g-negocios">Negocios</h2>
+          <p class="grupo__sub">Mapas y análisis para negocios</p>
+        </div>
+      </header>
+      <div class="fichas">
+
+        <article class="est pieza" id="a3" data-herr="qgis canva" aria-labelledby="a3-t">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="assets/piezas/a3-1.jpg" target="_blank" rel="noopener" aria-label="Abrir «Tiempos de entrega de un negocio en Cali» a tamaño completo (se abre en otra pestaña)">
+                <img src="assets/piezas/a3-1-m.jpg" width="452" height="640" loading="lazy" decoding="async" alt="Mapa de isócronas de los tiempos de entrega de un negocio en Cali.">
+              </a>
+            </div>
+            <figcaption class="credito"><span class="credito__autor">Elaboración propia, 2023.</span> <span class="credito__base">Mapa base: OpenStreetMap contributors, Microsoft, Facebook, Inc. and its affiliates, Esri Community Maps contributors (Map layer by Esri).</span></figcaption>
+          </figure>
+          <div class="est__texto">
+            <p class="est__rotulo">Pieza A3 · Cali</p>
+            <h3 class="est__titulo" id="a3-t">Tiempos de entrega de un negocio en Cali</h3>
+            <a class="abrir" href="assets/piezas/a3-1.jpg" target="_blank" rel="noopener">Abrir a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            <ul class="pieza__minis" role="list" aria-label="Más imágenes de esta pieza">
+              <li><a href="assets/piezas/a3-2.jpg" target="_blank" rel="noopener" aria-label="Abrir la imagen 2 de 2 de «Tiempos de entrega de un negocio en Cali» a tamaño completo (se abre en otra pestaña)"><img src="assets/piezas/a3-2-m.jpg" width="360" height="640" loading="lazy" decoding="async" alt="Lámina del marco metodológico de las isócronas de tiempos de entrega."></a></li>
+            </ul>
+            <p class="pieza__desc">Isócronas de los tiempos de entrega de un negocio en Cali, con el marco metodológico que explica cómo se calcularon.</p>
+            <dl class="datos">
+              <div><dt>Qué demuestra</dt><dd>Mostrar con un mapa hasta dónde llega un negocio en cierto tiempo, y explicar el método.</dd></div>
+              <div><dt>Herramientas</dt><dd>QGIS, Canva</dd></div>
+              <div><dt>Servicio relacionado</dt><dd><a href="index.html#of-2">Tu negocio en el mapa</a></dd></div>
+            </dl>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    
+    <p class="galeria__resumen" data-total="10" aria-hidden="true"></p>
+  </div>
+
+</div>
+</main>
+
+<footer class="campo pie" id="contacto">
+  <div class="pie__izq">
+    <h2 class="titular">Escríbeme</h2>
+    <p>Cuéntame qué necesitas: la zona, tu negocio o lo que hoy haces a mano. Te respondo con una propuesta escrita de alcance, plazo y precio.</p>
+    <p><a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tus%20piezas%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a></p>
+    <p class="firma">Lo que no se ve, se mide.</p>
+  </div>
+  <div class="pie__der">
+    <dl class="pie__datos">
+      <div><dt>Rol</dt><dd>Estudiante · Ing. Geomática</dd></div>
+      <div><dt>Lugar</dt><dd>Cali, Colombia</dd></div>
+    </dl>
+    <ul class="pie__enlaces" role="list">
+      <li><a href="mailto:jhon.quevedooh@gmail.com">Correo</a></li>
+      <li><a href="https://www.linkedin.com/in/jhon-quevedooh/" target="_blank" rel="noopener">LinkedIn<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://github.com/geomatix7" target="_blank" rel="noopener">GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://geomatix7.github.io/edicion/">Portafolio de edición</a></li>
+      <li><a href="index.html#inicio">Portafolio</a></li>
+      <li><a href="cv.html">Hoja de vida</a></li>
+    </ul>
+  </div>
+  <p class="pie__legal">Imágenes de elaboración propia. Los mapas base pertenecen a sus proveedores (por ejemplo Esri, OpenStreetMap y Bing Maps) y cada pieza nombra el suyo.</p>
+</footer>
+
+<script>
+/* Botón de modo: alterna data-tema="claro|oscuro" en <html> y lo guarda con la clave geomatix-tema.
+   El estado de aria-pressed dice si el modo oscuro está encendido (el del sistema, si no se ha elegido). */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.querySelector('.tema');
+  if (!boton) { return; }
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function actual() {
+    var t = raiz.getAttribute('data-tema');
+    if (t === 'claro' || t === 'oscuro') { return t; }
+    return sistema && sistema.matches ? 'oscuro' : 'claro';
+  }
+  function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
+  boton.addEventListener('click', function () {
+    var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.setAttribute('data-tema', nuevo);
+    try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+    pintar();
+  });
+  if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
+  pintar();
+})();
+</script>
+<script>
+/* Mejora progresiva (opcional): a cada enlace https://wa.me/573150822371 le agrega el mensaje
+   ya codificado de su botón (data-mensaje). Sin JS, el botón abre WhatsApp sin mensaje. */
+document.querySelectorAll('a[data-mensaje]').forEach(function (a) {
+  var h = a.getAttribute('href') || '';
+  if (/^https:\/\/wa\.me\/\d+$/.test(h)) { a.setAttribute('href', h + '?text=' + a.getAttribute('data-mensaje')); }
+});
+</script>
+</body>
+</html>
