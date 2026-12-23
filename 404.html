@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
 <link rel="stylesheet" href="/tokens.css?v=cac424c9">
-<link rel="stylesheet" href="/estilos.css?v=8d589143">
+<link rel="stylesheet" href="/estilos.css?v=af970737">
 </head>
 <body class="pagina-404">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -74,9 +74,19 @@
   function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
   boton.addEventListener('click', function () {
     var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
-    raiz.setAttribute('data-tema', nuevo);
-    try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
-    pintar();
+    function aplicar() {
+      raiz.setAttribute('data-tema', nuevo);
+      try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+      pintar();
+    }
+    /* el modo nuevo se abre en círculo desde el botón; sin soporte o con movimiento reducido, cambia de una */
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { aplicar(); return; }
+    var r = boton.getBoundingClientRect();
+    raiz.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
+    raiz.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
+    raiz.classList.add('cambia-tema');
+    function fin() { raiz.classList.remove('cambia-tema'); }
+    document.startViewTransition(aplicar).finished.then(fin, fin);
   });
   if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
   pintar();

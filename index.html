@@ -35,7 +35,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
 <link rel="stylesheet" href="tokens.css?v=cac424c9">
-<link rel="stylesheet" href="estilos.css?v=8d589143">
+<link rel="stylesheet" href="estilos.css?v=af970737">
+<script src="app.js?v=6ad74738" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -67,7 +68,7 @@
 <main id="contenido">
 
   
-  <section class="campo portada" aria-labelledby="titulo-portada" data-pgstyl3-recurso="oscuro-con-neon">
+  <section class="campo portada portada--viva" aria-labelledby="titulo-portada" data-pgstyl3-recurso="oscuro-con-neon">
     <div class="portada__texto">
       <h1 class="lema" id="titulo-portada">Mapeo <a href="#terrenos">terrenos</a>, <a href="#negocios">negocios</a> y <a href="#procesos">procesos</a>.</h1>
       <p class="linea">Soy Jhon Quevedo, estudiante de Ingeniería Geomática en Univalle. Hago mapas, webs y automatizaciones con IA.</p>
@@ -75,15 +76,134 @@
         <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a>
         <a class="enlace-fila" href="cv.html">Ver mi hoja de vida</a>
       </div>
+      <ul class="leyenda" role="list" aria-label="Convenciones: las tres áreas de trabajo">
+        <li><a href="#terrenos"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg><strong>Terrenos</strong><span>Mapas, SIG y análisis espacial</span></a></li>
+        <li><a href="#negocios"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg><strong>Negocios</strong><span>Landings, Google Maps y contenido</span></a></li>
+        <li><a href="#procesos"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-procesos"/></svg><strong>Procesos</strong><span>Automatización y agentes de IA</span></a></li>
+      </ul>
     </div>
     <figure class="portada__datos">
-      <img class="portada__puntos" src="assets/colombia-puntos.svg" width="726" height="1000" fetchpriority="high"
-           alt="Colombia dibujada con 827 puntos; el tamaño de cada punto es la altitud del terreno.">
-      <figcaption>Colombia en 827 puntos: cada uno es una celda de altitud y su tamaño es la altura (SRTM/Terrarium).</figcaption>
+      <div class="portada__mapa">
+        <img class="portada__puntos" src="assets/colombia-puntos.svg" width="726" height="1000" fetchpriority="high"
+             alt="Colombia dibujada con 827 puntos; el tamaño de cada punto es la altitud del terreno.">
+      </div>
+      <figcaption>Colombia en 827 puntos: cada uno es una celda de altitud y su tamaño es la altura (SRTM/Terrarium). La X marca el cruce del Ecuador con el meridiano 75°&nbsp;O.</figcaption>
     </figure>
   </section>
 
-  
+
+  <section class="destacados" id="destacados" aria-labelledby="destacados-titulo">
+    <div class="contenedor destacados__cab">
+      <h2 class="titular" id="destacados-titulo">Destacados</h2>
+      <p>Apps, mapas, vídeos y webs hechos en GeomatiX.</p>
+    </div>
+    <div class="carrusel carrusel--escena" data-carrusel data-auto="7000" data-nombre="Proyectos destacados">
+      <ul class="carrusel__pista" role="list">
+
+        <li class="lamina" id="dest-yuvax">
+          <div class="lamina__media lamina__media--campo media-app">
+            <img class="media-app__detras" src="assets/destacados/yuvax-centro-720.webp" srcset="assets/destacados/yuvax-centro-720.webp 720w, assets/destacados/yuvax-centro-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Plantilla «Centro de mando» de YuvaX en modo oscuro, con indicadores de tareas, metas y proyectos de ejemplo.">
+            <img class="media-app__delante" src="assets/destacados/yuvax-inicio-720.webp" srcset="assets/destacados/yuvax-inicio-720.webp 720w, assets/destacados/yuvax-inicio-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
+                 alt="Pantalla de inicio de YuvaX con la barra lateral de páginas, los accesos rápidos y cuatro caminos para empezar.">
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">App para Windows · gratis</p>
+            <h3 class="lamina__titulo">YuvaX</h3>
+            <p>Notas, tareas y bases de datos en tu equipo, sin cuenta. Antes se llamaba Yuva; va en la versión 0.7.4.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="https://geomatix7.github.io/YuvaX/" target="_blank" rel="noopener">Probar en el navegador<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+              <a class="enlace-fila" href="https://github.com/GeomatiX7/YuvaX" target="_blank" rel="noopener">YuvaX en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            </p>
+          </div>
+        </li>
+
+        <li class="lamina" id="dest-mapa">
+          <div class="lamina__media media-mapa">
+            <img src="assets/img/mapa-error-digitalizacion.jpg" width="1600" height="1132" loading="lazy" decoding="async"
+                 alt="Mapa del error de digitalización de construcciones en Trujillo, Valle del Cauca.">
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">Mapa · Trujillo, Valle del Cauca</p>
+            <h3 class="lamina__titulo">Error de digitalización de construcciones</h3>
+            <p>278&nbsp;construcciones digitalizadas sobre la ortofoto y comparadas con 265&nbsp;predios, en ArcGIS Pro.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="assets/img/mapa-error-digitalizacion.jpg" target="_blank" rel="noopener">Abrir el mapa<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+              <a class="enlace-fila" href="#est-t1">Ver la ficha<span class="solo-lectores"> del error de digitalización</span></a>
+            </p>
+          </div>
+        </li>
+
+        <li class="lamina" id="dest-videos">
+          <div class="lamina__media media-dos">
+            <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy" decoding="async"
+                 alt="Portada del vídeo «¿Por qué tiembla en Chaparral?».">
+            <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy" decoding="async"
+                 alt="Portada del vídeo «El mar se está comiendo a Colombia».">
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">Vídeos · GeomatiX</p>
+            <h3 class="lamina__titulo">Colombia explicada con mapas</h3>
+            <p>Sismos, costas, satélites y territorio con datos de fuentes oficiales, y la fuente siempre en pantalla.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="https://www.youtube.com/@GeomatiX7" target="_blank" rel="noopener">Ver el canal en YouTube<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+              <a class="enlace-fila" href="#est-t2">Fichas de los vídeos</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="lamina" id="dest-libriki">
+          <div class="lamina__media lamina__media--campo media-libros">
+            <img src="assets/destacados/libriki-estanteria.svg" width="600" height="430" loading="lazy" decoding="async" alt="">
+            <p class="media-libros__nota">Ilustración</p>
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">App para Windows · gratis</p>
+            <h3 class="lamina__titulo">Libriki</h3>
+            <p>Biblioteca 3D para leer y escribir: libros, cómics, manga y revistas en una estantería que puedes recorrer. Versión 0.2.0.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="https://github.com/GeomatiX7/Libriki-app" target="_blank" rel="noopener">Libriki en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+            </p>
+          </div>
+        </li>
+
+        <li class="lamina" id="dest-piezas">
+          <div class="lamina__media media-dos">
+            <img src="assets/piezas/a1-1-m.jpg" width="495" height="640" loading="lazy" decoding="async"
+                 alt="Mapa de aptitud para el cultivo de zanahoria en el Valle del Cauca.">
+            <img src="assets/piezas/a3-1-m.jpg" width="452" height="640" loading="lazy" decoding="async"
+                 alt="Mapa de isócronas de los tiempos de entrega de un negocio en Cali.">
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">Piezas · Valle del Cauca y Cali</p>
+            <h3 class="lamina__titulo">Mapas que sirven para decidir</h3>
+            <p>Aptitud de cuatro cultivos con seis criterios e isócronas de tiempos de entrega de un negocio.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="piezas.html">Ver las 10 piezas</a>
+            </p>
+          </div>
+        </li>
+
+        <li class="lamina" id="dest-demo">
+          <div class="lamina__media media-web">
+            <img src="assets/destacados/demo-ceiba-720.webp" srcset="assets/destacados/demo-ceiba-720.webp 720w, assets/destacados/demo-ceiba-1200.webp 1200w" sizes="(min-width: 64rem) 42rem, 90vw" width="1200" height="676" loading="lazy" decoding="async"
+                 alt="Demo de la página de Panadería La Ceiba, un negocio ficticio: plano de calles con pin y tarjeta con botón de WhatsApp.">
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">Web · demo de negocio ficticio</p>
+            <h3 class="lamina__titulo">Tu negocio en el mapa</h3>
+            <p>«Panadería La Ceiba» no existe: es la muestra de la landing que armo para negocios locales.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="/demos/panaderia-la-ceiba/">Ver la demo</a>
+              <a class="enlace-fila" href="#of-2">Ver la oferta</a>
+            </p>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+  </section>
+
   <div class="contenedor">
   <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
     <div class="trabajo__intro">
@@ -125,7 +245,8 @@
           <p class="grupo__sub">Mapas, SIG y análisis espacial</p>
         </div>
       </header>
-      <div class="fichas" data-pgstyl3-recurso="rejilla-bento">
+      <div class="carrusel carrusel--fichas" data-carrusel data-nombre="Trabajos de Terrenos">
+      <div class="fichas carrusel__pista" data-pgstyl3-recurso="rejilla-bento">
 
         <article class="est est--ancha est--g7" id="est-t1" data-bloque="mapa-g7">
           <figure class="est__fig">
@@ -156,7 +277,7 @@
           </div>
         </article>
 
-        <article class="est" id="est-a1">
+        <article class="est est--retrato" id="est-a1">
           <figure class="est__fig">
             <div class="est__ventana">
               <a href="piezas.html#a1" aria-label="Ver la pieza A1 en las piezas">
@@ -174,7 +295,7 @@
           </div>
         </article>
 
-        <article class="est" id="est-t2">
+        <article class="est est--alta" id="est-t2">
           <figure class="est__fig">
             <div class="est__ventana">
               <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy"
@@ -198,11 +319,7 @@
           </div>
         </article>
 
-        <details class="mas">
-          <summary>Ver más trabajos de Terrenos (4)</summary>
-          <div class="fichas">
-
-            <article class="est" id="est-t3">
+            <article class="est est--alta" id="est-t3">
               <figure class="est__fig">
                 <div class="est__ventana">
                   <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy"
@@ -226,7 +343,7 @@
               </div>
             </article>
 
-            <article class="est" id="est-t4">
+            <article class="est est--retrato" id="est-t4">
               <figure class="est__fig">
                 <div class="est__ventana">
                   <img src="assets/img/carrusel-oro.jpg" width="720" height="900" loading="lazy"
@@ -292,9 +409,7 @@
               </div>
             </article>
 
-          </div>
-        </details>
-
+      </div>
       </div>
     </section>
 
@@ -307,7 +422,8 @@
           <p class="grupo__sub">Landings, Google Maps y contenido</p>
         </div>
       </header>
-      <div class="fichas">
+      <div class="carrusel carrusel--fichas" data-carrusel data-nombre="Trabajos de Negocios">
+      <div class="fichas carrusel__pista">
 
         <article class="est est--ancha est--texto" id="est-n1">
           <div class="est__texto">
@@ -330,7 +446,7 @@
           </div>
         </article>
 
-        <article class="est est--ancha" id="est-a3">
+        <article class="est est--ancha est--retrato" id="est-a3">
           <figure class="est__fig">
             <div class="est__ventana">
               <a href="piezas.html#a3" aria-label="Ver la pieza A3 en las piezas">
@@ -373,6 +489,7 @@
         </article>
 
       </div>
+      </div>
     </section>
 
     
@@ -384,7 +501,8 @@
           <p class="grupo__sub">Automatización y agentes de IA</p>
         </div>
       </header>
-      <div class="fichas">
+      <div class="carrusel carrusel--fichas" data-carrusel data-nombre="Trabajos de Procesos">
+      <div class="fichas carrusel__pista">
 
         <article class="est est--texto" id="est-p1">
           <div class="est__texto">
@@ -410,10 +528,6 @@
           </div>
         </article>
 
-        <details class="mas">
-          <summary>Ver más trabajos de Procesos (3)</summary>
-          <div class="fichas fichas--3">
-
             <article class="est est--texto" id="est-p3">
               <div class="est__texto">
                 <p class="est__rotulo">Agentes de IA</p>
@@ -424,23 +538,26 @@
 
             <article class="est est--texto" id="est-p4">
               <div class="est__texto">
-                <p class="est__rotulo">App de escritorio</p>
+                <p class="est__rotulo">App para Windows · gratis</p>
                 <h4 class="est__titulo est__titulo--marca">Libriki</h4>
-                <p>App de escritorio con instalador: una biblioteca de PDF con portadas. <a href="https://github.com/GeomatiX7/Libriki-app">Ver en GitHub</a>. Proyecto propio, 2026.</p>
+                <p>Biblioteca 3D para leer y escribir: libros, cómics, manga y revistas en una estantería que puedes recorrer, con lector propio y un taller para escribir. Versión 0.2.0. Proyecto propio, 2026.</p>
+                <a class="abrir" href="https://github.com/GeomatiX7/Libriki-app" target="_blank" rel="noopener">Libriki en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
               </div>
             </article>
 
             <article class="est est--texto" id="est-p5">
               <div class="est__texto">
-                <p class="est__rotulo">Espacio de trabajo</p>
-                <h4 class="est__titulo est__titulo--marca">Yuva</h4>
-                <p>Espacio de trabajo local-first, sin cuenta ni internet: editor de bloques, bases de datos con 11&nbsp;vistas, 12&nbsp;plantillas, recordatorios y copias cifradas, en español e inglés, con un servidor MCP para Claude. TypeScript, Electron y React; instalador de Windows y versión web. En desarrollo: <a href="https://github.com/GeomatiX7/YuvaX">ver en GitHub</a>. Proyecto propio, 2026.</p>
+                <p class="est__rotulo">App para Windows · gratis</p>
+                <h4 class="est__titulo est__titulo--marca">YuvaX</h4>
+                <p>Antes Yuva. Notas, tareas y bases de datos en tu equipo, sin cuenta ni internet: editor de bloques, bases de datos con 11&nbsp;vistas, 12&nbsp;plantillas, recordatorios y copias cifradas, en español e inglés, con un servidor MCP para Claude. TypeScript, Electron y React; instalador de Windows y versión web. Versión 0.7.4. Proyecto propio, 2026.</p>
+                <p class="lamina__enlaces">
+                  <a class="abrir" href="https://geomatix7.github.io/YuvaX/" target="_blank" rel="noopener">Probar en el navegador<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+                  <a class="abrir" href="https://github.com/GeomatiX7/YuvaX" target="_blank" rel="noopener">YuvaX en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+                </p>
               </div>
             </article>
 
-          </div>
-        </details>
-
+      </div>
       </div>
     </section>
   </section>
@@ -453,7 +570,8 @@
     <p class="seccion__intro">Cada oferta cubre un área. Pulsa el botón y se abre WhatsApp con el mensaje ya escrito.</p>
     <p class="nota-lanzamiento">Lanzamiento para los 3 primeros cupos de cada área</p>
 
-    <div class="ofertas">
+    <div class="carrusel carrusel--ofertas" data-carrusel data-nombre="Ofertas">
+    <div class="ofertas carrusel__pista">
       <article class="oferta" aria-labelledby="of-1">
         <div class="oferta__id">
           <p class="oferta__area"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg>Terrenos</p>
@@ -461,13 +579,16 @@
           <p>Tienes un informe, una propuesta, una licitación o un proyecto y necesitas un mapa claro y correcto ya.</p>
         </div>
         <div class="oferta__que">
-          <ul role="list">
-            <li>1 mapa de localización o temático en PDF y PNG de alta resolución</li>
-            <li>Con norte, escala gráfica, leyenda, fuente de los datos y sistema de referencia</li>
-            <li>Crédito de autoría «Jhon Quevedo · GeomatiX» y 2 rondas de ajustes</li>
-          </ul>
-          <p><strong>Plazo:</strong> 48 horas desde que recibo los datos. <strong>Necesito:</strong> la zona (coordenadas, dirección o archivo), el propósito y los datos que tengas.</p>
-          <p class="oferta__no">No incluye trabajo de campo, levantamientos con equipo, firmas profesionales (todavía no tengo tarjeta profesional) ni hacer el trabajo académico de otra persona.</p>
+          <details class="oferta__det" open>
+            <summary>Qué incluye y qué no</summary>
+            <ul role="list">
+              <li>1 mapa de localización o temático en PDF y PNG de alta resolución</li>
+              <li>Con norte, escala gráfica, leyenda, fuente de los datos y sistema de referencia</li>
+              <li>Crédito de autoría «Jhon Quevedo · GeomatiX» y 2 rondas de ajustes</li>
+            </ul>
+            <p><strong>Plazo:</strong> 48 horas desde que recibo los datos. <strong>Necesito:</strong> la zona (coordenadas, dirección o archivo), el propósito y los datos que tengas.</p>
+            <p class="oferta__no">No incluye trabajo de campo, levantamientos con equipo, firmas profesionales (todavía no tengo tarjeta profesional) ni hacer el trabajo académico de otra persona.</p>
+          </details>
         </div>
         <div class="oferta__pago">
           <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
@@ -483,13 +604,16 @@
           <p>Tu negocio tiene buenas reseñas, pero no aparece bien en internet: sin web, con una web vieja o con el perfil de Google incompleto.</p>
         </div>
         <div class="oferta__que">
-          <ul role="list">
-            <li>Landing de una página: inicio, servicios o productos, ubicación con mapa, preguntas frecuentes y botón de WhatsApp con mensaje listo; adaptada a celular y publicada en un alojamiento gratuito</li>
-            <li>Perfil de Empresa en Google (ubicación, horarios, fotos, categorías y descripción), enviado a verificación: la aprobación la decide Google</li>
-            <li>Revisión medida en 3 tamaños de pantalla y 1 ronda de cambios</li>
-          </ul>
-          <p><strong>Plazo:</strong> 3 días hábiles desde que recibo los datos. <strong>Necesito:</strong> logo (si hay), fotos, servicios con precios, WhatsApp, dirección, horarios y acceso al correo con el que se administrará el perfil de Google.</p>
-          <p class="oferta__no">No incluye dominio propio (lo pagas tú, a tu nombre, cada año), tienda con pagos en línea ni sesión de fotos.</p>
+          <details class="oferta__det" open>
+            <summary>Qué incluye y qué no</summary>
+            <ul role="list">
+              <li>Landing de una página: inicio, servicios o productos, ubicación con mapa, preguntas frecuentes y botón de WhatsApp con mensaje listo; adaptada a celular y publicada en un alojamiento gratuito</li>
+              <li>Perfil de Empresa en Google (ubicación, horarios, fotos, categorías y descripción), enviado a verificación: la aprobación la decide Google</li>
+              <li>Revisión medida en 3 tamaños de pantalla y 1 ronda de cambios</li>
+            </ul>
+            <p><strong>Plazo:</strong> 3 días hábiles desde que recibo los datos. <strong>Necesito:</strong> logo (si hay), fotos, servicios con precios, WhatsApp, dirección, horarios y acceso al correo con el que se administrará el perfil de Google.</p>
+            <p class="oferta__no">No incluye dominio propio (lo pagas tú, a tu nombre, cada año), tienda con pagos en línea ni sesión de fotos.</p>
+          </details>
         </div>
         <div class="oferta__pago">
           <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
@@ -505,14 +629,17 @@
           <p>Respondes lo mismo todo el día, pierdes pedidos o copias datos a mano.</p>
         </div>
         <div class="oferta__que">
-          <ul role="list">
-            <li>WhatsApp Business organizado: catálogo, respuestas rápidas, etiquetas, mensaje de bienvenida y de ausencia</li>
-            <li>Formulario u hoja de cálculo que se llena sola con tus pedidos o citas, y un aviso cuando llega uno</li>
-            <li>Informe semanal automático (ventas, pedidos o citas) a tu correo</li>
-            <li>Manual de una página y 2 semanas de soporte</li>
-          </ul>
-          <p><strong>Plazo:</strong> 5 días hábiles.</p>
-          <p class="oferta__no">No incluye la API oficial de WhatsApp ni costos de terceros.</p>
+          <details class="oferta__det" open>
+            <summary>Qué incluye y qué no</summary>
+            <ul role="list">
+              <li>WhatsApp Business organizado: catálogo, respuestas rápidas, etiquetas, mensaje de bienvenida y de ausencia</li>
+              <li>Formulario u hoja de cálculo que se llena sola con tus pedidos o citas, y un aviso cuando llega uno</li>
+              <li>Informe semanal automático (ventas, pedidos o citas) a tu correo</li>
+              <li>Manual de una página y 2 semanas de soporte</li>
+            </ul>
+            <p><strong>Plazo:</strong> 5 días hábiles.</p>
+            <p class="oferta__no">No incluye la API oficial de WhatsApp ni costos de terceros.</p>
+          </details>
         </div>
         <div class="oferta__pago">
           <p class="oferta__etiqueta">Lanzamiento · 3 primeros cupos por área</p>
@@ -520,6 +647,7 @@
           <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX.%20Quiero%20ordenar%20mi%20WhatsApp%20y%20mis%20datos.%20Esto%20es%20lo%20que%20hoy%20hago%20a%20mano%3A%20"><span class="solo-lectores">Quiero ordenar mi WhatsApp por WhatsApp. </span>Escríbeme para cotizar</a>
         </div>
       </article>
+    </div>
     </div>
 
     <div class="ofertas__pie" id="complementos">
@@ -602,9 +730,19 @@
   function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
   boton.addEventListener('click', function () {
     var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
-    raiz.setAttribute('data-tema', nuevo);
-    try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
-    pintar();
+    function aplicar() {
+      raiz.setAttribute('data-tema', nuevo);
+      try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+      pintar();
+    }
+    /* el modo nuevo se abre en círculo desde el botón; sin soporte o con movimiento reducido, cambia de una */
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { aplicar(); return; }
+    var r = boton.getBoundingClientRect();
+    raiz.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
+    raiz.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
+    raiz.classList.add('cambia-tema');
+    function fin() { raiz.classList.remove('cambia-tema'); }
+    document.startViewTransition(aplicar).finished.then(fin, fin);
   });
   if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
   pintar();

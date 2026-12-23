@@ -9,7 +9,7 @@
      1 base · 2 tipografía · 3 botones · 4 cabecera (marca, modo, navegación) · 5 campo y portada
      6 trabajo (intro y filtro) · 7 fichas de trabajo (.est) · 8 ofertas · 9 método · 10 sobre mí
      11 cierre (pie) · 12 filtro de áreas con :has() · 13 piezas.html · 14 cv.html · 15 404.html
-     16 movimiento · 17 impresión
+     16 movimiento · 17 impresión · 18 portada viva · 19 carruseles · 20 destacados · 21 celular
    ========================================================================== */
 
 /* ---------- 1. Base ---------- */
@@ -29,6 +29,8 @@
   --s-9: var(--space-section);
   --gutter: 1.25rem;   /* margen lateral del contenido */
   --inset: 0.5rem;     /* margen lateral de los campos de color */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 @media (min-width: 48rem) {
   :root { --gutter: 2rem; --inset: 1rem; }
@@ -112,7 +114,7 @@ input:focus-visible { outline: 0; }
   line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
 }
 .boton:hover { background: var(--color-acento-fuerte); color: var(--color-sobre-acento); }
-.boton:active { transform: translateY(1px); }
+.boton:active { transform: scale(0.97); }
 .boton[aria-disabled="true"] {
   background: var(--color-hundido); color: var(--color-tinta-suave);
   box-shadow: inset 0 0 0 2px var(--color-control); cursor: not-allowed;
@@ -127,7 +129,6 @@ input:focus-visible { outline: 0; }
 @media (max-width: 39.99rem) {
   .cabecera .boton--cab { background: transparent; color: var(--color-tinta); box-shadow: inset 0 0 0 2px var(--color-control); }
   .cabecera .boton--cab:hover { background: var(--color-hundido); color: var(--color-tinta); }
-  .portada .acciones .enlace-fila { display: none; }
 }
 .enlace-fila { display: inline-flex; align-items: center; min-height: var(--objetivo-minimo); }
 
@@ -182,6 +183,11 @@ input:focus-visible { outline: 0; }
 }
 .nav a:hover { background: var(--color-hundido); color: var(--color-tinta); }
 .nav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--color-acento); }
+/* en celular caben las cinco: «Hoja de vida» quedaba fuera de la pantalla */
+@media (max-width: 29.99rem) {
+  .nav { justify-content: space-between; gap: 0; }
+  .nav a { padding: 0 var(--s-1); font-size: var(--font-label-size); }
+}
 @media (min-width: 64rem) {
   .nav { order: 1; flex: 0 1 auto; margin: 0 auto; padding: 0; overflow: visible; gap: var(--s-2); }
   .cabecera { flex-wrap: nowrap; }
@@ -310,7 +316,7 @@ h1.lema a:hover { text-decoration-thickness: 0.16em; }
 .fichas { display: grid; gap: var(--s-7) var(--s-5); grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 40rem) { .fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .fichas--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.fichas > .est--ancha, .fichas > details.mas { grid-column: 1 / -1; }
+.fichas > .est--ancha { grid-column: 1 / -1; }
 
 /* ---------- 7. Fichas de trabajo (.est): imagen primero, texto debajo ---------- */
 .est { display: grid; gap: var(--s-4); align-content: start; font-size: var(--font-small-size); min-width: 0; }
@@ -342,7 +348,7 @@ h1.lema a:hover { text-decoration-thickness: 0.16em; }
 .datos dt { font-size: var(--font-label-size); font-weight: var(--font-label-weight); color: var(--color-tinta-suave); }
 .datos dd { margin: 0; overflow-wrap: anywhere; }
 
-/* «Ficha técnica» y «Ver más trabajos»: el mismo desplegable */
+/* «Ficha técnica»: desplegable (también lo usa el filtro de herramientas de piezas) */
 details > summary {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s-3);
   min-height: var(--objetivo-minimo); cursor: pointer; list-style: none;
@@ -356,14 +362,6 @@ details > summary::after {
 details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
 details.ficha-tecnica { border-top: 1px solid var(--color-borde); }
 details.ficha-tecnica[open] > summary { margin-bottom: var(--s-2); }
-details.mas > summary {
-  min-height: 3.5rem; padding: 0 var(--s-5);
-  border: 2px solid var(--color-control); border-radius: var(--radius-control);
-  font-size: var(--font-body-size);
-}
-details.mas > summary:hover { border-color: var(--color-tinta); background: var(--color-hundido); }
-details.mas[open] > summary { margin-bottom: var(--s-6); }
-
 /* ficha de solo texto (Procesos y N1): una caja, sin imagen */
 .est--texto {
   padding: var(--s-5); background: var(--color-superficie);
@@ -383,7 +381,7 @@ details.mas[open] > summary { margin-bottom: var(--s-6); }
 .est--duo .est__ventana { aspect-ratio: 9 / 14; }
 /* fichas sencillas de a dos: en escritorio, imagen a la izquierda y texto a la derecha */
 @media (min-width: 64rem) {
-  .fichas:not(.fichas--3) > .est:not(.est--ancha):not(.est--texto):not(.pieza) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-5); align-items: start; }
+  .fichas:not(.fichas--3):not(.carrusel__pista) > .est:not(.est--ancha):not(.est--texto):not(.pieza) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--s-5); align-items: start; }
 }
 
 /* ---------- 8. Ofertas: una fila por área ---------- */
@@ -406,6 +404,12 @@ details.mas[open] > summary { margin-bottom: var(--s-6); }
   font-size: var(--font-subtitle-size); line-height: 1.1; letter-spacing: var(--font-title-letter-spacing); text-wrap: balance;
 }
 .oferta__que { display: grid; gap: var(--s-3); align-content: start; font-size: var(--font-small-size); }
+.oferta__det > * + * { margin-top: var(--s-3); }
+.oferta__det > summary { border-block: 1px solid var(--color-borde); }
+@media (min-width: 48rem) {
+  .oferta__det > summary { display: none; }
+  .oferta__det > summary + * { margin-top: 0; }
+}
 .oferta__que ul { display: grid; gap: var(--s-2); }
 .oferta__que li { position: relative; padding-left: var(--s-5); }
 .oferta__que li::before {
@@ -478,14 +482,41 @@ body:has(#capa-negocios:not(:checked)) .grupo[data-capa="negocios"],
 body:has(#capa-procesos:not(:checked)) .grupo[data-capa="procesos"] { display: none; }
 body:has(#capa-terrenos:not(:checked)):has(#capa-negocios:not(:checked)):has(#capa-procesos:not(:checked)) .vacio { display: block; }
 
-/* ---------- 16. Movimiento: un solo momento, y solo si la persona no pidió reducirlo ---------- */
+/* ---------- 16. Movimiento: transform y opacity; solo si la persona no pidió reducirlo ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .boton, .tema, .chip__cuerpo, .nav a { transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out; }
+  .boton, .tema, .chip__cuerpo, .nav a, .carrusel__btn, .portada__pausa {
+    transition: transform 160ms var(--ease-out), background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, opacity 160ms ease-out;
+  }
+  .carrusel__btn:active, .portada__pausa:active { transform: scale(0.95); }
+  .chip input:active ~ .chip__cuerpo { transform: scale(0.97); }
   .est__ventana { transition: box-shadow 150ms ease-out; }
+  .est__ventana img, .lamina__media img, .leyenda .sim { transition: transform 400ms var(--ease-out); }
+  .lamina { transition: transform 450ms var(--ease-out); }
+  .lamina > * { transition: opacity 450ms var(--ease-out); }
+  .carrusel__punto span { transition: width 250ms var(--ease-out); }
+  .portada__mapa img { transition: opacity 200ms ease-out; }
   /* la Colombia de puntos sube 12 px al cargar; nunca parte de opacidad 0 (una captura o una lectura temprana la ve) */
-  .portada__puntos { animation: aparece 700ms ease-out; }
+  .portada:not(.portada--viva) .portada__puntos { animation: aparece 700ms ease-out; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .boton:hover:not([aria-disabled="true"]) { transform: translateY(-2px); }
+  .boton:hover:active:not([aria-disabled="true"]) { transform: scale(0.97); }
+  .est:hover .est__ventana img { transform: scale(1.03); }
+  .lamina.is-activa:hover .media-mapa img, .lamina.is-activa:hover .media-web img, .lamina.is-activa:hover .media-libros img { transform: scale(1.03); }
+  .lamina.is-activa:hover .media-app__delante { transform: translateY(-0.5rem); }
+  .lamina.is-activa:hover .media-dos img:first-child { transform: translateY(-0.375rem); }
+  .lamina.is-activa:hover .media-dos img:last-child { transform: translateY(0.375rem); }
+  .leyenda a:hover .sim { transform: translateX(0.25rem); }
 }
 @keyframes aparece { from { transform: translateY(0.75rem); } to { transform: none; } }
+
+/* cambio de modo claro/oscuro: el nuevo se abre en círculo desde el botón (la clase la pone el script del botón) */
+.cambia-tema::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+.cambia-tema::view-transition-new(root) { mix-blend-mode: normal; animation: revela 480ms cubic-bezier(0.77, 0, 0.175, 1) both; }
+@keyframes revela {
+  from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); }
+  to { clip-path: circle(160vmax at var(--tx, 100%) var(--ty, 0)); }
+}
 
 /* ---------- 13. piezas.html: galería filtrable (el filtro y el estado vacío se apoyan en :has(), al final) ---------- */
 .piezas { padding-top: var(--s-5); }
@@ -624,12 +655,222 @@ details.filtro__mas[open] > summary { margin-bottom: var(--s-3); }
   .portada--404 .portada__puntos { width: 30%; }
 }
 
+/* ---------- 18. Portada viva (solo index): convenciones bajo los botones y Colombia en relieve ---------- */
+.portada__mapa { position: relative; }
+.portada--viva .portada__texto { padding-bottom: var(--s-2); }
+.leyenda {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3);
+  max-width: 40rem; margin-top: var(--s-6);
+}
+.leyenda a {
+  display: grid; gap: var(--s-1); align-content: start; height: 100%; padding-top: var(--s-3);
+  border-top: 1px solid var(--color-campo-borde); text-decoration: none; overflow-wrap: normal;
+}
+.leyenda a:hover { border-top-color: var(--color-senal); }
+.leyenda .sim { color: var(--color-senal); }
+.leyenda strong { font-size: var(--font-small-size); line-height: 1.2; }
+.leyenda span { font-size: var(--font-label-size); line-height: 1.35; color: var(--color-sobre-campo-suave); }
+@media (max-width: 39.99rem) { .portada--viva .acciones .enlace-fila { display: none; } }
+
+.portada--viva .portada__datos { padding: 0 var(--s-5) var(--s-5); }
+.portada--viva .portada__mapa { aspect-ratio: 1 / 1.04; }
+.portada--viva .portada__puntos {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0;
+  aspect-ratio: auto; object-fit: contain;
+}
+.portada__mapa canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; }
+/* con el lienzo dibujado el SVG queda como respaldo oculto (sigue en el árbol: su alt describe la figura) */
+.portada__mapa.con-lienzo img { opacity: 0; }
+.portada__pausa {
+  display: inline-flex; align-items: center; gap: var(--s-2); justify-self: start;
+  min-height: var(--objetivo-minimo); padding: var(--s-1) var(--s-4);
+  background: var(--color-campo); color: var(--color-sobre-campo);
+  border: 1px solid var(--color-campo-borde); border-radius: var(--radius-punto);
+  font: inherit; font-size: var(--font-label-size); font-weight: var(--font-label-weight); cursor: pointer;
+  pointer-events: auto;
+}
+.portada__pausa:hover { border-color: var(--color-sobre-campo); }
+.portada__pausa svg { width: 14px; height: 14px; fill: currentColor; }
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  /* tableta: la leyenda del mapa y la pausa van al lado, no debajo */
+  .portada--viva .portada__datos { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: 1fr auto auto; column-gap: var(--s-5); }
+  .portada--viva .portada__mapa { grid-column: 2; grid-row: 1 / -1; }
+  .portada--viva .portada__datos figcaption { grid-column: 1; grid-row: 2; }
+  .portada--viva .portada__pausa { grid-column: 1; grid-row: 3; }
+}
+@media (min-width: 64rem) {
+  .portada--viva { min-height: min(46rem, 90svh); }
+  .portada--viva .portada__texto { padding-bottom: 10.5rem; }
+  /* el titular se mide también con el alto de la ventana, para que Destacados asome */
+  .portada--viva h1.lema { font-size: clamp(3rem, min(6vw, 9.5svh), 5.5rem); }
+  .portada--viva .portada__datos { padding: 0; }
+  .portada--viva .portada__mapa { position: absolute; top: var(--s-4); right: 0; bottom: var(--s-4); width: 47%; aspect-ratio: auto; pointer-events: auto; }
+  .portada--viva .portada__datos figcaption { max-width: 26rem; bottom: var(--s-7); }
+  .portada__pausa { position: absolute; right: var(--s-5); top: var(--s-5); }
+}
+
+/* ---------- 19. Carruseles ----------
+   Base sin JS: fila con scroll-snap y barra de desplazamiento a la vista (no se oculta nada).
+   app.js agrega .es-activo, los botones, la posición, el arrastre con ratón y el avance automático. */
+.carrusel { min-width: 0; }
+.carrusel__pista {
+  position: relative; display: flex; gap: var(--s-4);
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  padding: var(--s-1) var(--s-1) var(--s-3); scroll-padding-inline: var(--s-1);
+  scrollbar-width: thin; scrollbar-color: var(--color-control) transparent;
+}
+.carrusel__pista > * { flex: 0 0 auto; scroll-snap-align: start; min-width: 0; }
+.carrusel.es-activo.desborda .carrusel__pista { scrollbar-width: none; cursor: grab; }
+.carrusel.es-activo.desborda .carrusel__pista::-webkit-scrollbar { display: none; }
+.carrusel.es-activo .carrusel__pista.arrastrando { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.carrusel__pista img, .carrusel__pista a { -webkit-user-drag: none; }
+
+.carrusel__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--s-2); }
+.carrusel__barra[hidden] { display: none; }
+.carrusel__btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--objetivo-minimo); height: var(--objetivo-minimo); padding: 0;
+  background: transparent; color: var(--color-tinta);
+  border: 2px solid var(--color-control); border-radius: var(--radius-punto); cursor: pointer;
+}
+/* el icono no recibe el puntero: al cambiarlo (pausa/seguir) no se dispara otra vez «puntero encima» */
+.carrusel__btn svg { pointer-events: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.carrusel__btn svg.lleno { fill: currentColor; stroke: none; }
+.carrusel__btn[hidden] { display: none; }
+.carrusel__btn:hover { background: var(--color-hundido); border-color: var(--color-tinta); }
+.carrusel__btn[aria-disabled="true"] { opacity: 0.35; cursor: default; background: transparent; border-color: var(--color-control); }
+.carrusel__pos { min-width: 5.5rem; font-size: var(--font-label-size); font-weight: var(--font-label-weight); color: var(--color-tinta-suave); font-variant-numeric: tabular-nums; }
+.carrusel__linea { flex: 1 1 4rem; height: 4px; overflow: hidden; background: var(--color-borde); border-radius: var(--radius-punto); }
+.carrusel__linea i { display: block; width: 100%; height: 100%; background: var(--color-acento); transform-origin: left; }
+
+/* fichas de trabajo en fila */
+.carrusel--fichas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.fichas.carrusel__pista { display: flex; gap: var(--s-4); align-items: flex-start; }
+.fichas.carrusel__pista > .est {
+  flex-basis: min(23rem, 86%); padding: var(--s-3);
+  background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radius-card);
+}
+.fichas.carrusel__pista > .est:hover { border-color: var(--color-acento); }
+.fichas.carrusel__pista > .est:focus-within { border-color: var(--color-foco); }
+.fichas.carrusel__pista > .est--texto { padding: var(--s-5); }
+.fichas.carrusel__pista .est__texto { padding: 0 var(--s-2) var(--s-2); }
+.fichas.carrusel__pista > .est--texto .est__texto { padding: 0; }
+.fichas.carrusel__pista .est__ventana { aspect-ratio: 1; }
+.fichas.carrusel__pista .est--duo .est__ventana { aspect-ratio: 9 / 14; }
+/* las imágenes verticales no caben en un cuadrado sin quedar en miniatura */
+.fichas.carrusel__pista .est--alta .est__ventana { aspect-ratio: auto; height: 26rem; }
+.fichas.carrusel__pista .est--retrato .est__ventana { aspect-ratio: 4 / 5; }
+.fichas.carrusel__pista .est--g7 .est__ventana { aspect-ratio: 1600 / 1132; }
+.lamina__enlaces { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-5); }
+@media (min-width: 48rem) {
+  /* en fila, la imagen de las fichas anchas va arriba: al lado quedaba en miniatura */
+  .fichas.carrusel__pista > .est--ancha { grid-template-columns: minmax(0, 1fr); }
+  .fichas.carrusel__pista > .est--g7 { flex-basis: min(36rem, 92%); }
+  .fichas.carrusel__pista > .est--duo { flex-basis: min(34rem, 92%); }
+  .fichas.carrusel__pista .est--alta .est__ventana { height: 24rem; }
+}
+
+/* ofertas: fila deslizable en celular; desde 768 px vuelven a ser tres filas */
+.carrusel--ofertas { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); margin-top: var(--s-5); }
+.carrusel--ofertas .ofertas { margin-top: 0; }
+.ofertas.carrusel__pista > .oferta { flex-basis: 86%; align-content: start; }
+@media (min-width: 48rem) {
+  .ofertas.carrusel__pista { display: grid; overflow: visible; padding: 0; scroll-snap-type: none; }
+}
+
+/* ---------- 20. Destacados: el carrusel protagonista ---------- */
+.destacados { padding-top: var(--s-8); }
+.destacados__cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-2) var(--s-6); margin-bottom: var(--s-4); }
+.destacados__cab p { color: var(--color-tinta-suave); }
+.carrusel--escena .carrusel__pista {
+  --margen: max(var(--gutter), (100% - 78rem) / 2);
+  gap: var(--s-4); padding: var(--s-1) var(--margen) var(--s-3); scroll-padding-inline: var(--margen);
+}
+.lamina {
+  flex-basis: calc(100% - 1.25rem); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr;
+  overflow: hidden; background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radius-campo);
+}
+.carrusel--escena .carrusel__pista > .lamina { flex-basis: calc(100% - 1.25rem); }
+.lamina__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-hundido); }
+.lamina__media--campo { background: var(--color-campo); }
+.lamina__media img { filter: var(--imagen-filtro); }
+.lamina__texto { display: grid; gap: var(--s-3); align-content: center; padding: var(--s-5); }
+.lamina__titulo {
+  font-family: var(--font-display-family), var(--f-cuerpo); font-weight: 700; font-stretch: var(--font-display-stretch);
+  font-size: var(--font-subtitle-size); line-height: 1.08; letter-spacing: var(--font-title-letter-spacing); text-wrap: balance;
+}
+.media-app img { position: absolute; width: 82%; height: auto; border-radius: var(--s-3); box-shadow: 0 0 0 1px var(--color-campo-borde); }
+.media-app__detras { top: 8%; right: -10%; }
+.media-app__delante { left: 6%; bottom: -4%; }
+.media-mapa img, .media-web img { position: absolute; inset: var(--s-4); width: calc(100% - 2 * var(--s-4)); height: calc(100% - 2 * var(--s-4)); object-fit: contain; border-radius: var(--s-2); }
+.media-dos { display: flex; justify-content: center; gap: var(--s-4); padding: var(--s-4); }
+.media-dos img { flex: 0 1 auto; min-width: 0; max-width: calc(50% - var(--s-2)); height: 100%; object-fit: contain; }
+.media-libros img { position: absolute; inset: var(--s-4); width: calc(100% - 2 * var(--s-4)); height: calc(100% - 2 * var(--s-4)); object-fit: contain; }
+.media-libros__nota { position: absolute; right: var(--s-4); bottom: var(--s-2); font-size: var(--font-label-size); color: var(--color-sobre-campo-suave); }
+@media (min-width: 48rem) {
+  .carrusel--escena .carrusel__pista > .lamina { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); grid-template-rows: minmax(24rem, auto); }
+  .lamina__media { aspect-ratio: auto; }
+}
+@media (min-width: 64rem) {
+  .carrusel--escena .carrusel__pista > .lamina { flex-basis: 100%; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: minmax(30rem, auto); }
+  .lamina__texto { padding: var(--s-7); }
+  .lamina__titulo { font-size: var(--font-title-size); }
+}
+/* lo que asoma a los lados queda atrás */
+.carrusel--escena.es-activo .lamina:not(.is-activa) { transform: scale(0.955); }
+.carrusel--escena.es-activo .lamina:not(.is-activa) > * { opacity: 0.55; }
+.carrusel--escena .carrusel__barra { justify-content: center; width: min(100% - 2 * var(--gutter), 78rem); margin-inline: auto; margin-top: var(--s-2); }
+.carrusel__puntos { display: flex; flex-wrap: wrap; justify-content: center; }
+.carrusel__punto {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--objetivo-minimo); height: var(--objetivo-minimo); padding: 0 var(--s-1);
+  background: transparent; border: 0; cursor: pointer;
+}
+.carrusel__punto span { position: relative; width: 0.75rem; height: 0.5rem; overflow: hidden; background: var(--color-control); border-radius: var(--radius-punto); }
+.carrusel__punto[aria-current="true"] span { width: 2.25rem; background: var(--color-borde); }
+.carrusel__punto span i { position: absolute; inset: 0; background: var(--color-acento); transform: scaleX(0); transform-origin: left; }
+.carrusel__punto[aria-current="true"] span i { transform: none; }
+
+/* ---------- 21. Ajustes de celular ---------- */
+@media (max-width: 47.99rem) {
+  .destacados, .trabajo { padding-top: var(--s-7); }
+  .seccion { padding-top: var(--s-8); }
+  .grupo { margin-top: var(--s-7); }
+  .grupo__cab { margin-bottom: var(--s-4); }
+  .ruta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+  .ruta .paso__verbo { font-size: var(--font-ficha-size); }
+  .sobre__texto { font-size: var(--font-body-size); }
+  .pie { margin-top: var(--s-8); }
+  .pie__enlaces { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); }
+  .pie__enlaces a { font-size: var(--font-body-size); }
+  /* carruseles: menos alto en celular */
+  .fichas.carrusel__pista .est__ventana { aspect-ratio: 4 / 3; }
+  .fichas.carrusel__pista .est--duo .est__ventana { aspect-ratio: 9 / 14; }
+  .fichas.carrusel__pista > .est--g7, .fichas.carrusel__pista > .est--duo { flex-basis: 92%; }
+  .fichas.carrusel__pista .est--g7 .est__ventana img, .fichas.carrusel__pista .est--duo .est__ventana img { inset: var(--s-1); width: calc(100% - 2 * var(--s-1)); height: calc(100% - 2 * var(--s-1)); }
+  .lamina__media { aspect-ratio: 16 / 11; }
+  .lamina__texto { align-content: start; gap: var(--s-2); padding: var(--s-4); }
+  .carrusel--escena .carrusel__puntos { order: -1; flex-basis: 100%; }
+}
+@media (max-width: 39.99rem) {
+  .leyenda { gap: var(--s-2); margin-top: var(--s-5); }
+  .leyenda a { padding-top: var(--s-2); }
+  .leyenda span {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  /* la pausa va en una esquina del mapa, a la vista mientras se mueve */
+  .portada--viva .portada__mapa { grid-area: 1 / 1; aspect-ratio: 1 / 0.9; }
+  .portada--viva .portada__pausa { grid-area: 1 / 1; place-self: start end; position: relative; z-index: 1; justify-content: center; width: var(--objetivo-minimo); padding: 0; }
+  .portada__pausa span { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
 /* ---------- 17. Impresión: siempre claro (los tokens lo fuerzan), A4 y sin controles ---------- */
 @page { size: A4; margin: 10mm; }
 @media print {
   * { -webkit-print-color-adjust: economy; print-color-adjust: economy; }
   html { scroll-padding-top: 0; }
-  .saltar, .tema, .nav, .filtro, .cabecera, .pie, .nota-pdf, .cabecera__acciones .boton { display: none; }
+  .saltar, .tema, .nav, .filtro, .cabecera, .pie, .nota-pdf, .cabecera__acciones .boton, .carrusel__barra, .portada__pausa { display: none; }
   a { text-decoration: none; color: inherit; }
   .cv-pagina main { padding: 0; }
   /* la hoja de vida a lo ancho del papel; los textos bajan a tamaños de papel (pt) */
@@ -647,4 +888,8 @@ details.filtro__mas[open] > summary { margin-bottom: var(--s-3); }
   .cv__lateral { padding-left: 4mm; border-left: 1px solid var(--color-borde); }
   .cv__bloque + .cv__bloque { margin-top: 3mm; }
   .proy, .cv__bloque { break-inside: avoid; }
+  /* al imprimir, los carruseles se despliegan para que no se corte nada */
+  .carrusel__pista, .fichas.carrusel__pista, .ofertas.carrusel__pista { display: flex; flex-wrap: wrap; overflow: visible; padding: 0; }
+  .carrusel--escena.es-activo .lamina:not(.is-activa) { transform: none; }
+  .carrusel--escena.es-activo .lamina:not(.is-activa) > * { opacity: 1; }
 }
