@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplos · Jhon Quevedo · GeomatiX · Laboratorio interactivo</title>
+<meta name="description" content="Ejemplos que puedes tocar, de Jhon Quevedo (GeomatiX): sismos en vivo del USGS, la costa de Isla Salamanca en 1985 y 2026, un medidor geodésico, un pedido que se automatiza y cuatro webs de muestra.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1020" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Ejemplos · Jhon Quevedo · GeomatiX">
+<meta property="og:description" content="Sismos en vivo, costa antes y después, un medidor sobre el mapa y un pedido automatizado. Todo se puede tocar.">
+<meta property="og:url" content="https://geomatix7.github.io/ejemplos.html">
+<meta property="og:image" content="https://geomatix7.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://geomatix7.github.io/ejemplos.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 100'%3E%3Cpath fill='%232138CE' d='M0 0H17L25 38L33 0H50L34 50L50 100H33L25 62L17 100H0L16 50Z'/%3E%3C/svg%3E">
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  raiz.classList.add('js');
+  try {
+    var t = localStorage.getItem('geomatix-tema');
+    if (t === 'claro' || t === 'oscuro') { raiz.setAttribute('data-tema', t); }
+  } catch (e) { /* sin almacenamiento: se sigue al sistema */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
+<link rel="stylesheet" href="tokens.css?v=cac424c9">
+<link rel="stylesheet" href="estilos.css?v=628427fd">
+<link rel="stylesheet" href="ejemplos.css?v=776a96ac">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera" id="inicio">
+  <a class="marca" href="index.html#inicio" aria-label="GeomatiX, ir al portafolio">GEOMATI<span>X</span></a>
+  <div class="cabecera__acciones">
+    <button class="tema" type="button" aria-pressed="false" aria-label="Modo oscuro">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="boton boton--cab" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tus%20ejemplos%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme<span class="solo-lectores"> por WhatsApp</span></a>
+  </div>
+  <nav class="nav ej-nav" aria-label="Secciones del sitio">
+    <a href="index.html#trabajo">Trabajo</a>
+    <a href="piezas.html">Piezas</a>
+    <a href="ejemplos.html" aria-current="page">Ejemplos</a>
+    <a href="index.html#ofertas">Ofertas</a>
+    <a href="index.html#sobre">Sobre mí</a>
+    <a href="cv.html">Hoja de vida</a>
+  </nav>
+</header>
+
+<main id="contenido">
+<div class="contenedor ej">
+
+  <header class="ej-portada">
+    <h1 class="titular titular--grande">Ejemplos que puedes tocar</h1>
+    <p class="ej-portada__texto"><span class="ej-solo-js">Cosas que hago, funcionando en tu navegador: filtra sismos, corre una cortina sobre la costa, mide sobre el mapa y sigue un pedido inventado.</span><noscript>Cosas que hago en el navegador: sismos, la costa, un medidor y un pedido inventado. JavaScript está apagado, así que aquí ves imágenes guardadas.</noscript></p>
+    <nav aria-label="Ejemplos de esta página">
+      <ul class="ej-indice" role="list">
+        <li><a href="#sismos"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="3" class="lleno"/><circle cx="16" cy="16" r="8"/><circle cx="16" cy="16" r="13.5"/></svg><span>Sismos en vivo</span></a></li>
+        <li><a href="#costa"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M16 3v26"/><path d="M11 13l-3 3 3 3M21 13l3 3-3 3"/></svg><span>Costa antes y después</span></a></li>
+        <li><a href="#medidor"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 24L12 7l15 8-6 12z"/><circle cx="6" cy="24" r="2.6" class="lleno"/><circle cx="12" cy="7" r="2.6" class="lleno"/><circle cx="27" cy="15" r="2.6" class="lleno"/><circle cx="21" cy="27" r="2.6" class="lleno"/></svg><span>Medidor de distancia y área</span></a></li>
+        <li><a href="#pedido"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M4 6h15v11H11l-5 4v-4H4z"/><path d="M15 25h13M23 20l5 5-5 5"/></svg><span>Un pedido automatizado</span></a></li>
+        <li><a href="#webs"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="6" width="26" height="20" rx="3"/><path d="M3 12h26"/><path d="M7 18h10M7 22h6"/></svg><span>Webs de muestra</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ================= 1. SISMOS ================= -->
+  <section class="ej-bloque" id="sismos" aria-labelledby="t-sismos">
+    <div class="ej-cab">
+      <h2 class="titular" id="t-sismos">Sismos de Colombia y sus vecinos</h2>
+      <p>Los de los últimos 90 días, pedidos al USGS<span class="ej-solo-js"> cuando abres la página. Reproduce la línea de tiempo, filtra por magnitud y toca un círculo para ver su ficha</span>.</p>
+    </div>
+
+    <noscript>
+      <figure class="ej-quieto">
+        <img src="assets/ejemplos/sismos-mapa.webp" width="900" height="880" loading="lazy" alt="Mapa de los sismos registrados por el USGS en Colombia y alrededores entre el 24 de septiembre y el 23 de diciembre de 2026. Naranja: a menos de 70 km de profundidad; azul: a 70 km o más.">
+        <figcaption>Imagen guardada del 23 de diciembre de 2026. Naranja: menos de 70 km de profundidad; azul: 70 km o más. Con JavaScript activo el mapa trae datos en vivo y se puede filtrar.</figcaption>
+      </figure>
+    </noscript>
+
+    <div class="ej-sismos ej-solo-js" id="ej-sismos">
+      <div class="ej-estado" data-estado role="status" aria-live="polite">
+        <span class="ej-estado__luz" aria-hidden="true"></span>
+        <p data-estado-texto>Cargando los sismos del USGS…</p>
+        <button type="button" class="ej-btn" data-reintentar hidden>Reintentar</button>
+      </div>
+
+      <div class="ej-sismos__cuerpo">
+        <div class="ej-sismos__principal">
+          <div class="ej-mapa ej-mapa--sismos" data-mapa>
+            <div class="ej-mapa__carga" data-carga><span></span><span></span><span></span></div>
+            <div class="ej-globo" data-globo hidden></div>
+          </div>
+          <figure class="ej-mapa ej-lupa" data-lupa hidden>
+            <figcaption><strong data-lupa-titulo>Lupa</strong> <span data-lupa-cuantos></span></figcaption>
+          </figure>
+
+          <div class="ej-tiempo">
+          <button type="button" class="ej-btn ej-btn--redondo" data-play aria-label="Reproducir la línea de tiempo">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ic-play"><path d="M7 5l12 7-12 7z"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ic-pausa"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          </button>
+          <div class="ej-tiempo__pista">
+            <div class="ej-barras" data-barras aria-hidden="true"></div>
+            <span class="ej-cursor" data-cursor aria-hidden="true"></span>
+            <input type="range" class="ej-tiempo__rango" min="0" max="1000" step="1" value="1000" data-tiempo aria-label="Línea de tiempo: mostrar sismos hasta la fecha">
+          </div>
+          <p class="ej-tiempo__fechas"><span data-desde></span><output data-hasta></output></p>
+        </div>
+        </div>
+
+        <aside class="ej-panel" aria-label="Controles y resumen de sismos">
+          <div class="ej-cuenta">
+            <p class="ej-cifra"><strong data-cuantos>–</strong> <span data-cuantos-texto>sismos a la vista</span></p>
+            <p class="ej-nota">El catálogo del USGS recoge aquí sobre todo los sismos más grandes; el Servicio Geológico Colombiano registra muchos más.</p>
+          </div>
+
+          <div class="ej-campo">
+            <label for="ej-mag">Magnitud mínima: <output data-mag-salida>todas</output></label>
+            <input type="range" id="ej-mag" min="2.5" max="7" step="0.5" value="2.5" data-mag>
+          </div>
+
+          <div class="ej-leyenda">
+            <p class="ej-rotulo">Color: profundidad</p>
+            <ul role="list">
+              <li><span class="ej-punto ej-punto--sup" aria-hidden="true"></span>Menos de 70 km</li>
+              <li><span class="ej-punto ej-punto--prof" aria-hidden="true"></span>70 km o más</li>
+            </ul>
+            <p class="ej-rotulo">Tamaño: magnitud</p>
+            <div data-escala class="ej-escala" aria-hidden="true"></div>
+          </div>
+
+          <div class="ej-ficha" data-ficha aria-live="polite">
+            <p class="ej-rotulo">Ficha del sismo</p>
+            <p>Toca un círculo del mapa o elige uno de la lista.</p>
+          </div>
+
+          <div>
+            <p class="ej-rotulo">Los más fuertes de la vista</p>
+            <ol class="ej-fuertes" data-fuertes></ol>
+          </div>
+        </aside>
+      </div>
+
+      <details class="ej-tabla" data-tabla>
+        <summary>Ver los sismos de la vista en una tabla</summary>
+        <div class="ej-tabla__caja" data-tabla-caja tabindex="0" role="region" aria-label="Tabla de sismos"></div>
+      </details>
+    </div>
+
+    <p class="ej-fuente">Datos: <a href="https://earthquake.usgs.gov/fdsnws/event/1/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>. Límites: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a>. Las magnitudes pueden cambiar cuando el USGS revisa un evento; la autoridad en Colombia es el Servicio Geológico Colombiano.</p>
+  </section>
+
+  <!-- ================= 2. COSTA ================= -->
+  <section class="ej-bloque" id="costa" aria-labelledby="t-costa">
+    <div class="ej-cab">
+      <h2 class="titular" id="t-costa">Isla Salamanca: 1985 contra 2026</h2>
+      <p>La costa al oriente de Barranquilla, vista por los satélites Landsat.<span class="ej-solo-js"> Arrastra la cortina de lado a lado, cambia los años o pasa los catorce como película.</span></p>
+    </div>
+
+    <div class="ej-costa" id="ej-costa">
+      <div class="ej-costa__marco">
+        <div class="ej-cortina" data-cortina>
+          <img class="ej-cortina__a" data-img-a src="assets/ejemplos/costa/1985.webp" width="976" height="844" loading="lazy" decoding="async" alt="Imagen Landsat de 1985: el río Magdalena, parte de Barranquilla y la franja de Isla Salamanca frente al mar Caribe.">
+          <img class="ej-cortina__b" data-img-b src="assets/ejemplos/costa/2026.webp" width="976" height="844" loading="lazy" decoding="async" alt="La misma zona en 2026, encuadrada igual que la de 1985.">
+          <span class="ej-cortina__anio ej-cortina__anio--a" data-anio-a>1985</span>
+          <span class="ej-cortina__anio ej-cortina__anio--b" data-anio-b>2026</span>
+        </div>
+      </div>
+
+      <div class="ej-costa__lado ej-solo-js">
+        <div class="ej-selectores">
+          <label>A la izquierda<select data-sel-a></select></label>
+          <label>A la derecha<select data-sel-b></select></label>
+        </div>
+        <button type="button" class="boton boton--sec ej-pelicula" data-pelicula aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ic-play"><path d="M7 5l12 7-12 7z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="ic-pausa"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <span data-pelicula-texto>Pasar los 14 años</span>
+        </button>
+        <button type="button" class="ej-btn ej-linea" data-linea aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6l6 4 5 1 7 6"/></svg>
+          <span>Ver la línea de 1985</span>
+        </button>
+        <p class="ej-nota" data-linea-nota hidden>La línea amarilla es la orilla de 1985, trazada sobre la imagen Landsat de ese año siguiendo la rompiente de las olas. Donde queda dentro del agua, el mar avanzó.</p>
+        <p class="ej-nota">Cada imagen Landsat tiene píxeles de 30 m: muestra hacia dónde se movió la costa, no sirve para medir metro a metro. El color cambia con cada toma y hay nubes; fíjate en la línea de la playa.</p>
+      </div>
+
+      <div class="ej-tira ej-solo-js">
+        <p class="ej-rotulo" id="ej-tira-rotulo">Toca un año para ponerlo a la derecha</p>
+        <ul class="ej-tira__pista" data-tira role="list" aria-labelledby="ej-tira-rotulo"></ul>
+      </div>
+    </div>
+
+    <p class="ej-fuente">Imágenes: Landsat / USGS, vía Microsoft Planetary Computer. Son fotogramas de mi vídeo <a href="https://www.youtube.com/shorts/zQDYl6KWznU" target="_blank" rel="noopener">«El mar se está comiendo a Colombia»</a>, recortados y alineados para que coincidan.</p>
+  </section>
+
+  <!-- ================= 3. MEDIDOR ================= -->
+  <section class="ej-bloque" id="medidor" aria-labelledby="t-medidor">
+    <div class="ej-cab">
+      <h2 class="titular" id="t-medidor">Mide sobre el mapa</h2>
+      <p><span class="ej-solo-js">Toca el mapa para poner puntos. </span>La distancia y el área se calculan sobre la Tierra achatada (el elipsoide WGS84), no sobre una hoja plana.</p>
+    </div>
+
+    <noscript>
+      <figure class="ej-quieto">
+        <img src="assets/ejemplos/medidor-mapa.webp" width="700" height="940" loading="lazy" alt="Mapa de Colombia con un triángulo entre Bogotá, Medellín y Cali.">
+        <figcaption>El triángulo Bogotá, Medellín y Cali: 877,0 km de perímetro y 35.418 km². Con JavaScript activo puedes poner tus propios puntos.</figcaption>
+      </figure>
+    </noscript>
+
+    <div class="ej-medidor ej-solo-js" id="ej-medidor">
+      <div class="ej-mapa ej-mapa--medidor" data-mapa>
+        <div class="ej-mapa__carga" data-carga><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="ej-libreta">
+        <dl class="ej-totales" aria-live="polite">
+          <div><dt data-largo-rotulo>Distancia</dt><dd data-largo>0 km</dd></div>
+          <div><dt>Área</dt><dd data-area>–</dd></div>
+        </dl>
+        <p class="ej-nota" data-pista>Toca el mapa para poner el primer punto.</p>
+
+        <div class="ej-acciones">
+          <button type="button" class="ej-btn" data-ejemplo>Ejemplo: Bogotá, Medellín y Cali</button>
+          <button type="button" class="ej-btn" data-deshacer>Deshacer</button>
+          <button type="button" class="ej-btn" data-borrar>Borrar todo</button>
+          <label class="ej-casilla"><input type="checkbox" data-cerrar checked> Cerrar la figura</label>
+        </div>
+
+        <div class="ej-vertices" data-vertices tabindex="0" role="region" aria-label="Puntos y tramos"></div>
+
+        <details class="ej-manual">
+          <summary>Escribir coordenadas</summary>
+          <form data-manual>
+            <label>Latitud<input type="number" step="any" min="-5" max="14" inputmode="decimal" data-lat placeholder="4.5964" required></label>
+            <label>Longitud<input type="number" step="any" min="-82" max="-66" inputmode="decimal" data-lon placeholder="-74.0833" required></label>
+            <button type="submit" class="ej-btn">Agregar punto</button>
+          </form>
+        </details>
+      </div>
+    </div>
+
+    <div class="ej-metodo">
+      <div>
+        <h3>Cómo se calcula</h3>
+        <ul>
+          <li><strong>Distancia:</strong> fórmula inversa de Vincenty (1975) sobre WGS84. Da la línea más corta sobre el elipsoide, llamada geodésica.</li>
+          <li><strong>Área:</strong> cada lado se parte en trozos geodésicos, los puntos se pasan a una proyección que conserva áreas (acimutal de Lambert, centrada en la figura) y se aplica la fórmula de Gauss, la del topógrafo.</li>
+          <li class="ej-solo-js"><strong>Límite real:</strong> la precisión de un punto la pone tu clic. <span data-pixel>En este mapa un píxel son varios kilómetros.</span></li>
+        </ul>
+      </div>
+      <div class="ej-comprobar">
+        <h3>Comprobado aparte</h3>
+        <p>Las mismas figuras calculadas con GeographicLib 2.1 (algoritmo de Karney), una librería que esta página no usa.</p>
+        <div class="ej-comprobar__caja" tabindex="0" role="region" aria-label="Tabla de comprobación">
+          <table>
+            <thead><tr><th scope="col">Figura</th><th scope="col">GeographicLib</th><th scope="col">Esta página</th><th scope="col">Diferencia</th></tr></thead>
+            <tbody data-comprobar>
+              <tr data-caso="bog-med"><th scope="row">Bogotá a Medellín</th><td data-l="GeographicLib">245,811 km</td><td data-l="Esta página">requiere JavaScript</td><td data-l="Diferencia">–</td></tr>
+              <tr data-caso="bog-cali"><th scope="row">Bogotá a Cali</th><td data-l="GeographicLib">299,208 km</td><td data-l="Esta página">requiere JavaScript</td><td data-l="Diferencia">–</td></tr>
+              <tr data-caso="baq-let"><th scope="row">Barranquilla a Leticia</th><td data-l="GeographicLib">1.762,414 km</td><td data-l="Esta página">requiere JavaScript</td><td data-l="Diferencia">–</td></tr>
+              <tr data-caso="tri"><th scope="row">Área Bogotá, Medellín, Cali</th><td data-l="GeographicLib">35.418,42 km²</td><td data-l="Esta página">requiere JavaScript</td><td data-l="Diferencia">–</td></tr>
+              <tr data-caso="cuad"><th scope="row">Área Pasto, Riohacha, Puerto Carreño, Leticia</th><td data-l="GeographicLib">1.040.776,27 km²</td><td data-l="Esta página">requiere JavaScript</td><td data-l="Diferencia">–</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="ej-fuente">Límites y ciudades: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener">Natural Earth</a> 1:10m, simplificado. Es un ejemplo: no reemplaza un levantamiento ni un dato oficial.</p>
+  </section>
+
+  <!-- ================= 4. PEDIDO ================= -->
+  <section class="ej-bloque" id="pedido" aria-labelledby="t-pedido">
+    <div class="ej-cab">
+      <h2 class="titular" id="t-pedido">Un pedido que se anota solo</h2>
+      <p>El pedido viaja del chat a la hoja de cálculo, al aviso y al informe de la semana.<span class="ej-solo-js"> Arma el tuyo y míralo pasar.</span> <strong class="ej-ficticio">Todo es ficticio:</strong> no se envía nada a nadie.</p>
+    </div>
+
+    <div class="ej-pedido" id="ej-pedido">
+      <div class="ej-armar ej-solo-js">
+        <p class="ej-rotulo">Panadería La Ceiba · negocio ficticio</p>
+        <ul class="ej-productos" data-productos role="list"></ul>
+        <div class="ej-armar__pie">
+          <p class="ej-total">Total <strong data-total>$25.700</strong></p>
+          <div class="ej-armar__botones">
+            <button type="button" class="boton" data-enviar>Enviar pedido de prueba</button>
+            <button type="button" class="ej-btn" data-pausa disabled>Pausar</button>
+          </div>
+        </div>
+        <p class="solo-lectores" data-aviso-voz role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="ej-ruta" data-ruta>
+        <span class="ej-riel" aria-hidden="true"><i data-riel></i></span>
+        <span class="ej-boleta ej-solo-js" data-boleta aria-hidden="true">#0142</span>
+        <ol class="ej-estaciones" role="list">
+          <li class="ej-est" data-est="0">
+            <h3><span class="ej-est__n">1</span> WhatsApp</h3>
+            <div class="ej-chat">
+              <p class="ej-burbuja ej-burbuja--cliente" data-chat-cliente>Hola, quiero 6 pandebonos, 2 almojábanas y 1 porción de tres leches. Paso mañana a las 8.</p>
+              <p class="ej-burbuja ej-burbuja--negocio" data-chat-negocio>Listo. Tu pedido #0142 quedó anotado. Total: $25.700.</p>
+            </div>
+            <p class="ej-nota">Chat simulado</p>
+          </li>
+          <li class="ej-est" data-est="1">
+            <h3><span class="ej-est__n">2</span> Hoja de cálculo</h3>
+            <div class="ej-hoja">
+              <table>
+                <thead><tr><th scope="col">Pedido</th><th scope="col">Producto</th><th scope="col">Cant.</th><th scope="col">Valor</th></tr></thead>
+                <tbody data-hoja>
+                  <tr><td>0141</td><td>Croissant</td><td>2</td><td>$9.000</td></tr>
+                  <tr class="es-nueva"><td>0142</td><td>Pandebono</td><td>6</td><td>$13.200</td></tr>
+                  <tr class="es-nueva"><td>0142</td><td>Almojábana</td><td>2</td><td>$5.000</td></tr>
+                  <tr class="es-nueva"><td>0142</td><td>Tres leches</td><td>1</td><td>$7.500</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="ej-nota">Filas escritas solas</p>
+          </li>
+          <li class="ej-est" data-est="2">
+            <h3><span class="ej-est__n">3</span> Aviso</h3>
+            <div class="ej-toast" data-toast>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0-6 6v4l-2 4h16l-2-4V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0"/></svg>
+              <p><strong data-toast-titulo>Pedido nuevo #0142</strong><span data-toast-texto>$25.700 · recoge mañana a las 8:00 a. m.</span></p>
+            </div>
+            <p class="ej-nota">Le llega al celular del negocio</p>
+          </li>
+          <li class="ej-est" data-est="3">
+            <h3><span class="ej-est__n">4</span> Informe semanal</h3>
+            <div class="ej-informe">
+              <p class="ej-informe__cifras"><strong data-pedidos>69</strong> pedidos · <strong data-ventas>$1.310.000</strong></p>
+              <div class="ej-barritas" data-barritas role="img" aria-label="Pedidos por día, datos inventados: Jue 9, Vie 12, Sáb 15, Dom 11, Lun 6, Mar 8, Hoy 8"><span class=""><i style="transform:scaleY(0.516)"></i><b style="bottom:calc(51.6% + 2px)">9</b></span><span class=""><i style="transform:scaleY(0.688)"></i><b style="bottom:calc(68.8% + 2px)">12</b></span><span class="es-rotulada"><i style="transform:scaleY(0.860)"></i><b style="bottom:calc(86.0% + 2px)">15</b></span><span class=""><i style="transform:scaleY(0.631)"></i><b style="bottom:calc(63.1% + 2px)">11</b></span><span class=""><i style="transform:scaleY(0.344)"></i><b style="bottom:calc(34.4% + 2px)">6</b></span><span class=""><i style="transform:scaleY(0.459)"></i><b style="bottom:calc(45.9% + 2px)">8</b></span><span class="es-hoy es-rotulada"><i style="transform:scaleY(0.459)"></i><b style="bottom:calc(45.9% + 2px)">8</b></span></div>
+              <div class="ej-dias" aria-hidden="true"><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span><span>Lun</span><span>Mar</span><span>Hoy</span></div>
+              <p class="ej-nota">Más pedido: <span data-top>pandebono</span>. Cifras inventadas.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. WEBS ================= -->
+  <section class="ej-bloque" id="webs" aria-labelledby="t-webs">
+    <div class="ej-cab">
+      <h2 class="titular" id="t-webs">Cuatro webs de muestra</h2>
+      <p>Páginas para negocios que no existen, hechas como las que armaría para uno real. Ábrelas y recórrelas: nombres, precios y horarios son de ejemplo.</p>
+    </div>
+
+    <div class="ej-carr" data-carr>
+      <ul class="ej-carr__pista" role="list">
+        <li class="ej-web">
+          <a href="demos/barberia-el-meridiano/">
+            <span class="ej-web__marco"><span class="ej-web__barra">demos/barberia-el-meridiano</span><img src="assets/ejemplos/barberia-el-meridiano-720.webp" srcset="assets/ejemplos/barberia-el-meridiano-720.webp 720w, assets/ejemplos/barberia-el-meridiano-1200.webp 1200w" sizes="(min-width: 64rem) 32rem, 84vw" width="1200" height="676" loading="lazy" decoding="async" alt="Portada de la web de muestra Barbería El Meridiano"></span>
+            <strong>Barbería El Meridiano</strong>
+            <span>Corte y barba, con cita y sin filas.</span>
+            <em>Demo · negocio ficticio</em>
+          </a>
+        </li>
+        <li class="ej-web">
+          <a href="demos/hostal-la-cordillera/">
+            <span class="ej-web__marco"><span class="ej-web__barra">demos/hostal-la-cordillera</span><img src="assets/ejemplos/hostal-la-cordillera-720.webp" srcset="assets/ejemplos/hostal-la-cordillera-720.webp 720w, assets/ejemplos/hostal-la-cordillera-1200.webp 1200w" sizes="(min-width: 64rem) 32rem, 84vw" width="1200" height="676" loading="lazy" decoding="async" alt="Portada de la web de muestra Hostal La Cordillera"></span>
+            <strong>Hostal La Cordillera</strong>
+            <span>Duerme cerca del río y sal temprano a caminar.</span>
+            <em>Demo · negocio ficticio</em>
+          </a>
+        </li>
+        <li class="ej-web">
+          <a href="demos/taller-pinon-fijo/">
+            <span class="ej-web__marco"><span class="ej-web__barra">demos/taller-pinon-fijo</span><img src="assets/ejemplos/taller-pinon-fijo-720.webp" srcset="assets/ejemplos/taller-pinon-fijo-720.webp 720w, assets/ejemplos/taller-pinon-fijo-1200.webp 1200w" sizes="(min-width: 64rem) 32rem, 84vw" width="1200" height="676" loading="lazy" decoding="async" alt="Portada de la web de muestra Taller Piñón Fijo"></span>
+            <strong>Taller Piñón Fijo</strong>
+            <span>Tu bici lista, con el precio claro antes de empezar.</span>
+            <em>Demo · negocio ficticio</em>
+          </a>
+        </li>
+        <li class="ej-web">
+          <a href="demos/panaderia-la-ceiba/">
+            <span class="ej-web__marco"><span class="ej-web__barra">demos/panaderia-la-ceiba</span><img src="assets/ejemplos/panaderia-la-ceiba-720.webp" srcset="assets/ejemplos/panaderia-la-ceiba-720.webp 720w, assets/ejemplos/panaderia-la-ceiba-1200.webp 1200w" sizes="(min-width: 64rem) 32rem, 84vw" width="1200" height="676" loading="lazy" decoding="async" alt="Portada de la web de muestra Panadería La Ceiba: fachada amarilla y horno de leña con pandebonos"></span>
+            <strong>Panadería La Ceiba</strong>
+            <span>Pan caliente del barrio, todos los días.</span>
+            <em>Demo · negocio ficticio</em>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="campo pie" id="contacto">
+  <div class="pie__izq">
+    <h2 class="titular">Escríbeme</h2>
+    <p>Cuéntame qué necesitas: la zona, tu negocio o lo que hoy haces a mano. Te respondo con una propuesta escrita de alcance, plazo y precio.</p>
+    <p><a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tus%20ejemplos%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a></p>
+    <p class="firma">Lo que no se ve, se mide.</p>
+  </div>
+  <div class="pie__der">
+    <dl class="pie__datos">
+      <div><dt>Rol</dt><dd>Estudiante · Ing. Geomática · Univalle</dd></div>
+      <div><dt>Lugar</dt><dd>Cali, Colombia</dd></div>
+    </dl>
+    <ul class="pie__enlaces" role="list">
+      <li><a href="mailto:jhon.quevedooh@gmail.com">Correo</a></li>
+      <li><a href="https://www.linkedin.com/in/jhon-quevedooh/" target="_blank" rel="noopener">LinkedIn<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://github.com/geomatix7" target="_blank" rel="noopener">GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a></li>
+      <li><a href="https://geomatix7.github.io/edicion/">Portafolio de edición</a></li>
+      <li><a href="piezas.html">Piezas</a></li>
+      <li><a href="cv.html">Hoja de vida</a></li>
+    </ul>
+  </div>
+  <p class="pie__legal">Los negocios y pedidos de esta página son ficticios. Cada ejemplo con datos reales nombra su fuente.</p>
+</footer>
+
+<script>
+/* Botón de modo: igual que en piezas.html (clave geomatix-tema). */
+(function () {
+  var raiz = document.documentElement;
+  var boton = document.querySelector('.tema');
+  if (!boton) { return; }
+  var sistema = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function actual() {
+    var t = raiz.getAttribute('data-tema');
+    if (t === 'claro' || t === 'oscuro') { return t; }
+    return sistema && sistema.matches ? 'oscuro' : 'claro';
+  }
+  function pintar() { boton.setAttribute('aria-pressed', actual() === 'oscuro' ? 'true' : 'false'); }
+  boton.addEventListener('click', function () {
+    var nuevo = actual() === 'oscuro' ? 'claro' : 'oscuro';
+    function aplicar() {
+      raiz.setAttribute('data-tema', nuevo);
+      try { localStorage.setItem('geomatix-tema', nuevo); } catch (e) { /* sin almacenamiento: vale solo en esta visita */ }
+      pintar();
+    }
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { aplicar(); return; }
+    var r = boton.getBoundingClientRect();
+    raiz.style.setProperty('--tx', (r.left + r.width / 2) + 'px');
+    raiz.style.setProperty('--ty', (r.top + r.height / 2) + 'px');
+    raiz.classList.add('cambia-tema');
+    function fin() { raiz.classList.remove('cambia-tema'); }
+    document.startViewTransition(aplicar).finished.then(fin, fin);
+  });
+  if (sistema && sistema.addEventListener) { sistema.addEventListener('change', pintar); }
+  pintar();
+})();
+</script>
+<script>
+/* A cada enlace https://wa.me/573150822371 le agrega el mensaje de su botón (data-mensaje). */
+document.querySelectorAll('a[data-mensaje]').forEach(function (a) {
+  var h = a.getAttribute('href') || '';
+  if (/^https:\/\/wa\.me\/\d+$/.test(h)) { a.setAttribute('href', h + '?text=' + a.getAttribute('data-mensaje')); }
+});
+</script>
+<script src="ejemplos.js?v=a2dc0c6e" defer></script>
+</body>
+</html>

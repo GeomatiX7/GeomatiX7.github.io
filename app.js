@@ -1,4 +1,4 @@
-/* GeomatiX · portada viva, carruseles y apariciones (solo index).
+/* GeomatiX · portada viva, carruseles, profundidad, vistas de ejemplos, cómo trabajo y apariciones (solo index).
    Todo es mejora progresiva: si este archivo no carga o falla, la página se ve completa. */
 (function () {
   'use strict';
@@ -632,7 +632,7 @@
         );
       });
     });
-    var bloques = document.querySelectorAll('.destacados__cab, .carrusel--escena, .trabajo__intro, .grupo__cab, .carrusel--fichas, .seccion > .titular, .carrusel--ofertas, .ofertas__pie, .paso, .sobre__texto, .canal, .pie__izq, .pie__der');
+    var bloques = document.querySelectorAll('.destacados__cab, .carrusel--escena, .vistas__cab, .vista, .vistas__webs, .trabajo__intro, .grupo__cab, .carrusel--fichas, .seccion > .titular, .carrusel--ofertas, .ofertas__pie, .sobre__texto, .canal, .pie__izq, .pie__der');
     Array.prototype.forEach.call(bloques, function (b) {
       if (b.getBoundingClientRect().top > window.innerHeight) { observa.observe(b); }
     });
@@ -649,17 +649,245 @@
       var titulo = d.closest('.oferta').querySelector('[id]');
       return !!titulo && location.hash === '#' + titulo.id;
     }
-    function ajustar() { detalles.forEach(function (d) { d.open = !angosto.matches || apuntada(d); }); }
+    var mas = document.querySelector('.ofertas__mas');
+    function ajustar() {
+      detalles.forEach(function (d) { d.open = !angosto.matches || apuntada(d); });
+      if (mas) { mas.open = !angosto.matches || location.hash === '#complementos'; }
+    }
     alCambiar(angosto, ajustar);
     window.addEventListener('hashchange', function () { detalles.forEach(function (d) { if (apuntada(d)) { d.open = true; } }); });
-    window.addEventListener('beforeprint', function () { detalles.forEach(function (d) { d.open = true; }); });
+    window.addEventListener('beforeprint', function () { detalles.forEach(function (d) { d.open = true; }); if (mas) { mas.open = true; } });
     ajustar();
+  }
+
+  function entre01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  /* junta los avisos de desplazamiento en un solo dibujo por cuadro */
+  function porCuadro(fn) {
+    var pedido = false;
+    return function () {
+      if (pedido) { return; }
+      pedido = true;
+      window.requestAnimationFrame(function () { pedido = false; fn(); });
+    };
+  }
+
+  /* ====================================================================
+     Destacados con profundidad: según cuánto le falta a cada lámina para
+     quedar al frente, la caja se inclina y sus capas corren a distinta
+     velocidad. Sigue al dedo, al ratón y al avance automático.
+     ==================================================================== */
+  function profundidad() {
+    var raiz = document.querySelector('.carrusel--escena');
+    if (!raiz || reducido.matches || !window.ResizeObserver) { return; }
+    var pista = raiz.querySelector('.carrusel__pista');
+    var laminas = Array.prototype.map.call(pista.children, function (li) {
+      return {
+        li: li, caja: li.querySelector('.lamina__caja'), texto: li.querySelector('.lamina__texto'),
+        capas: Array.prototype.slice.call(li.querySelectorAll('[data-z]')), x: 0, ancho: 1, d: null
+      };
+    });
+    var vivo = true;
+    function medir() {
+      var margen = parseFloat(getComputedStyle(pista).paddingLeft) || 0;
+      laminas.forEach(function (o) { o.x = o.li.offsetLeft - margen; o.ancho = o.li.offsetWidth || 1; o.d = null; });
+      pintar();
+    }
+    function pintar() {
+      if (!vivo) { return; }
+      var x = pista.scrollLeft;
+      laminas.forEach(function (o) {
+        var d = Math.max(-1.3, Math.min(1.3, (o.x - x) / o.ancho));
+        if (o.d !== null && Math.abs(d - o.d) < 0.002) { return; }
+        o.d = d;
+        var a = Math.min(1, Math.abs(d)), quieta = a < 0.004;
+        o.caja.style.transformOrigin = d > 0 ? '0 50%' : '100% 50%';
+        o.caja.style.transform = quieta ? '' : 'perspective(1500px) rotateY(' + (-d * 10).toFixed(2) + 'deg) scale(' + (1 - a * 0.06).toFixed(3) + ')';
+        o.capas.forEach(function (c) { c.style.translate = quieta ? '' : (d * c.getAttribute('data-z') * 64).toFixed(1) + 'px 0'; });
+        o.texto.style.translate = quieta ? '' : (d * 56).toFixed(1) + 'px 0';
+        o.texto.style.opacity = quieta ? '' : (1 - a * 0.65).toFixed(2);
+      });
+    }
+    raiz.classList.add('con-profundidad');
+    pista.addEventListener('scroll', porCuadro(pintar), { passive: true });
+    new ResizeObserver(porCuadro(medir)).observe(pista);
+    medir();
+    alCambiar(reducido, function () {
+      if (!reducido.matches) { return; }
+      vivo = false;
+      raiz.classList.remove('con-profundidad');
+      laminas.forEach(function (o) {
+        o.caja.style.transform = ''; o.texto.style.translate = ''; o.texto.style.opacity = '';
+        o.capas.forEach(function (c) { c.style.translate = ''; });
+      });
+    });
+  }
+
+  /* las composiciones de Libriki se inclinan hacia el puntero */
+  function inclinar() {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) { return; }
+    Array.prototype.forEach.call(document.querySelectorAll('.media-libriki, .pila'), function (el) {
+      var x = 0, y = 0;
+      var poner = porCuadro(function () { el.style.setProperty('--mx', x.toFixed(3)); el.style.setProperty('--my', y.toFixed(3)); });
+      el.addEventListener('pointermove', function (e) {
+        if (reducido.matches) { return; }
+        var r = el.getBoundingClientRect();
+        x = entre01((e.clientX - r.left) / r.width) * 2 - 1;
+        y = entre01((e.clientY - r.top) / r.height) * 2 - 1;
+        poner();
+      }, { passive: true });
+      el.addEventListener('pointerleave', function () { x = 0; y = 0; poner(); });
+    });
+  }
+
+  /* ====================================================================
+     Vistas de ejemplos: el movimiento vive en el CSS; aquí solo se decide
+     si corre (a la vista, pestaña abierta y sin pausa).
+     ==================================================================== */
+  function vistas() {
+    var seccion = document.querySelector('.vistas');
+    var boton_ = seccion && seccion.querySelector('.vistas__pausa');
+    if (!boton_ || !window.IntersectionObserver) { return; }
+    var pausado = false;
+    function correr() { seccion.classList.toggle('en-pausa', pausado || document.hidden); }
+    function rotular() {
+      boton_.hidden = reducido.matches;
+      boton_.innerHTML = (pausado ? ICONOS.seguir : ICONOS.pausa) + '<span>' + (pausado ? 'Mover las vistas' : 'Pausar las vistas') + '</span>';
+    }
+    boton_.addEventListener('click', function () { pausado = !pausado; rotular(); correr(); });
+    /* cada vista por separado: solo anima la que está a la vista */
+    var observa = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { en.target.classList.toggle('visto', en.isIntersecting); });
+    }, { threshold: 0.2 });
+    Array.prototype.forEach.call(seccion.querySelectorAll('.v-lienzo, .web'), function (el) { observa.observe(el); });
+    document.addEventListener('visibilitychange', correr);
+    alCambiar(reducido, rotular);
+    seccion.classList.add('vivo');
+    rotular();
+    correr();
+  }
+
+  /* ====================================================================
+     Cifras y símbolos que se construyen cuando quedan a la vista. Lo que ya
+     se ve al cargar no se toca; sin JS o sin movimiento, todo está armado.
+     ==================================================================== */
+  function armar() {
+    if (reducido.matches || !window.IntersectionObserver) { return; }
+    function escribir(el, v, decimales) { el.textContent = v.toFixed(decimales).replace('.', ','); }
+    function contar(lista) {
+      Array.prototype.forEach.call(lista.querySelectorAll('[data-cuenta]'), function (el) {
+        var texto = el.getAttribute('data-cuenta');
+        var meta = parseFloat(texto.replace(',', '.'));
+        var decimales = (texto.split(',')[1] || '').length;
+        var t0 = 0;
+        function paso(t) {
+          if (!t0) { t0 = t; }
+          var k = entre01((t - t0) / 900);
+          escribir(el, meta * (1 - Math.pow(1 - k, 3)), decimales);
+          if (k < 1) { window.requestAnimationFrame(paso); }
+        }
+        window.requestAnimationFrame(paso);
+      });
+    }
+    var observa = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var el = en.target;
+        var cifras = el.classList.contains('cifras');
+        if (en.intersectionRatio >= 0.55) {
+          if (el.classList.contains('por-armar')) {
+            el.classList.remove('por-armar');
+            if (cifras) { contar(el); }
+          }
+          observa.unobserve(el);
+        } else if (!en.isIntersecting && !el.classList.contains('por-armar')) {
+          el.classList.add('por-armar');
+          if (cifras) {
+            Array.prototype.forEach.call(el.querySelectorAll('[data-cuenta]'), function (n) { n.textContent = '0'; });
+          }
+        }
+      });
+    }, { threshold: [0, 0.55] });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-arma], .cifras'), function (el) { observa.observe(el); });
+    window.addEventListener('beforeprint', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.por-armar'), function (el) { el.classList.remove('por-armar'); });
+    });
+  }
+
+  /* ====================================================================
+     Cómo trabajo: el desplazamiento levanta, mide, construye y verifica un
+     plano de ejemplo. La escena va pegada (sticky): no se atrapa el scroll.
+     ==================================================================== */
+  function como() {
+    var caja = document.querySelector('.como');
+    if (!caja || reducido.matches || !window.IntersectionObserver) { return; }
+    var ruta = caja.querySelector('.ruta');
+    var pasos = Array.prototype.slice.call(ruta.querySelectorAll('.paso'));
+    var barra = caja.querySelector('.como__avance i');
+    var estado = caja.querySelector('.como__estado');
+    var textoQuieto = estado.textContent;
+    var textos = ['Levanto: los puntos del terreno.', 'Mido: las estaciones y los lados de la poligonal.', 'Construyo: el plano, con vías y lotes.', 'Verifico: la poligonal cierra.'];
+    var piezas = Array.prototype.map.call(caja.querySelectorAll('[data-t]'), function (e) {
+      return { e: e, t: e.getAttribute('data-t'), de: +e.getAttribute('data-de'), a: +e.getAttribute('data-a'), k: -1 };
+    });
+    var ancho = window.matchMedia('(min-width: 64rem)');
+    var actual = -1, vivo = true, escuchando = false;
+
+    function pintar() {
+      if (!vivo) { return; }
+      var r = ruta.getBoundingClientRect();
+      var relleno = parseFloat(getComputedStyle(ruta).paddingBottom) || 0;
+      var linea = window.innerHeight * (ancho.matches ? 0.45 : 0.8);
+      var p = entre01((linea - r.top) / Math.max(1, r.height - relleno));
+      /* cada paso termina de armarse un poco antes de pasar al siguiente */
+      piezas.forEach(function (o) {
+        var k = entre01((p - o.de * 0.94) / ((o.a - o.de) * 0.94));
+        if (Math.abs(k - o.k) < 0.004 && k !== 0 && k !== 1) { return; }
+        if (k === o.k) { return; }
+        o.k = k;
+        var s = o.e.style;
+        if (o.t === 'dibuja') { s.strokeDashoffset = 1 - k; s.opacity = k ? 1 : 0; return; }
+        s.opacity = k;
+        if (o.t === 'brota') { s.transform = k < 1 ? 'scale(' + (0.3 + 0.7 * k) + ')' : ''; }
+        if (o.t === 'sube') { s.transform = k < 1 ? 'translateY(' + ((1 - k) * 16) + 'px)' : ''; }
+      });
+      barra.style.transform = 'scaleX(' + p + ')';
+      var n = Math.min(pasos.length - 1, Math.floor(p * pasos.length));
+      if (n !== actual) {
+        actual = n;
+        pasos.forEach(function (li, i) { li.classList.toggle('es-actual', i === n); });
+        estado.textContent = textos[n];
+      }
+    }
+    var alBajar = porCuadro(pintar);
+    function escuchar(si) {
+      if (si === escuchando) { return; }
+      escuchando = si;
+      window[si ? 'addEventListener' : 'removeEventListener']('scroll', alBajar, { passive: true });
+    }
+
+    caja.classList.add('ligada');
+    pintar();
+    new IntersectionObserver(function (es) { escuchar(es[es.length - 1].isIntersecting); alBajar(); }, { rootMargin: '25% 0px' }).observe(caja);
+    window.addEventListener('resize', alBajar);
+    alCambiar(reducido, function () {
+      if (!reducido.matches) { return; }
+      vivo = false;
+      escuchar(false);
+      caja.classList.remove('ligada');
+      pasos.forEach(function (li) { li.classList.remove('es-actual'); });
+      piezas.forEach(function (o) { o.e.removeAttribute('style'); });
+      estado.textContent = textoQuieto;
+    });
   }
 
   /* cada parte por separado: si una falla, las otras siguen */
   [
     ofertas,
+    como,
     function () { Array.prototype.forEach.call(document.querySelectorAll('[data-carrusel]'), carrusel); },
+    profundidad,
+    inclinar,
+    vistas,
+    armar,
     portadaViva,
     apariciones
   ].forEach(function (parte) {

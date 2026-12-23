@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap&text=GEOMATIX">
 <link rel="stylesheet" href="tokens.css?v=cac424c9">
-<link rel="stylesheet" href="estilos.css?v=af970737">
-<script src="app.js?v=6ad74738" defer></script>
+<link rel="stylesheet" href="estilos.css?v=628427fd">
+<script src="app.js?v=c9ad0f89" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -59,6 +59,7 @@
   <nav class="nav" aria-label="Secciones del sitio">
     <a href="#trabajo">Trabajo</a>
     <a href="piezas.html">Piezas</a>
+    <a href="ejemplos.html">Ejemplos</a>
     <a href="#ofertas">Ofertas</a>
     <a href="#sobre">Sobre mí</a>
     <a href="cv.html">Hoja de vida</a>
@@ -70,16 +71,16 @@
   
   <section class="campo portada portada--viva" aria-labelledby="titulo-portada" data-pgstyl3-recurso="oscuro-con-neon">
     <div class="portada__texto">
-      <h1 class="lema" id="titulo-portada">Mapeo <a href="#terrenos">terrenos</a>, <a href="#negocios">negocios</a> y <a href="#procesos">procesos</a>.</h1>
+      <h1 class="lema" id="titulo-portada">Mapeo <span class="junta"><a class="traza traza--1" href="#terrenos">terrenos</a>,</span> <a class="traza traza--2" href="#negocios">negocios</a> y <span class="junta"><a class="traza traza--3" href="#procesos">procesos</a>.</span></h1>
       <p class="linea">Soy Jhon Quevedo, estudiante de Ingeniería Geomática en Univalle. Hago mapas, webs y automatizaciones con IA.</p>
       <div class="acciones">
         <a class="boton" href="https://wa.me/573150822371" data-mensaje="Hola%20Jhon%2C%20vi%20tu%20portafolio%20de%20GeomatiX%20y%20quiero%20escribirte.">Escríbeme por WhatsApp</a>
         <a class="enlace-fila" href="cv.html">Ver mi hoja de vida</a>
       </div>
       <ul class="leyenda" role="list" aria-label="Convenciones: las tres áreas de trabajo">
-        <li><a href="#terrenos"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-terrenos"/></svg><strong>Terrenos</strong><span>Mapas, SIG y análisis espacial</span></a></li>
-        <li><a href="#negocios"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-negocios"/></svg><strong>Negocios</strong><span>Landings, Google Maps y contenido</span></a></li>
-        <li><a href="#procesos"><svg class="sim" aria-hidden="true" focusable="false"><use href="#sim-procesos"/></svg><strong>Procesos</strong><span>Automatización y agentes de IA</span></a></li>
+        <li><a href="#terrenos"><svg class="sim arma-puntos" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><circle cx="7" cy="12" r="3"/><circle cx="18" cy="12" r="4.5"/><circle cx="30" cy="12" r="6"/></svg><strong>Terrenos</strong><span>Mapas, SIG y análisis espacial</span></a></li>
+        <li><a href="#negocios"><svg class="sim arma-cuadro" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><rect x="5" y="4" width="26" height="16" rx="3" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/></svg><strong>Negocios</strong><span>Landings, Google Maps y contenido</span></a></li>
+        <li><a href="#procesos"><svg class="sim arma-red" viewBox="0 0 36 24" aria-hidden="true" focusable="false"><path d="M6 19L18 6L30 19" pathLength="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="3.2"/><circle cx="18" cy="6" r="3.2"/><circle cx="30" cy="19" r="3.2"/></svg><strong>Procesos</strong><span>Automatización y agentes de IA</span></a></li>
       </ul>
     </div>
     <figure class="portada__datos">
@@ -95,16 +96,17 @@
   <section class="destacados" id="destacados" aria-labelledby="destacados-titulo">
     <div class="contenedor destacados__cab">
       <h2 class="titular" id="destacados-titulo">Destacados</h2>
-      <p>Apps, mapas, vídeos y webs hechos en GeomatiX.</p>
+      <div class="destacados__lado"><p>Apps, mapas, vídeos y piezas hechos en GeomatiX.</p><a class="enlace-fila" href="#ejemplos">Ejemplos para tocar</a></div>
     </div>
     <div class="carrusel carrusel--escena" data-carrusel data-auto="7000" data-nombre="Proyectos destacados">
       <ul class="carrusel__pista" role="list">
 
         <li class="lamina" id="dest-yuvax">
-          <div class="lamina__media lamina__media--campo media-app">
-            <img class="media-app__detras" src="assets/destacados/yuvax-centro-720.webp" srcset="assets/destacados/yuvax-centro-720.webp 720w, assets/destacados/yuvax-centro-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
+          <div class="lamina__caja">
+          <div class="lamina__media lamina__media--campo media-app" data-inclina>
+            <img class="media-app__detras" data-z="-0.5" src="assets/destacados/yuvax-centro-720.webp" srcset="assets/destacados/yuvax-centro-720.webp 720w, assets/destacados/yuvax-centro-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
                  alt="Plantilla «Centro de mando» de YuvaX en modo oscuro, con indicadores de tareas, metas y proyectos de ejemplo.">
-            <img class="media-app__delante" src="assets/destacados/yuvax-inicio-720.webp" srcset="assets/destacados/yuvax-inicio-720.webp 720w, assets/destacados/yuvax-inicio-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
+            <img class="media-app__delante" data-z="1" src="assets/destacados/yuvax-inicio-720.webp" srcset="assets/destacados/yuvax-inicio-720.webp 720w, assets/destacados/yuvax-inicio-1200.webp 1200w" sizes="(min-width: 64rem) 36rem, 75vw" width="1200" height="750" loading="lazy" decoding="async"
                  alt="Pantalla de inicio de YuvaX con la barra lateral de páginas, los accesos rápidos y cuatro caminos para empezar.">
           </div>
           <div class="lamina__texto">
@@ -116,30 +118,64 @@
               <a class="enlace-fila" href="https://github.com/GeomatiX7/YuvaX" target="_blank" rel="noopener">YuvaX en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
             </p>
           </div>
+          </div>
         </li>
 
+        <li class="lamina" id="dest-libriki">
+          <div class="lamina__caja">
+          <div class="lamina__media media-libriki" data-inclina>
+            <div class="lib-escena">
+              <img class="lib-estante" data-z="-0.45" src="assets/destacados/libriki-estante-720.webp" srcset="assets/destacados/libriki-estante-720.webp 720w, assets/destacados/libriki-estante-1200.webp 1200w" sizes="(min-width: 64rem) 48rem, 100vw" width="1200" height="750" loading="lazy" decoding="async"
+                   alt="Libriki: una estantería de madera en 3D con quince libros de dominio público, del Quijote a Frankenstein.">
+              <img class="lib-libro" data-z="0.7" src="assets/destacados/libriki-libro.webp" width="430" height="656" loading="lazy" decoding="async"
+                   alt="Un libro sacado del estante: Twenty Thousand Leagues under the Sea, de Jules Verne.">
+              <img class="lib-ficha" data-z="1.4" src="assets/destacados/libriki-ficha.webp" width="420" height="296" loading="lazy" decoding="async"
+                   alt="La ficha del libro en Libriki, con sus etiquetas y el botón Leer.">
+            </div>
+          </div>
+          <div class="lamina__texto">
+            <p class="est__rotulo">App para Windows · gratis</p>
+            <h3 class="lamina__titulo">Libriki</h3>
+            <p>Biblioteca 3D para leer y escribir: libros, cómics, manga y revistas en una estantería que puedes recorrer. Versión 0.2.0.</p>
+            <p class="lamina__nota">Capturas reales de la app, con libros de dominio público.</p>
+            <p class="lamina__enlaces">
+              <a class="boton" href="https://github.com/GeomatiX7/Libriki-app" target="_blank" rel="noopener">Libriki en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
+              <a class="enlace-fila" href="#est-p4">Ver la ficha<span class="solo-lectores"> de Libriki</span></a>
+            </p>
+          </div>
+          </div>
+        </li>
+
+
         <li class="lamina" id="dest-mapa">
-          <div class="lamina__media media-mapa">
-            <img src="assets/img/mapa-error-digitalizacion.jpg" width="1600" height="1132" loading="lazy" decoding="async"
+          <div class="lamina__caja">
+          <div class="lamina__media media-mapa" data-inclina>
+            <img data-z="0.3" src="assets/img/mapa-error-digitalizacion.jpg" width="1600" height="1132" loading="lazy" decoding="async"
                  alt="Mapa del error de digitalización de construcciones en Trujillo, Valle del Cauca.">
           </div>
           <div class="lamina__texto">
             <p class="est__rotulo">Mapa · Trujillo, Valle del Cauca</p>
             <h3 class="lamina__titulo">Error de digitalización de construcciones</h3>
-            <p>278&nbsp;construcciones digitalizadas sobre la ortofoto y comparadas con 265&nbsp;predios, en ArcGIS Pro.</p>
+            <p>Construcciones digitalizadas sobre la ortofoto y comparadas con los predios, en ArcGIS Pro.</p>
+            <dl class="cifras">
+              <div><dt>construcciones</dt><dd data-cuenta="278">278</dd></div>
+              <div><dt>predios</dt><dd data-cuenta="265">265</dd></div>
+              <div><dt>de error relativo</dt><dd><span data-cuenta="64,5">64,5</span>&nbsp;%</dd></div>
+            </dl>
             <p class="lamina__enlaces">
               <a class="boton" href="assets/img/mapa-error-digitalizacion.jpg" target="_blank" rel="noopener">Abrir el mapa<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
               <a class="enlace-fila" href="#est-t1">Ver la ficha<span class="solo-lectores"> del error de digitalización</span></a>
             </p>
           </div>
+          </div>
         </li>
 
         <li class="lamina" id="dest-videos">
-          <div class="lamina__media media-dos">
-            <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy" decoding="async"
-                 alt="Portada del vídeo «¿Por qué tiembla en Chaparral?».">
-            <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy" decoding="async"
-                 alt="Portada del vídeo «El mar se está comiendo a Colombia».">
+          <div class="lamina__caja">
+          <div class="lamina__media media-tres" data-inclina>
+            <img data-z="-0.4" src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="Portada del vídeo «¿Por qué tiembla en Chaparral?».">
+            <img data-z="0.9" src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="Portada del vídeo «El mar se está comiendo a Colombia».">
+            <img data-z="0.3" src="assets/img/video-chile.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="Portada del vídeo «¿Cabe Chile entre Bogotá y Nueva York?».">
           </div>
           <div class="lamina__texto">
             <p class="est__rotulo">Vídeos · GeomatiX</p>
@@ -150,29 +186,14 @@
               <a class="enlace-fila" href="#est-t2">Fichas de los vídeos</a>
             </p>
           </div>
-        </li>
-
-        <li class="lamina" id="dest-libriki">
-          <div class="lamina__media lamina__media--campo media-libros">
-            <img src="assets/destacados/libriki-estanteria.svg" width="600" height="430" loading="lazy" decoding="async" alt="">
-            <p class="media-libros__nota">Ilustración</p>
-          </div>
-          <div class="lamina__texto">
-            <p class="est__rotulo">App para Windows · gratis</p>
-            <h3 class="lamina__titulo">Libriki</h3>
-            <p>Biblioteca 3D para leer y escribir: libros, cómics, manga y revistas en una estantería que puedes recorrer. Versión 0.2.0.</p>
-            <p class="lamina__enlaces">
-              <a class="boton" href="https://github.com/GeomatiX7/Libriki-app" target="_blank" rel="noopener">Libriki en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
-            </p>
           </div>
         </li>
 
         <li class="lamina" id="dest-piezas">
-          <div class="lamina__media media-dos">
-            <img src="assets/piezas/a1-1-m.jpg" width="495" height="640" loading="lazy" decoding="async"
-                 alt="Mapa de aptitud para el cultivo de zanahoria en el Valle del Cauca.">
-            <img src="assets/piezas/a3-1-m.jpg" width="452" height="640" loading="lazy" decoding="async"
-                 alt="Mapa de isócronas de los tiempos de entrega de un negocio en Cali.">
+          <div class="lamina__caja">
+          <div class="lamina__media media-dos" data-inclina>
+            <img data-z="-0.3" src="assets/piezas/a1-1-m.jpg" width="495" height="640" loading="lazy" decoding="async" alt="Mapa de aptitud para el cultivo de zanahoria en el Valle del Cauca.">
+            <img data-z="0.8" src="assets/piezas/a3-1-m.jpg" width="452" height="640" loading="lazy" decoding="async" alt="Mapa de isócronas de los tiempos de entrega de un negocio en Cali.">
           </div>
           <div class="lamina__texto">
             <p class="est__rotulo">Piezas · Valle del Cauca y Cali</p>
@@ -182,25 +203,138 @@
               <a class="boton" href="piezas.html">Ver las 10 piezas</a>
             </p>
           </div>
+          </div>
         </li>
 
-        <li class="lamina" id="dest-demo">
-          <div class="lamina__media media-web">
-            <img src="assets/destacados/demo-ceiba-720.webp" srcset="assets/destacados/demo-ceiba-720.webp 720w, assets/destacados/demo-ceiba-1200.webp 1200w" sizes="(min-width: 64rem) 42rem, 90vw" width="1200" height="676" loading="lazy" decoding="async"
-                 alt="Demo de la página de Panadería La Ceiba, un negocio ficticio: plano de calles con pin y tarjeta con botón de WhatsApp.">
-          </div>
-          <div class="lamina__texto">
-            <p class="est__rotulo">Web · demo de negocio ficticio</p>
-            <h3 class="lamina__titulo">Tu negocio en el mapa</h3>
-            <p>«Panadería La Ceiba» no existe: es la muestra de la landing que armo para negocios locales.</p>
-            <p class="lamina__enlaces">
-              <a class="boton" href="/demos/panaderia-la-ceiba/">Ver la demo</a>
-              <a class="enlace-fila" href="#of-2">Ver la oferta</a>
-            </p>
-          </div>
-        </li>
 
       </ul>
+    </div>
+  </section>
+
+  <section class="vistas contenedor" id="ejemplos" aria-labelledby="vistas-titulo">
+    <div class="vistas__cab">
+      <h2 class="titular" id="vistas-titulo">Ejemplos para tocar</h2>
+      <p>Cuatro cosas que funcionan en tu navegador y cuatro webs de negocios que no existen.</p>
+      <p class="vistas__acciones">
+        <a class="boton" href="ejemplos.html">Abrir el laboratorio</a>
+        <button type="button" class="vistas__pausa" hidden></button>
+      </p>
+    </div>
+
+    <ul class="vistas__rejilla" role="list">
+      <li class="vista vista--sis">
+        <div class="v-lienzo v-sis" role="img" aria-label="Vista animada: los sismos del USGS van apareciendo sobre el mapa de Colombia en orden de fecha, del 24 de septiembre al 23 de diciembre de 2026. Amarillo, menos de 70 km de profundidad; blanco, 70 km o más.">
+          <div class="v-sis__mapa">
+<svg class="v-sis__vecinos" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><path class="v-pais" d="M78.9 443.3L62.6 433.1L68.6 424.7L58.1 403.5L59.7 394.2L75.6 377.9L81.5 376.2L83.7 386.3L76.5 389.0L79.7 393.0L76.7 398.2L84.2 394.9L94.7 398.3L107.7 410.8L116.2 400.7L123.3 375.4L127.3 377.3L133.8 366.6L160.9 356.8L183.9 334.9L187.4 321.5L191.4 322.4L190.7 313.2L182.4 303.8L200.2 305.1L212.4 322.6L222.5 328.1L228.4 337.9L235.8 340.4L235.7 349.7L241.4 354.3L258 354.0L267.4 347.9L274.5 353.2L283.8 349.3L304.4 360.6L289.4 383.9L298.7 385.0L305.7 395.6L291.3 391.2L284.3 397.1L263.8 400.0L241.8 413.4L234.9 434.1L236.5 443.3ZM6.6 62.5L31.4 93.0L23.1 94.9L23.1 103.5L27.9 106.5L20.7 119.5L24 125.9L19.8 116.9L14.3 110.7L11.2 111.5L15.8 117.9L9.3 116.9L5.7 113.0L8 103.9L-10.9 93.4L-10.9 61.1L1.8 67.4L7.4 65.4ZM-10.9 -18.0L19 -26.1L12.5 -21.9L17.7 -12.0L9.6 8.4L11.3 30.2L7.9 27.0L3.6 42.1L7.6 47.6L2.9 55.2L7.4 64.8L1.6 67.4L-10.9 61.1ZM436.4 443.3L236.5 443.3L241.8 413.4L291.3 391.2L306.1 395.0L318.6 327.2L313.7 312.8L304 304.8L304.3 288.5L324.3 287.2L321 278.7L308.7 278.2L308.6 264.0L345.5 263.8L344.9 257.3L350.6 263.3L361.6 254.7L368.4 264.0L369 275.7L373.6 274.6L386.5 285.1L401.5 279.9L403.7 287.0L411.6 276.7L427.4 268.4L428.7 271.5L436.4 258.7L431.9 222.8L419.1 207.8L436.4 216.6ZM-10.9 -43.3L5.7 -35.2L-4.6 -38.2L1.7 -31.6L0.1 -35.4L10.2 -30.8L19 -26.1L-10.9 -18.0ZM112.8 270.0L137.4 282.9L144.1 292.9L162.2 296.6L168 291.3L190.2 303.7L182.3 304.2L190.7 313.2L191.4 322.5L187.5 321.3L183.9 334.9L172.6 347.8L159.6 357.6L133.8 366.6L127.3 377.3L123.3 375.4L116.2 400.7L107.7 410.8L94.7 398.3L84.2 394.9L76.5 397.7L78 388.3L83.7 386.3L79.8 374.9L88.3 371.2L93.3 358.0L92.4 345.1L89.5 356.9L85.9 357.6L87 352.1L81.7 361.0L67.3 352.0L65.2 348.7L71.2 346.0L67.4 324.2L80.7 315.8L76.5 309.7L86.2 299.4L85.6 283.5L94.8 279.4L95.7 282.9L111.7 272.5ZM31.1 92.2L39.9 100.4L38.3 104.7L48.5 106.1L46.2 100.9L58.8 109.6L91.8 97.2L97.1 91.1L130.1 99.7L144.6 112.1L142.1 116.3L149.2 128.0L140.1 137.0L136.1 133.1L132.7 143.2L121.4 125.4L128 117.8L136.6 123.8L128 114.4L125.7 118.3L122 114.7L122.4 119.3L113.5 107.8L107.3 105.1L109.6 101.7L93.7 107.7L92.2 114.0L77 121.8L86.9 138.5L68.5 144.0L64.3 128.6L60.7 135.2L56.2 133.8L49.2 122.5L40.2 123.2L39.6 119.2L26 120.2L24 125.9L20.7 119.5L27.9 106.5L23.1 103.5L23.1 94.9L31.4 93.0ZM436.4 216.6L432.6 211.3L418.6 209.0L432.1 223.4L436.4 241.9L436.4 258.7L428.7 271.5L427.4 268.4L411.6 276.7L403.2 287.1L401.5 279.9L385.2 284.8L373.6 274.6L366.8 249.1L352.2 240.4L364.2 227.5L351.8 202.4L352.7 184.8L361.1 166.0L321.9 168.6L302.6 149.1L260.1 147.0L251.4 137.9L254.5 124.4L244.6 102.3L239.8 98.4L231.5 101.0L250.9 58.5L256 57.8L262.5 46.7L276.5 42.6L262.5 49.0L266.9 60.8L269.9 73.1L259.1 86.8L270.5 103.9L282 98.0L282.9 88.7L270.9 65.3L304.6 51.5L301.9 48.7L309.9 51.6L309.5 46.0L300.4 47.4L299.3 40.6L304.6 35.1L313.7 50.9L330.3 51.3L340.3 56.8L346.3 72.3L386.7 68.7L394.4 76.8L412.7 81.9L436.4 73.2L429.9 69.4L436.4 69.0Z"/></svg>
+<svg class="v-sis__base" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><path class="v-col" d="M112.8 270.0L108.6 265.6L112.5 261.6L118.5 262.4L115.6 253.5L118.4 248.2L123.4 243.5L128 246.9L128.8 243.5L136.1 244.7L135 241.0L139.2 237.3L137 236.2L142.8 228.1L145.8 228.8L145.7 223.9L152 215.8L147.2 217.5L148.6 212.5L145.2 215.5L143.2 213.4L143.4 210.1L147.6 208.2L144.3 206.4L147.1 198.6L144.4 183.4L140.5 181.2L147.4 176.1L142.2 166.2L145.2 158.0L137.5 151.8L138.2 148.1L133.2 143.4L136.1 133.1L140.1 137.0L149.2 128.0L142.1 116.3L143.3 112.9L156.4 123.7L154.8 128.2L158 128.3L157.6 117.5L153.9 114.8L167.7 106.0L175.8 95.2L182.8 94.9L183.8 91.3L181 89.5L184.8 77.7L181 80.1L185.1 76.0L185 70.4L199.8 58.7L211.7 61.3L205.2 64.0L209.6 66.6L214.8 53.6L233.6 54.7L256.1 41.8L258.8 33.7L263.2 35.7L262.7 33.1L268.9 29.1L277.9 31.8L281.1 37.3L274.7 43.4L262 47.0L256 57.8L250.9 58.5L241.9 73.5L240.3 87.1L231.5 101.0L239.8 98.4L241 102.5L244.6 102.3L254.5 124.4L251.1 128.0L251.4 137.9L257.3 140.1L261.9 148.2L279.6 149.3L290.1 146.3L302.6 149.1L317.6 167.7L321.9 168.6L325.9 165.6L335.2 167.4L352.9 163.5L361.1 166.0L357.4 180.3L352.7 184.8L351.8 202.4L357.1 219.2L364.2 227.5L352.2 240.4L357.2 239.9L366.8 249.1L373.6 274.6L369 275.7L368.4 264.0L361.6 254.7L350.6 263.3L344.9 257.3L343 261.4L345.5 263.8L308.6 264.0L308.7 278.2L321 278.7L324.3 287.2L316.8 285.3L304.3 288.5L304 304.8L313.7 312.8L318.6 327.2L306.2 393.8L298.7 385.0L289.4 383.9L304.3 360.6L303.1 358.7L291.3 354.9L285.7 349.6L274.5 353.2L267.4 347.9L258 354.0L241.4 354.3L235.7 349.7L235.8 340.4L228.4 337.9L226.1 328.8L212.4 322.6L209.1 313.2L200.2 305.1L179.1 299.5L168 291.3L162.2 296.6L144.1 292.9L137.4 282.9L128.3 281.2L116.4 273.7Z"/></svg>
+<svg class="v-sis__capa" style="--i:0" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="158" cy="204" r="2.4" class="h"/><circle cx="180" cy="220" r="3.6"/><circle cx="177" cy="216" r="2.4"/><circle cx="155" cy="203" r="3.6"/><circle cx="181" cy="219" r="2.7"/><circle cx="180" cy="218" r="3.1"/><circle cx="180" cy="217" r="2.7"/><circle cx="157" cy="203" r="3.6" class="h"/><circle cx="180" cy="219" r="2.9"/><circle cx="240" cy="153" r="2.9" class="h"/><circle cx="182" cy="371" r="3.4" class="h"/><circle cx="285" cy="86" r="1.7"/><circle cx="183" cy="216" r="3.1"/><circle cx="153" cy="200" r="2.7"/><circle cx="157" cy="203" r="3.1" class="h"/><circle cx="157" cy="203" r="3.1"/><circle cx="80" cy="368" r="2.9"/><circle cx="29" cy="187" r="4.6"/><circle cx="238" cy="153" r="2.4" class="h"/><circle cx="183" cy="216" r="2.4"/><circle cx="181" cy="217" r="3.1"/><circle cx="136" cy="339" r="2.9" class="h"/></svg>
+<svg class="v-sis__capa" style="--i:1" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="70" cy="136" r="11.1"/><circle cx="77" cy="139" r="5.1"/><circle cx="69" cy="131" r="5.3"/><circle cx="69" cy="137" r="4.8"/><circle cx="67" cy="140" r="4.1"/><circle cx="70" cy="139" r="4.1"/><circle cx="67" cy="133" r="3.6"/><circle cx="80" cy="141" r="3.6"/><circle cx="77" cy="137" r="3.9"/><circle cx="68" cy="133" r="3.4"/><circle cx="74" cy="134" r="4.8"/><circle cx="70" cy="135" r="4.1"/><circle cx="84" cy="140" r="4.3"/><circle cx="64" cy="138" r="3.6"/><circle cx="78" cy="140" r="3.6"/><circle cx="80" cy="136" r="5.8"/><circle cx="71" cy="133" r="3.6"/><circle cx="60" cy="128" r="3.9"/><circle cx="67" cy="133" r="3.4"/><circle cx="75" cy="140" r="3.4"/><circle cx="73" cy="138" r="4.6"/><circle cx="77" cy="138" r="6.5"/><circle cx="74" cy="133" r="4.3"/><circle cx="60" cy="135" r="4.6"/><circle cx="63" cy="136" r="4.3"/><circle cx="81" cy="143" r="4.3"/><circle cx="79" cy="141" r="2.7"/><circle cx="85" cy="138" r="2.9"/><circle cx="85" cy="139" r="2.7"/><circle cx="77" cy="137" r="3.4"/><circle cx="60" cy="134" r="4.6"/><circle cx="74" cy="135" r="2.9"/><circle cx="76" cy="136" r="3.6"/><circle cx="67" cy="133" r="3.9"/><circle cx="64" cy="136" r="4.3"/><circle cx="67" cy="138" r="3.6"/><circle cx="56" cy="133" r="3.6"/><circle cx="62" cy="131" r="3.4"/><circle cx="75" cy="135" r="3.6"/><circle cx="75" cy="136" r="3.9"/><circle cx="70" cy="136" r="4.1"/><circle cx="58" cy="131" r="3.4"/><circle cx="65" cy="132" r="3.1"/><circle cx="82" cy="137" r="3.4"/><circle cx="84" cy="138" r="4.1"/><circle cx="60" cy="135" r="5.1"/><circle cx="65" cy="132" r="3.6"/><circle cx="73" cy="136" r="3.4"/><circle cx="65" cy="136" r="4.6"/><circle cx="76" cy="138" r="4.6"/><circle cx="56" cy="134" r="8.4"/><circle cx="56" cy="131" r="6.0"/><circle cx="55" cy="132" r="4.8"/><circle cx="64" cy="132" r="4.3"/><circle cx="55" cy="133" r="4.6"/><circle cx="55" cy="133" r="4.3"/><circle cx="55" cy="134" r="4.3"/><circle cx="75" cy="137" r="3.1"/><circle cx="74" cy="139" r="3.4"/><circle cx="58" cy="132" r="3.6"/><circle cx="61" cy="132" r="3.4"/><circle cx="67" cy="132" r="2.9"/><circle cx="59" cy="130" r="3.6"/><circle cx="79" cy="140" r="3.1"/><circle cx="75" cy="139" r="4.6"/><circle cx="84" cy="138" r="5.5"/><circle cx="59" cy="132" r="4.6"/><circle cx="59" cy="131" r="2.9"/><circle cx="90" cy="142" r="3.4"/><circle cx="55" cy="133" r="3.9"/><circle cx="81" cy="140" r="4.1"/><circle cx="83" cy="140" r="2.7"/><circle cx="87" cy="138" r="2.4"/><circle cx="75" cy="137" r="3.6"/><circle cx="78" cy="137" r="3.4"/><circle cx="58" cy="133" r="2.7"/><circle cx="79" cy="136" r="2.9"/><circle cx="58" cy="134" r="3.1"/><circle cx="77" cy="139" r="4.3"/><circle cx="64" cy="134" r="3.4"/><circle cx="83" cy="134" r="2.4"/><circle cx="77" cy="134" r="3.1"/><circle cx="63" cy="137" r="3.1"/><circle cx="74" cy="138" r="3.4"/><circle cx="75" cy="136" r="3.4"/><circle cx="75" cy="138" r="7.0"/><circle cx="76" cy="136" r="3.4"/><circle cx="57" cy="137" r="3.1"/><circle cx="183" cy="186" r="3.4" class="h"/><circle cx="66" cy="132" r="2.9"/><circle cx="89" cy="141" r="3.4"/><circle cx="86" cy="137" r="4.3"/><circle cx="87" cy="142" r="3.9"/><circle cx="88" cy="142" r="4.3"/><circle cx="88" cy="138" r="3.4"/><circle cx="75" cy="135" r="3.6"/><circle cx="74" cy="135" r="3.1"/><circle cx="85" cy="140" r="2.9"/><circle cx="57" cy="133" r="4.1"/><circle cx="76" cy="141" r="3.4"/><circle cx="20" cy="130" r="3.4"/><circle cx="66" cy="133" r="3.1"/><circle cx="81" cy="136" r="3.4"/><circle cx="75" cy="138" r="4.1"/><circle cx="73" cy="139" r="3.1"/><circle cx="58" cy="130" r="3.4"/><circle cx="67" cy="141" r="2.9"/><circle cx="65" cy="136" r="4.1"/><circle cx="78" cy="139" r="3.9"/><circle cx="84" cy="141" r="2.9"/><circle cx="238" cy="151" r="2.9" class="h"/><circle cx="55" cy="131" r="3.6"/><circle cx="76" cy="138" r="4.3"/><circle cx="71" cy="136" r="3.1"/><circle cx="54" cy="129" r="2.9"/><circle cx="72" cy="134" r="3.1"/><circle cx="71" cy="139" r="2.9"/><circle cx="81" cy="137" r="3.4"/><circle cx="52" cy="132" r="4.1"/><circle cx="65" cy="134" r="3.1"/><circle cx="54" cy="133" r="3.9"/><circle cx="55" cy="134" r="3.1"/><circle cx="63" cy="131" r="3.6"/><circle cx="85" cy="135" r="3.4"/><circle cx="239" cy="151" r="2.9" class="h"/><circle cx="76" cy="135" r="2.7"/><circle cx="126" cy="339" r="2.4" class="h"/><circle cx="67" cy="133" r="3.4"/><circle cx="73" cy="138" r="2.9"/><circle cx="76" cy="139" r="3.4"/><circle cx="54" cy="132" r="4.1"/><circle cx="54" cy="130" r="3.4"/><circle cx="55" cy="128" r="3.4"/><circle cx="55" cy="133" r="7.2"/><circle cx="56" cy="132" r="4.6"/><circle cx="54" cy="133" r="4.3"/><circle cx="52" cy="132" r="3.4"/><circle cx="55" cy="132" r="3.6"/><circle cx="40" cy="105" r="3.1"/><circle cx="75" cy="135" r="3.9"/><circle cx="66" cy="134" r="2.9"/><circle cx="52" cy="128" r="3.6"/><circle cx="88" cy="139" r="3.1"/><circle cx="57" cy="131" r="3.6"/><circle cx="77" cy="307" r="3.4"/><circle cx="55" cy="132" r="3.4"/><circle cx="168" cy="264" r="3.1"/><circle cx="240" cy="154" r="4.1" class="h"/><circle cx="76" cy="132" r="3.1"/><circle cx="83" cy="137" r="2.7"/><circle cx="74" cy="136" r="3.9"/><circle cx="80" cy="308" r="2.7"/><circle cx="85" cy="140" r="3.4"/><circle cx="61" cy="136" r="3.1"/><circle cx="66" cy="135" r="3.1"/><circle cx="61" cy="133" r="3.1"/><circle cx="145" cy="147" r="3.4"/><circle cx="145" cy="147" r="2.4"/><circle cx="66" cy="134" r="3.6"/><circle cx="167" cy="223" r="3.1" class="h"/><circle cx="110" cy="391" r="2.4" class="h"/><circle cx="79" cy="137" r="2.7"/><circle cx="84" cy="140" r="3.1"/><circle cx="63" cy="132" r="2.4"/><circle cx="141" cy="178" r="2.2"/><circle cx="58" cy="133" r="3.4"/><circle cx="32" cy="167" r="5.5"/><circle cx="29" cy="168" r="3.4"/><circle cx="73" cy="136" r="3.4"/><circle cx="26" cy="199" r="4.6"/><circle cx="54" cy="130" r="3.4"/><circle cx="75" cy="136" r="2.2"/><circle cx="40" cy="102" r="3.1"/><circle cx="39" cy="103" r="3.1"/><circle cx="79" cy="135" r="2.7"/><circle cx="177" cy="143" r="2.7"/><circle cx="172" cy="207" r="3.9" class="h"/></svg>
+<svg class="v-sis__capa" style="--i:2" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="136" cy="336" r="2.7" class="h"/><circle cx="80" cy="390" r="2.4"/><circle cx="156" cy="207" r="3.1" class="h"/><circle cx="111" cy="361" r="2.4" class="h"/><circle cx="53" cy="133" r="4.8"/><circle cx="73" cy="135" r="3.9"/><circle cx="180" cy="221" r="2.9"/><circle cx="81" cy="137" r="5.1"/><circle cx="239" cy="152" r="2.9" class="h"/><circle cx="184" cy="218" r="5.5"/><circle cx="178" cy="217" r="2.9"/><circle cx="87" cy="138" r="3.6"/><circle cx="87" cy="138" r="3.1"/><circle cx="64" cy="343" r="3.9"/></svg>
+<svg class="v-sis__capa" style="--i:3" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="199" cy="409" r="5.3"/><circle cx="87" cy="143" r="3.1"/><circle cx="54" cy="132" r="3.6"/><circle cx="190" cy="400" r="3.4"/><circle cx="184" cy="219" r="3.4"/><circle cx="181" cy="216" r="3.1"/><circle cx="22" cy="114" r="2.9"/><circle cx="73" cy="131" r="3.1"/><circle cx="92" cy="354" r="4.1" class="h"/><circle cx="66" cy="127" r="3.1"/><circle cx="302" cy="67" r="3.1"/></svg>
+<svg class="v-sis__capa" style="--i:4" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="74" cy="137" r="3.4"/><circle cx="78" cy="136" r="3.6"/><circle cx="29" cy="165" r="3.1"/><circle cx="168" cy="185" r="3.6" class="h"/><circle cx="137" cy="112" r="4.6"/><circle cx="76" cy="140" r="4.6"/><circle cx="128" cy="339" r="3.4" class="h"/></svg>
+<svg class="v-sis__capa" style="--i:5" viewBox="0 0 480 428" aria-hidden="true" focusable="false"><circle cx="57" cy="132" r="3.1"/><circle cx="133" cy="192" r="3.4"/><circle cx="140" cy="376" r="4.3"/><circle cx="377" cy="68" r="3.6"/><circle cx="77" cy="133" r="3.1"/><circle cx="119" cy="415" r="2.9"/><circle cx="69" cy="134" r="3.1"/><circle cx="116" cy="216" r="3.9"/><circle cx="79" cy="140" r="3.9"/></svg>
+<span class="v-sis__onda" style="left:14.59%;top:31.73%;--i:0" aria-hidden="true"></span>
+<span class="v-sis__onda" style="left:11.58%;top:31.24%;--i:1" aria-hidden="true"></span>
+<span class="v-sis__onda" style="left:11.49%;top:31.07%;--i:2" aria-hidden="true"></span>
+<span class="v-sis__onda" style="left:15.66%;top:32.15%;--i:3" aria-hidden="true"></span>
+          </div>
+          <p class="v-leyenda" aria-hidden="true"><span><i></i>menos de 70 km</span><span><i class="h"></i>70 km o más</span></p>
+          <p class="v-sello" aria-hidden="true">USGS · 24 sep a 23 dic 2026</p>
+          <span class="v-sis__barra" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="vista__texto">
+          <h3><a href="ejemplos.html#sismos">Sismos de los últimos 90 días<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+          <p>La vista usa una copia del 23 de diciembre; en el laboratorio se piden al USGS al abrirlo.</p>
+        </div>
+      </li>
+
+      <li class="vista vista--costa">
+        <div class="v-lienzo v-costa" role="img" aria-label="Vista animada: una cortina pasa sobre Isla Salamanca y compara la imagen Landsat de 1985 con la de 2026. Una línea amarilla marca dónde estaba la orilla en 1985.">
+          <img src="assets/ejemplos/costa/1985.webp" width="976" height="844" loading="lazy" decoding="async" alt="">
+          <div class="v-costa__corte"><img src="assets/ejemplos/costa/2026.webp" width="976" height="844" loading="lazy" decoding="async" alt=""></div>
+          <svg class="v-orilla" viewBox="0 0 976 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="v-orilla__borde" d="M14 11.5L22 11.9L30 12.5L38 12.5L46 10.4L54 9.5L62 9.5L70 10.1L78 12.3L86 14.9L94 20.1L102 22.7L110 23.6L118 24.5L126 27.3L134 33.2L142 37.5L150 41.2L158 41.5L166 41.8L174 42.5L182 46.7L190 51.7L198 53.9L206 56.4L214 59.4L222 67.2L230 69.9L238 71.7L246 74.3L254 77.1L262 82.5L270 86.9L278 90.1L286 94.6L294 97.5L302 100.8L310 105.5L318 112.1L326 115.4L334 116.3L342 116.1L350 116.8L358 118.9L366 123.3L374 127.7L382 130.1L390 132.6L398 139.6L406 144.3L414 148.1L422 149.5L430 151.5L438 152.5L446 154.9L454 162.5L462 165.1L470 168.2L478 172.4L486 173.9L494 180.9L502 186.8L510 189.3L518 192.5L526 194.2L534 196.5L542 202.7L550 206.8L558 210.7L566 214.7L574 217.6L582 218.9L590 221.1L598 223.5L606 225.6L614 228.4L622 232.1L630 233.9L638 238.7L646 244.1L654 247.7L662 252.3L670 254.5L678 255.2L686 256.4L694 257.9L702 261.7L710 263.9L718 268.5L726 272.4L734 277.6L742 280.3L750 284.7L758 287.3L766 291.1L774 294.6L782 297.2L790 299.7L798 302.2L806 303.6L814 305.6L822 308.9L830 312.3L838 315.4L846 318.6L854 322.1L862 325.4L870 326.7L878 328.2L886 330.5L894 332.7L902 335.4L910 337.4L918 340.1L926 342.2L934 347.5L942 350.3L950 351.2L958 353.2L966 356.7L974 358.7L975 358.8"/><path class="v-orilla__linea" d="M14 11.5L22 11.9L30 12.5L38 12.5L46 10.4L54 9.5L62 9.5L70 10.1L78 12.3L86 14.9L94 20.1L102 22.7L110 23.6L118 24.5L126 27.3L134 33.2L142 37.5L150 41.2L158 41.5L166 41.8L174 42.5L182 46.7L190 51.7L198 53.9L206 56.4L214 59.4L222 67.2L230 69.9L238 71.7L246 74.3L254 77.1L262 82.5L270 86.9L278 90.1L286 94.6L294 97.5L302 100.8L310 105.5L318 112.1L326 115.4L334 116.3L342 116.1L350 116.8L358 118.9L366 123.3L374 127.7L382 130.1L390 132.6L398 139.6L406 144.3L414 148.1L422 149.5L430 151.5L438 152.5L446 154.9L454 162.5L462 165.1L470 168.2L478 172.4L486 173.9L494 180.9L502 186.8L510 189.3L518 192.5L526 194.2L534 196.5L542 202.7L550 206.8L558 210.7L566 214.7L574 217.6L582 218.9L590 221.1L598 223.5L606 225.6L614 228.4L622 232.1L630 233.9L638 238.7L646 244.1L654 247.7L662 252.3L670 254.5L678 255.2L686 256.4L694 257.9L702 261.7L710 263.9L718 268.5L726 272.4L734 277.6L742 280.3L750 284.7L758 287.3L766 291.1L774 294.6L782 297.2L790 299.7L798 302.2L806 303.6L814 305.6L822 308.9L830 312.3L838 315.4L846 318.6L854 322.1L862 325.4L870 326.7L878 328.2L886 330.5L894 332.7L902 335.4L910 337.4L918 340.1L926 342.2L934 347.5L942 350.3L950 351.2L958 353.2L966 356.7L974 358.7L975 358.8"/></svg>
+          <p class="v-orilla__rotulo" aria-hidden="true">Línea: orilla en 1985</p>
+          <p class="v-anio v-anio--a" aria-hidden="true">1985</p>
+          <p class="v-anio v-anio--b" aria-hidden="true">2026</p>
+        </div>
+        <div class="vista__texto">
+          <h3><a href="ejemplos.html#costa">Costa antes y después<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+          <p>Isla Salamanca vista por Landsat: arrastra la cortina y cambia de año.</p>
+        </div>
+      </li>
+
+      <li class="vista vista--med">
+        <div class="v-lienzo v-med" role="img" aria-label="Vista animada: se miden sobre el mapa los lados Bogotá a Medellín, 245,8 km, y Cali a Bogotá, 299,2 km, y el área del triángulo, 35.418 km².">
+          <div class="v-med__mapa">
+<svg class="v-med__base" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><path class="v-dep" d="M52.7 311.0L35.4 293.7L43.4 285.4L55.9 287.2L49.9 268.6L66.1 247.8L75.8 254.9L77.5 247.7L82.5 250.6L89.1 269.2L113 269.5L118.2 279.0L112.5 291.4L130 289.6L134.3 295.1L116.4 336.5L123.4 350.4L108 349.6L95.3 329.9L78.3 327.2L54.5 310.7ZM164.6 350.0L158.5 347.3L147 358.4L122.5 352.1L116.4 336.5L126 321.7L123.2 314.3L143 302.8L150.4 321.6L175 321.1L205.7 334.7L209.7 345.6L232.6 361.3L233.5 370.6L269.8 386.0L244.8 393.8L226.1 375.9L182.3 364.4L167.3 352.2ZM106 -19.9L110.6 -26.3L128 -7.1L121.5 14.5L149.6 41.5L147.9 50.4L135.6 49.6L128.5 58.6L136.5 81.8L142.1 88.1L161 87.5L170.8 114.7L164.4 124.9L169.3 139.3L147.9 168.5L152.6 177.8L139 186.6L112 174.1L111.5 129.8L101.9 118.0L116.1 107.5L105.3 86.9L111.6 69.7L86.5 39.3L92.5 17.9L100.9 26.0L119.9 7.3L105 -17.0ZM578.9 314.9L576.5 290.5L564.5 271.7L539.6 289.0L527.6 276.6L523.6 285.0L529 290.0L452.7 290.5L438 282.5L443.8 264.7L423 266.1L404.1 249.5L432.7 234.5L441.7 208.0L471.3 200.6L486.8 204.1L511.5 195.6L520.2 185.5L542 189.9L549.2 184.5L568 212.5L542.9 241.4L553.3 240.3L573.2 259.4L587.5 312.6ZM452.7 290.5L452.2 320.0L475.5 319.8L484 328.7L483.5 339.5L469.2 334.9L443 341.5L442.4 375.5L462.7 392.0L472.8 422.0L461.3 420.9L458.4 413.4L448.6 416.1L449.9 409.8L439.2 416.9L434.5 413.1L435.6 387.4L407 382.8L400.7 368.1L361.5 352.0L352.9 338.0L377 317.5L382.2 289.5L440.7 272.7L438.3 283.2L445.5 288.4ZM313 -105.8L309.7 -77.8L289.2 -46.2L283.5 -23.1L285.1 -12.8L292.9 -15.4L295.9 7.0L287.1 19.0L274.9 16.3L274.5 -16.3L272.7 -43.5L257.4 -63.5L273.5 -68.0L261.3 -94.1L283.1 -109.6L281.5 -124.8L296.1 -125.1L305.7 -115.0L302.7 -104.7ZM308.6 -54.3L337 -10.9L332.8 28.0L345.2 32.6L354.8 49.4L329.7 55.2L314.6 47.3L314.5 38.4L309.5 22.1L292.7 25.0L280 16.1L288.5 18.4L296 6.4L292.9 -15.4L288.1 -10.4L283.5 -22.2L289.2 -46.2L299.5 -48.8ZM356.2 49.7L391.6 51.7L413.5 45.5L439.6 51.2L471.3 89.9L455.2 92.6L429.6 82.8L347.5 92.1L338.6 81.9L349.9 62.3ZM354.8 49.4L348.4 72.5L335.6 86.2L334.2 102.1L343.7 109.9L340 117.9L323.2 128.3L315.5 125.2L304 156.2L284.3 144.6L279.4 119.9L272.1 115.4L263.6 123.9L252.3 118.6L248.2 103.4L233.5 105.8L240 82.6L252 102.4L269.1 108.6L279.6 108.4L286.4 90.6L290.8 106.5L299.1 96.3L308.3 98.1L320.2 85.0L318.5 69.7L329.5 73.2L331.6 53.9L346.3 48.2ZM561.1 86.7L562.6 96.5L543.5 127.4L545.6 188.5L520.2 185.5L499.8 200.5L463.5 200.4L461 207.6L441.7 208.0L439.6 222.5L422.7 241.6L397.1 237.8L401.8 135.5L439.9 112.7L453.8 93.0L555.7 83.4ZM78.5 247.9L92.7 250.4L94.5 232.6L106.1 218.1L115.4 226.2L133.2 227.6L147.6 226.8L152.9 217.4L169.3 222.1L182.7 246.8L178.3 257.9L155.5 258.2L153.8 271.3L147.7 271.7L146.5 282.7L166.1 296.5L159.2 313.8L170 320.7L156.8 323.8L149.5 321.0L146 304.2L131.3 308.5L130.7 290.0L112.5 291.4L118.2 279.0L113 269.5L89.1 269.2L84 252.0ZM106.1 218.1L112.8 217.3L112.6 206.9L125.8 190.2L114 192.7L118.7 183.3L110.8 189.6L107.5 179.4L120.2 178.0L146.6 183.8L152.7 177.2L147.9 168.4L169.3 139.3L185.7 154.0L177.7 167.1L184.3 184.5L169.3 222.1L152.9 217.4L147.6 226.8L110.4 224.1ZM128 -7.1L135.2 -0.1L130.3 6.1L138.3 8.0L132.1 -23.6L152.5 -35.0L162.3 -21.7L149.8 16.3L154.2 32.7L179.2 33.3L207.8 2.5L225.7 -4.0L238.5 7.8L238 30.7L247.1 27.8L248 49.5L266.8 36.3L268.7 49.1L258.7 59.5L246.1 67.0L233.5 105.8L214 110.9L205.6 121.2L200.7 110.3L190.9 107.5L191.5 117.3L176.1 118.5L161 87.5L140.3 87.4L128.6 63.4L135.6 49.6L147.9 50.4L149.6 41.5L121.5 14.5L129.1 1.6ZM152.5 -35.0L168.4 -56.0L186.5 -59.9L208.5 -42.8L202 -33.7L204.3 -17.8L226.9 -11.4L220.8 1.2L207.8 2.5L179.2 33.3L154.2 32.7L149.8 16.3L163 -16.0L157 -26.1ZM186.5 -59.9L196.1 -92.9L201.2 -70.0L222.5 -60.8L222.7 -49.0L239 -32.5L238.6 -16.5L227 -8.2L220.8 -17.5L204.8 -17.3L202 -33.7L208.5 -42.8L186.4 -57.0ZM191.7 -90.5L194 -97.3L186.2 -92.5L194.7 -100.9L194.3 -112.1L206.5 -119.9L206.6 -109.0L226.9 -87.9L227.3 -61.3L269.5 -39.7L271.4 -24.7L271.4 22.3L266.8 36.3L248 49.5L247.1 27.8L241.4 33.7L237.2 28.8L238.5 7.8L225.7 -4.0L237.8 -14.2L239 -32.5L222.7 -49.0L222.5 -60.8L201.2 -70.0L196.1 -92.9ZM225.1 -135.8L250.1 -131.4L236.5 -125.8L245.4 -120.4L256.7 -147.5L283.4 -144.4L283.1 -109.6L261.3 -94.1L273.5 -68.0L257.4 -63.5L272.7 -43.5L269.5 -35.8L227.3 -61.3L227.1 -87.5L220.5 -93.9L230.5 -128.1ZM211.1 253.5L221.7 234.5L231.2 236.5L238.6 283.1L278.4 294.3L303 325.4L324 314.0L361.5 352.0L385.4 362.1L348.7 383.0L341.8 396.4L328.9 399.3L283.9 391.9L236.7 372.8L206.2 335.0L161.1 316.5L165.2 297.1L180 291.8L207.7 253.1ZM222.8 234.0L218 248.3L174.5 296.7L157 293.7L145.4 279.1L155.5 258.2L178.3 257.9L182.7 246.8L171.3 235.0L181.3 236.7L196.5 215.4L216.5 212.1L215.1 218.1L222.3 218.6L238 196.7L234 220.0L226.1 227.0ZM305.3 326.2L278.9 296.2L281.9 259.7L302.5 260.8L349 237.9L401.4 238.0L422.7 241.6L404.1 249.9L417.2 262.4L445.7 267.3L436.3 275.9L382.2 289.5L377 317.5L352.9 338.0L322.6 313.5L314 320.6ZM233.5 105.8L229.6 127.7L204.8 134.9L201 150.0L176 139.0L188.9 127.1L179.2 118.7L191.5 117.3L190.3 107.5L200.7 110.3L205.6 121.2L231.1 105.8ZM339.9 79.5L348.6 92.3L429.6 82.8L452 94.3L441.3 111.6L415.4 122.5L390.2 149.3L347.7 165.9L321.9 172.8L306.1 148.6L315.5 125.2L323.2 128.3L340 117.9L343.7 109.9L334.2 101.2L335.6 86.2ZM222.8 234.0L253.5 185.9L274.9 177.2L276.8 162.8L285.1 172.7L302.5 176.1L306.7 153.0L321.5 172.7L352.3 168.7L397.3 144.6L397.1 237.8L366.2 237.2L345.8 238.7L343.1 245.5L317.3 250.1L302.5 260.8L281.5 259.9L278.4 294.3L238.6 283.1L231.2 236.5ZM256.6 186.0L241.2 199.8L256.1 156.0L263.1 149.3L259.4 179.9ZM280.7 16.6L292.7 25.0L309.5 22.1L314.6 47.3L332.8 57.1L329.9 72.6L318.5 69.7L320.5 84.5L290.2 106.6L286.4 90.6L280.1 108.0L269.1 108.6L252 102.4L240 82.6L246.1 67.0L268.7 49.1L270.2 -0.2L278.6 7.8L274.9 16.3ZM238 196.7L222.3 218.6L215.1 218.1L216.5 212.1L202 213.2L181.3 236.7L171.3 235.0L173.2 202.4L199 157.4L202.8 137.0L229.6 127.7L223.1 173.6L239.8 175.3L240.4 189.2ZM200.5 153.8L183.5 182.8L182.4 170.4L180.7 156.2L196.1 155.9ZM241.2 199.8L239.8 175.3L223.1 173.6L234.3 106.7L247.8 103.4L252.5 118.9L263.6 123.9L272.8 115.3L285.4 130.1L285.3 146.0L299.2 155.5L306.7 153.0L302.8 175.9L285.1 172.7L277.4 162.7L274.9 177.2L256.6 186.0L263.9 157.6L259.8 148.5L246.8 190.5ZM179.2 118.7L188.9 127.1L181 128.5L177.5 142.1L195.8 144.6L198.1 155.2L176.2 151.1L164.5 126.9L170.8 114.7L174.5 117.9Z"/><path class="v-col" d="M44.1 303.0L42.7 297.4L35.4 293.7L43.4 285.4L55.9 287.2L57 281.1L55 282.0L54.2 276.0L51.5 278.0L49.9 268.6L55.7 257.6L56.4 259.9L58 254.7L66.1 247.8L70.2 252.6L70.6 247.1L75.8 254.9L78 253.8L77.5 247.7L84.1 246.6L86.2 250.9L92.7 250.4L90.4 242.5L93.9 241.5L92.5 240.2L96 241.3L94.4 239.1L98.4 237.7L95 238.1L95 235.5L99.1 234.9L98.5 232.0L94.5 232.6L105.5 221.5L102.6 220.6L106.5 215.6L110 214.2L112.8 217.3L110.6 213.5L112.1 208.5L115.3 210.4L112.6 206.9L121.9 201.0L118.1 198.0L121.5 198.5L119.3 197.4L120.5 194.8L125.8 190.2L121.5 189.5L115.8 193.6L113.6 187.8L117.7 187.4L118.7 183.3L115.3 181.5L111.5 189.5L107.5 185.0L107.9 178.2L116.5 174.3L112 174.1L109.7 170.6L113 165.0L112.5 152.1L115.5 154.4L111.4 147.5L110 122.6L106.3 118.1L101.9 118.0L105 113.9L112.1 113.0L116.1 107.5L111.2 94.3L105.3 86.9L105.3 82.1L108.4 84.6L110 81.8L111.6 69.7L108.6 63.9L102.8 65.3L100.3 57.8L95.6 56.9L97 49.3L86.5 39.3L90 28.3L94 25.9L92.5 17.9L100.9 26.0L111.8 17.9L110 14.8L113.6 9.0L119.9 7.3L108.1 -16.2L105 -17.0L107.5 -24.0L111.3 -25.9L114.8 -18.0L125.8 -7.3L129 -7.6L129.9 -1.3L134.9 -1.7L134.9 3.3L130.8 3.3L131.5 7.7L138.3 8.0L137.5 -14.4L129.7 -20.2L158.4 -38.5L165.1 -52.1L175.3 -61.0L181.3 -61.1L179.4 -59.6L181.3 -58.7L190 -61.5L192 -69.1L186.1 -72.8L194 -97.3L186.2 -92.5L191.3 -100.1L194.7 -100.9L191.9 -104.5L195.3 -108.5L195.8 -106.1L194.5 -112.5L205.5 -120.1L206.8 -118.5L206 -122.5L215.9 -127.3L225.3 -136.8L239.9 -131.6L250.1 -131.4L241.3 -130.9L241.7 -125.0L236.5 -125.8L236.5 -121.9L238 -124.1L240.9 -121.1L240.5 -124.8L242.9 -120.4L245.7 -120.4L256.7 -147.5L277 -144.0L295.8 -145.2L320.9 -164.0L342.6 -172.1L348.2 -182.0L348.2 -188.9L355.9 -188.9L353.9 -186.1L357.4 -184.8L360.4 -188.9L356.3 -190.1L362.3 -194.4L363.5 -192.0L366.7 -195.9L368.5 -193.9L371.3 -196.7L366.3 -196.4L369.3 -198.5L388.1 -192.8L394.8 -181.5L381.4 -168.7L355 -161.3L342.4 -138.9L331.9 -137.3L313 -106.0L309.7 -77.8L291.3 -48.8L299.5 -48.8L308.6 -54.3L311.1 -45.6L318.6 -46.1L323.9 -25.1L336.6 -11.6L339.3 -0.2L332.2 7.4L332.8 28.0L335.7 31.2L345.2 32.6L350.1 46.0L354.8 49.4L361.5 50.7L371.8 47.6L391.6 51.7L413.5 45.5L431 52.8L439.6 51.2L470.7 89.9L475.9 88.4L479.7 91.8L488.1 85.5L507.5 89.3L537.4 85.5L544.2 81.2L561.4 86.5L559.5 90.3L562.6 96.5L553.4 105.2L553.8 116.3L543.9 125.5L545.8 138.0L542 162.1L545.8 166.9L546.1 178.5L553.1 197.2L559.1 199.2L567.8 214.4L543.7 237.0L542.9 241.4L547.7 239.0L553.3 240.3L555.6 245.9L573.2 259.4L572 265.2L576.6 272.6L575.8 277.7L587.5 312.6L577.9 314.7L576.5 290.5L566.3 273.2L562.5 271.0L539.6 289.0L534.9 287.4L527.6 276.6L523.6 285.0L529 290.0L474.9 290.0L466.3 287.6L452 290.5L452.2 320.0L477.8 321.0L484 328.7L482.2 335.0L484.7 338.6L477.4 340.1L469.2 334.9L462.8 338.6L443 341.5L442.4 375.5L462.7 392.0L464.4 397.5L462.4 401.5L470.8 414.0L472.8 422.0L447 560.7L431.3 542.2L423.1 544.5L412.1 540.1L443.1 491.6L440.6 487.5L438.6 489.5L433 483.9L428.9 484.5L429.2 481.2L425.2 481.8L419.1 477.5L416 479.6L413.3 474.0L404.3 468.7L399 468.0L398.6 471.1L380.9 476.2L379.3 470.7L377.4 473.4L375.5 469.2L366.8 467.7L366.1 465.1L356.9 473.8L351.7 473.6L346.5 477.7L337.4 479.6L325.3 474.3L322.2 478.3L321.2 475.8L312 478.4L300.1 468.8L304 462.4L300.3 449.5L297.4 447.4L293.1 449.6L285 444.3L286.5 435.4L280.1 425.2L274.8 422.0L270.1 423.2L260.1 413.2L251.5 412.4L244.6 392.9L234.5 383.6L227.7 382.4L229.3 380.8L226.1 375.9L221.2 377.7L211.7 370.1L208.1 369.6L205.3 373.0L189.7 364.6L182.3 364.4L170.3 351.6L159.1 347.2L153.8 349.9L154.2 356.6L147 358.4L139.8 355.5L139.4 357.6L132.6 357.3L123.5 352.3L109.2 350.5L106 338.6L97.9 335.6L95.3 329.9L88.7 331.4L76.4 326.3L51.6 310.6ZM111.2 174.3L114.9 174.6L113.5 176.5L102.3 177.0L104.5 174.5L107.5 174.6L107.8 170.9Z"/></svg>
+<span class="v-med__area" style="clip-path:polygon(65.09% 51.35%, 47.94% 28.12%, 37.14% 70.43%)" aria-hidden="true"></span>
+<span class="v-med__lado v-med__lado--1" style="left:65.09%;top:51.35%;width:24.45%;--a:-134.55deg" aria-hidden="true"><i></i></span>
+<span class="v-med__lado v-med__lado--2" style="left:47.94%;top:28.12%;width:33.52%;--a:108.80deg" aria-hidden="true"><i></i></span>
+<span class="v-med__lado v-med__lado--3" style="left:37.14%;top:70.43%;width:31.40%;--a:-27.11deg" aria-hidden="true"><i></i></span>
+<span class="v-med__punto v-med__punto--1" style="left:65.09%;top:51.35%" aria-hidden="true"><i></i><b>Bogotá</b></span>
+<span class="v-med__punto v-med__punto--2" style="left:47.94%;top:28.12%" aria-hidden="true"><i></i><b>Medellín</b></span>
+<span class="v-med__punto v-med__punto--3" style="left:37.14%;top:70.43%" aria-hidden="true"><i></i><b>Cali</b></span>
+<span class="v-med__cota v-med__cota--1" style="left:56.52%;top:39.73%">245,8 km</span>
+<span class="v-med__cota v-med__cota--3" style="left:51.11%;top:60.89%">299,2 km</span>
+<span class="v-med__sup" style="left:50.06%;top:49.97%">35.418&nbsp;km²</span>
+          </div>
+        </div>
+        <div class="vista__texto">
+          <h3><a href="ejemplos.html#medidor">Medidor de distancia y área<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+          <p>Calculado sobre el elipsoide WGS84. Pon tus propios puntos.</p>
+        </div>
+      </li>
+
+      <li class="vista vista--ped">
+        <div class="v-lienzo v-ped" role="img" aria-label="Vista animada de un pedido ficticio: llega por chat, se anota en una hoja, dispara un aviso y suma al informe de la semana.">
+          <div class="v-ped__paso v-ped__chat"><p class="v-ped__n">1 · Chat</p><p class="v-ped__burbuja">Quiero 6 pandebonos para mañana.</p><p class="v-ped__burbuja v-ped__burbuja--r v-ped__nuevo">Pedido #0142 anotado.</p></div>
+          <div class="v-ped__paso v-ped__hoja"><p class="v-ped__n">2 · Hoja</p><ul role="list"><li><span>0141 Croissant</span><b>2</b></li><li><span>0142 Almojábana</span><b>2</b></li><li class="v-ped__nuevo"><span>0142 Pandebono</span><b>6</b></li></ul></div>
+          <div class="v-ped__paso v-ped__aviso"><p class="v-ped__n">3 · Aviso</p><p class="v-ped__toque v-ped__nuevo"><strong>Pedido nuevo #0142</strong><span>$25.700</span></p></div>
+          <div class="v-ped__paso v-ped__informe"><p class="v-ped__n">4 · Informe</p><p class="v-ped__cifra"><b>69</b> pedidos en la semana</p><div class="v-ped__barras"><i style="--h:.52"></i><i style="--h:.69"></i><i style="--h:.86"></i><i style="--h:.63"></i><i style="--h:.34"></i><i style="--h:.46"></i><i class="v-ped__nuevo" style="--h:.46"></i></div></div>
+          <p class="v-sello" aria-hidden="true">Negocio ficticio</p>
+        </div>
+        <div class="vista__texto">
+          <h3><a href="ejemplos.html#pedido">Un pedido automatizado<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h3>
+          <p>Del chat a la hoja de cálculo, al aviso y al informe. Todo inventado.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="vistas__webs" id="ej-webs">
+      <h3>Cuatro webs de muestra</h3>
+      <p>Negocios ficticios. Ábrelas y recórrelas.</p>
+      <div class="carrusel carrusel--webs" data-carrusel data-nombre="Webs de muestra">
+        <ul class="webs carrusel__pista" role="list">
+            <li class="web">
+              <a href="demos/barberia-el-meridiano/">
+                <span class="web__marco"><span class="web__barra"><i></i><i></i><i></i><b>Demo</b></span><span class="web__ventana"><img src="assets/ejemplos/tour-barberia-el-meridiano.webp" style="--fin:-69.4%" width="560" height="1258" loading="lazy" decoding="async" alt=""></span></span>
+                <strong>Barbería El Meridiano</strong>
+                <span class="web__frase">Corte y barba con cita.</span>
+              </a>
+            </li>
+            <li class="web">
+              <a href="demos/hostal-la-cordillera/">
+                <span class="web__marco"><span class="web__barra"><i></i><i></i><i></i><b>Demo</b></span><span class="web__ventana"><img src="assets/ejemplos/tour-hostal-la-cordillera.webp" style="--fin:-76.8%" width="560" height="1660" loading="lazy" decoding="async" alt=""></span></span>
+                <strong>Hostal La Cordillera</strong>
+                <span class="web__frase">Dormir cerca del río.</span>
+              </a>
+            </li>
+            <li class="web">
+              <a href="demos/taller-pinon-fijo/">
+                <span class="web__marco"><span class="web__barra"><i></i><i></i><i></i><b>Demo</b></span><span class="web__ventana"><img src="assets/ejemplos/tour-taller-pinon-fijo.webp" style="--fin:-62.9%" width="560" height="1039" loading="lazy" decoding="async" alt=""></span></span>
+                <strong>Taller Piñón Fijo</strong>
+                <span class="web__frase">Tu bici con precio claro.</span>
+              </a>
+            </li>
+            <li class="web">
+              <a href="demos/panaderia-la-ceiba/">
+                <span class="web__marco"><span class="web__barra"><i></i><i></i><i></i><b>Demo</b></span><span class="web__ventana"><img src="assets/ejemplos/tour-panaderia-la-ceiba.webp" style="--fin:-69.6%" width="560" height="1268" loading="lazy" decoding="async" alt=""></span></span>
+                <strong>Panadería La Ceiba</strong>
+                <span class="web__frase">Pan caliente del barrio.</span>
+              </a>
+            </li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -264,13 +398,13 @@
             <p>Se digitalizaron 278&nbsp;construcciones de una zona de Trujillo sobre la ortofoto y se comparó su área con la de 265&nbsp;predios. El mapa calcula el error: área real de los predios menos área medida de las construcciones.</p>
             <dl class="datos">
               <div><dt>Resultado del mapa</dt><dd>Real (predios): 69.559,50&nbsp;m². Medida (digitalizada): 24.683,37&nbsp;m². Error relativo: 64,5&nbsp;%</dd></div>
-              <div><dt>Sistema de referencia</dt><dd>MAGNA-SIRGAS Colombia Oeste · EPSG:3115</dd></div>
             </dl>
             <a class="abrir" href="assets/img/mapa-error-digitalizacion.jpg" target="_blank" rel="noopener">Abrir el mapa a tamaño completo<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
             <details class="ficha-tecnica">
               <summary>Ficha técnica</summary>
               <dl class="datos">
                 <div><dt>Programa</dt><dd>ArcGIS Pro, mapa a 1:4.000</dd></div>
+                <div><dt>Sistema de referencia</dt><dd>MAGNA-SIRGAS Colombia Oeste · EPSG:3115</dd></div>
                 <div><dt>Fuentes</dt><dd>Capa Predios_SOLO_Trujillo; digitalización propia sobre la ortofoto de Trujillo; límites municipales: CVC</dd></div>
               </dl>
             </details>
@@ -297,10 +431,13 @@
 
         <article class="est est--alta" id="est-t2">
           <figure class="est__fig">
-            <div class="est__ventana">
-              <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy"
+            <div class="est__ventana est__ventana--video">
+                  <a href="https://geomatix7.github.io/edicion/media/chaparral.mp4" target="_blank" rel="noopener" aria-label="Ver «¿Por qué tiembla en Chaparral?» (se abre en otra pestaña)">
+                    <img src="assets/img/video-chaparral.jpg" width="640" height="1138" loading="lazy"
                    alt="Portada del vídeo «¿Por qué tiembla en Chaparral?»: mapa con los epicentros de magnitud 4,1 o más cerca de Chaparral, Tolima, y la cifra 280.">
-            </div>
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver el vídeo</span>
+                  </a>
+                </div>
             <figcaption class="credito">Portada · GeomatiX</figcaption>
           </figure>
           <div class="est__texto">
@@ -321,9 +458,12 @@
 
             <article class="est est--alta" id="est-t3">
               <figure class="est__fig">
-                <div class="est__ventana">
-                  <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy"
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/zQDYl6KWznU" target="_blank" rel="noopener" aria-label="Ver «El mar se está comiendo a Colombia» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-costa.jpg" width="640" height="1138" loading="lazy"
                        alt="Portada del vídeo «El mar se está comiendo a Colombia»: dos imágenes de satélite de Isla Salamanca, 1985 y 2026, con la línea de costa nueva en rojo.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
                 </div>
                 <figcaption class="credito">Portada · GeomatiX</figcaption>
               </figure>
@@ -345,9 +485,12 @@
 
             <article class="est est--retrato" id="est-t4">
               <figure class="est__fig">
-                <div class="est__ventana">
-                  <img src="assets/img/carrusel-oro.jpg" width="720" height="900" loading="lazy"
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/WU1HplmtNSY" target="_blank" rel="noopener" aria-label="Ver «El oro que se ve desde el espacio» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/carrusel-oro.jpg" width="720" height="900" loading="lazy"
                        alt="Primera lámina del carrusel «El oro que se ve desde el espacio»: imagen de satélite del Río Quito, Chocó, con el cauce y la minería a la vista entre nubes.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
                 </div>
                 <figcaption class="credito">Lámina 1 de 8 · GeomatiX</figcaption>
               </figure>
@@ -369,9 +512,12 @@
 
             <article class="est" id="est-t5">
               <figure class="est__fig">
-                <div class="est__ventana">
-                  <img src="assets/img/video-facsat2.jpg" width="960" height="540" loading="lazy"
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/AQnK6WUjy60" target="_blank" rel="noopener" aria-label="Ver «FACSAT-2» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-facsat2.jpg" width="960" height="540" loading="lazy"
                        alt="Miniatura del vídeo «FACSAT-2, la historia completa, 2007 a 2025»: el título sobre el Sol y un dibujo del satélite.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
                 </div>
                 <figcaption class="credito">Miniatura · GeomatiX. Imagen del Sol: NASA/SDO (SVS 14683).</figcaption>
               </figure>
@@ -393,19 +539,74 @@
 
             <article class="est" id="est-t6">
               <figure class="est__fig">
-                <div class="est__ventana">
-                  <img src="assets/img/video-centro.jpg" width="960" height="540" loading="lazy"
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/QDQ3hXVZeSU" target="_blank" rel="noopener" aria-label="Ver «¿Dónde está el centro de Colombia?» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-centro.jpg" width="960" height="540" loading="lazy"
                        alt="Miniatura del vídeo «3 centros, 1 obelisco»: foto de un obelisco y una recta con tres puntos, A, B y C, a 4, 29 y 88 kilómetros.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
                 </div>
                 <figcaption class="credito">Miniatura · GeomatiX</figcaption>
               </figure>
               <div class="est__texto">
-                <p class="est__rotulo">Vídeo</p>
+                <p class="est__rotulo">Vídeo · ¿Dónde está el centro de Colombia?</p>
                 <h4 class="est__titulo">3 centros, 1 obelisco</h4>
                 <p>Vídeo de GeomatiX sobre tres «centros»: obelisco, centroide y polo (A, B y C en la miniatura).</p>
                 <dl class="datos">
                   <div><dt>En la miniatura</dt><dd>4, 29 y 88&nbsp;km</dd></div>
                 </dl>
+              </div>
+            </article>
+
+
+            <article class="est est--alta" id="est-t7">
+              <figure class="est__fig">
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/vdr4AllF0ts" target="_blank" rel="noopener" aria-label="Ver «¿Cabe Chile entre Bogotá y Nueva York?» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-chile.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="Fotograma de «¿Cabe Chile entre Bogotá y Nueva York?»: Sudamérica vista desde el espacio, con Chile marcado sobre una línea entre Bogotá y Nueva York.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
+                </div>
+                <figcaption class="credito">Fotograma · GeomatiX</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo · Geografía</p>
+                <h4 class="est__titulo">¿Cabe Chile entre Bogotá y Nueva York?</h4>
+                <p>El largo de Chile puesto sobre el mapa, entre Bogotá y Nueva York.</p>
+              </div>
+            </article>
+
+            <article class="est est--alta" id="est-t8">
+              <figure class="est__fig">
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/59Z5fKkSbNc" target="_blank" rel="noopener" aria-label="Ver «Terremoto en Panamá» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-panama.jpg" width="640" height="1138" loading="lazy" decoding="async" alt="Portada del vídeo «Terremoto en Panamá»: magnitud 7,7 en grande, un mapa de Azuero y la fuente USGS.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
+                </div>
+                <figcaption class="credito">Portada · GeomatiX. USGS, 9-oct-2026</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo · Panamá</p>
+                <h4 class="est__titulo">Terremoto en Panamá</h4>
+                <p>Vídeo de GeomatiX sobre el terremoto en Panamá, con datos del USGS.</p>
+              </div>
+            </article>
+
+            <article class="est est--alta" id="est-t9">
+              <figure class="est__fig">
+                <div class="est__ventana est__ventana--video">
+                  <a href="https://www.youtube.com/shorts/P9-ULBMdC6k" target="_blank" rel="noopener" aria-label="Ver «Simulacro Nacional: el recordatorio» en YouTube (se abre en otra pestaña)">
+                    <img src="assets/img/video-simulacro.webp" width="360" height="640" loading="lazy" decoding="async" alt="Fotograma de «Simulacro Nacional»: un reloj marca las 9:59 del miércoles 21 de octubre y cuenta los segundos.">
+                    <span class="ver-video" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg>Ver en YouTube</span>
+                  </a>
+                </div>
+                <figcaption class="credito">Fotograma · GeomatiX</figcaption>
+              </figure>
+              <div class="est__texto">
+                <p class="est__rotulo">Vídeo · Gestión del riesgo</p>
+                <h4 class="est__titulo">Simulacro Nacional: el recordatorio</h4>
+                <p>Vídeo de GeomatiX para recordar el Simulacro Nacional del 21 de octubre.</p>
               </div>
             </article>
 
@@ -425,15 +626,21 @@
       <div class="carrusel carrusel--fichas" data-carrusel data-nombre="Trabajos de Negocios">
       <div class="fichas carrusel__pista">
 
-        <article class="est est--ancha est--texto" id="est-n1">
+        <article class="est est--ancha est--web" id="est-n1">
+          <figure class="est__fig">
+            <div class="est__ventana">
+              <a href="/demos/panaderia-la-ceiba/" aria-label="Ver la demo de Panadería La Ceiba, un negocio ficticio">
+                <img src="assets/destacados/demo-ceiba-720.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Demo de Panadería La Ceiba, un negocio ficticio: portada amarilla con un horno de leña de ladrillo y una pala llena de pandebonos.">
+              </a>
+            </div>
+            <figcaption class="credito">Demo · negocio ficticio</figcaption>
+          </figure>
           <div class="est__texto">
             <p class="est__rotulo">Demo en Cali</p>
             <h4 class="est__titulo">Tu negocio en el mapa</h4>
             <p>Generador de páginas para negocios locales: a partir de un archivo con los datos del negocio arma una landing de una página con portada de plano de calles y pin del negocio, servicios con precios, horario y ubicación, razones para elegirlo, preguntas frecuentes y botón de WhatsApp con mensaje listo.</p>
-          </div>
-          <div class="est__texto">
             <dl class="datos">
-              <div><dt>Demo</dt><dd>«Panadería La Ceiba», un negocio ficticio en el barrio San Antonio, Cali. Está marcada como demo y fuera de los buscadores.</dd></div>
+              <div><dt>Demo</dt><dd>«Panadería La Ceiba», negocio ficticio en Cali, con diseño propio. Marcada como demo y fuera de los buscadores.</dd></div>
             </dl>
             <a class="abrir" href="/demos/panaderia-la-ceiba/">Ver la demo (negocio ficticio)</a>
             <details class="ficha-tecnica">
@@ -478,7 +685,7 @@
                 <img src="assets/img/video-panama.jpg" width="640" height="1138" loading="lazy"
                      alt="Portada del vídeo «Terremoto en Panamá» en piel papel: magnitud 7,7 en grande, un mapa de Azuero y la fuente USGS.">
               </div>
-              <figcaption class="credito">Piel papel · USGS, 9-oct-2026</figcaption>
+              <figcaption class="credito">Piel papel · USGS, 9-oct-2026. <a href="https://www.youtube.com/shorts/59Z5fKkSbNc" target="_blank" rel="noopener">Ver el vídeo<span class="solo-lectores"> del terremoto en Panamá (se abre en otra pestaña)</span></a></figcaption>
             </figure>
           </div>
           <div class="est__texto">
@@ -510,8 +717,8 @@
             <h4 class="est__titulo est__titulo--marca">BdH</h4>
             <p>Plugin de Claude Code: un equipo de agentes que especifica, escribe los tests antes del código, implementa y revisa cada cambio por separado, con telemetría por proyecto. Proyecto propio, 2026.</p>
             <dl class="datos">
-              <div><dt>Agentes</dt><dd>7</dd></div>
-              <div><dt>Pruebas documentadas</dt><dd>13, de costo y acierto</dd></div>
+              <div><dt>Agentes</dt><dd>7<span class="unidades unidades--red" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i></span></dd></div>
+              <div><dt>Pruebas documentadas</dt><dd>13, de costo y acierto<span class="unidades unidades--ok" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i></span></dd></div>
             </dl>
           </div>
         </article>
@@ -522,8 +729,8 @@
             <h4 class="est__titulo est__titulo--marca">PgStyl3</h4>
             <p>Sistema de diseño web asistido por IA: brief, DESIGN.md compatible con Stitch y revisión medida en el navegador. Esta página parte de su brief y su DESIGN.md. Proyecto propio, 2026.</p>
             <dl class="datos">
-              <div><dt>Skills</dt><dd>8</dd></div>
-              <div><dt>Revisión</dt><dd>En Edge, a 3 anchos (390, 768 y 1.440&nbsp;px)</dd></div>
+              <div><dt>Skills</dt><dd>8<span class="unidades unidades--cubo" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></span></dd></div>
+              <div><dt>Revisión</dt><dd>En Edge, a 3 anchos (390, 768 y 1.440&nbsp;px)<span class="pantallas" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></span></dd></div>
             </dl>
           </div>
         </article>
@@ -536,7 +743,14 @@
               </div>
             </article>
 
-            <article class="est est--texto" id="est-p4">
+            <article class="est est--libriki" id="est-p4">
+              <figure class="est__fig">
+                <div class="est__ventana pila" data-arma data-inclina>
+                  <img class="pila__atras" src="assets/destacados/libriki-cuadricula-720.webp" width="720" height="450" loading="lazy" decoding="async" alt="Vista en cuadrícula de Libriki con las portadas de quince libros de dominio público.">
+                  <img class="pila__delante" src="assets/destacados/libriki-abre-720.webp" width="720" height="450" loading="lazy" decoding="async" alt="Libriki con un libro salido del estante y su ficha abierta, con el botón Leer.">
+                </div>
+                <figcaption class="credito">Capturas reales de Libriki 0.2.0</figcaption>
+              </figure>
               <div class="est__texto">
                 <p class="est__rotulo">App para Windows · gratis</p>
                 <h4 class="est__titulo est__titulo--marca">Libriki</h4>
@@ -550,6 +764,7 @@
                 <p class="est__rotulo">App para Windows · gratis</p>
                 <h4 class="est__titulo est__titulo--marca">YuvaX</h4>
                 <p>Antes Yuva. Notas, tareas y bases de datos en tu equipo, sin cuenta ni internet: editor de bloques, bases de datos con 11&nbsp;vistas, 12&nbsp;plantillas, recordatorios y copias cifradas, en español e inglés, con un servidor MCP para Claude. TypeScript, Electron y React; instalador de Windows y versión web. Versión 0.7.4. Proyecto propio, 2026.</p>
+                <dl class="datos"><div><dt>Vistas de base de datos</dt><dd>11<span class="unidades unidades--cubo" style="--col:6" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i></span></dd></div><div><dt>Plantillas</dt><dd>12<span class="unidades unidades--hoja" style="--col:6" data-arma aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></span></dd></div></dl>
                 <p class="lamina__enlaces">
                   <a class="abrir" href="https://geomatix7.github.io/YuvaX/" target="_blank" rel="noopener">Probar en el navegador<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
                   <a class="abrir" href="https://github.com/GeomatiX7/YuvaX" target="_blank" rel="noopener">YuvaX en GitHub<span class="solo-lectores"> (se abre en otra pestaña)</span></a>
@@ -651,21 +866,30 @@
     </div>
 
     <div class="ofertas__pie" id="complementos">
+      <details class="ofertas__mas" open>
+      <summary>Cómo se aplica el lanzamiento y qué más hago</summary>
       <p><strong>Cómo se aplica el lanzamiento:</strong> los 3 primeros clientes de cada área tienen precio de lanzamiento, a cambio de permiso para mostrar el trabajo y una reseña real. Pago: anticipo del 50&nbsp;% y el resto al recibir.</p>
       <p><strong>Desarrollo a medida y en remoto,</strong> también para clientes de otros países: agentes y plugins de IA, automatizaciones, webs y widgets, apps y herramientas. Escríbeme para cotizar.</p>
       <p>También hago asesoría de QGIS, ArcGIS Pro o R, digitalización y limpieza de capas, mantenimiento, contenido del mes, webs de varias páginas, identidad visual y asistentes con IA para WhatsApp (más costos de Meta o del modelo, que se explican antes). Pídeme el detalle por WhatsApp.</p>
+      </details>
     </div>
   </section>
 
   
   <section class="seccion" id="como" aria-labelledby="como-titulo">
     <h2 class="titular" id="como-titulo">Cómo trabajo</h2>
+    <div class="como">
+      <figure class="como__escena">
+        <svg class="como__plano" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><g class="e-reticula"><path d="M36 30h8M40 26v8"/><path d="M36 90h8M40 86v8"/><path d="M36 150h8M40 146v8"/><path d="M36 210h8M40 206v8"/><path d="M36 270h8M40 266v8"/><path d="M116 30h8M120 26v8"/><path d="M116 90h8M120 86v8"/><path d="M116 150h8M120 146v8"/><path d="M116 210h8M120 206v8"/><path d="M116 270h8M120 266v8"/><path d="M196 30h8M200 26v8"/><path d="M196 90h8M200 86v8"/><path d="M196 150h8M200 146v8"/><path d="M196 210h8M200 206v8"/><path d="M196 270h8M200 266v8"/><path d="M276 30h8M280 26v8"/><path d="M276 90h8M280 86v8"/><path d="M276 150h8M280 146v8"/><path d="M276 210h8M280 206v8"/><path d="M276 270h8M280 266v8"/><path d="M356 30h8M360 26v8"/><path d="M356 90h8M360 86v8"/><path d="M356 150h8M360 146v8"/><path d="M356 210h8M360 206v8"/><path d="M356 270h8M360 266v8"/></g><circle class="e-punto" data-t="brota" data-de="0.000" data-a="0.040" cx="186" cy="134" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.004" data-a="0.044" cx="64" cy="209" r="2"/><circle class="e-punto" data-t="brota" data-de="0.007" data-a="0.047" cx="253" cy="187" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.011" data-a="0.051" cx="193" cy="187" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.015" data-a="0.055" cx="315" cy="192" r="2"/><circle class="e-punto" data-t="brota" data-de="0.018" data-a="0.058" cx="155" cy="239" r="2"/><circle class="e-punto" data-t="brota" data-de="0.022" data-a="0.062" cx="146" cy="53" r="2"/><circle class="e-punto" data-t="brota" data-de="0.026" data-a="0.066" cx="127" cy="147" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.030" data-a="0.070" cx="309" cy="113" r="2"/><circle class="e-punto" data-t="brota" data-de="0.033" data-a="0.073" cx="249" cy="95" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.037" data-a="0.077" cx="60" cy="256" r="2"/><circle class="e-punto" data-t="brota" data-de="0.041" data-a="0.081" cx="223" cy="140" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.044" data-a="0.084" cx="253" cy="64" r="2"/><circle class="e-punto" data-t="brota" data-de="0.048" data-a="0.088" cx="338" cy="72" r="2"/><circle class="e-punto" data-t="brota" data-de="0.052" data-a="0.092" cx="190" cy="104" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.055" data-a="0.095" cx="236" cy="48" r="2"/><circle class="e-punto" data-t="brota" data-de="0.059" data-a="0.099" cx="69" cy="108" r="2"/><circle class="e-punto" data-t="brota" data-de="0.063" data-a="0.103" cx="88" cy="104" r="2"/><circle class="e-punto" data-t="brota" data-de="0.067" data-a="0.107" cx="208" cy="60" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.070" data-a="0.110" cx="336" cy="101" r="2"/><circle class="e-punto" data-t="brota" data-de="0.074" data-a="0.114" cx="220" cy="82" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.078" data-a="0.118" cx="125" cy="177" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.081" data-a="0.121" cx="263" cy="215" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.085" data-a="0.125" cx="336" cy="247" r="2"/><circle class="e-punto" data-t="brota" data-de="0.089" data-a="0.129" cx="185" cy="38" r="2"/><circle class="e-punto" data-t="brota" data-de="0.092" data-a="0.132" cx="99" cy="235" r="2"/><circle class="e-punto" data-t="brota" data-de="0.096" data-a="0.136" cx="343" cy="159" r="2"/><circle class="e-punto" data-t="brota" data-de="0.100" data-a="0.140" cx="272" cy="77" r="2"/><circle class="e-punto" data-t="brota" data-de="0.103" data-a="0.143" cx="171" cy="117" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.107" data-a="0.147" cx="203" cy="229" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.111" data-a="0.151" cx="291" cy="175" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.115" data-a="0.155" cx="162" cy="172" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.118" data-a="0.158" cx="322" cy="41" r="2"/><circle class="e-punto" data-t="brota" data-de="0.122" data-a="0.162" cx="219" cy="217" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.126" data-a="0.166" cx="158" cy="260" r="2"/><circle class="e-punto" data-t="brota" data-de="0.129" data-a="0.169" cx="108" cy="155" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.133" data-a="0.173" cx="278" cy="258" r="2"/><circle class="e-punto" data-t="brota" data-de="0.137" data-a="0.177" cx="179" cy="214" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.140" data-a="0.180" cx="307" cy="133" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.144" data-a="0.184" cx="158" cy="211" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.148" data-a="0.188" cx="160" cy="69" r="2"/><circle class="e-punto" data-t="brota" data-de="0.152" data-a="0.192" cx="287" cy="112" r="2.6"/><circle class="e-punto" data-t="brota" data-de="0.155" data-a="0.195" cx="307" cy="233" r="2"/><circle class="e-punto" data-t="brota" data-de="0.159" data-a="0.199" cx="117" cy="37" r="2"/><circle class="e-punto" data-t="brota" data-de="0.163" data-a="0.203" cx="136" cy="262" r="2"/><circle class="e-punto" data-t="brota" data-de="0.166" data-a="0.206" cx="162" cy="191" r="2.6"/><polygon class="e-suelo" data-t="aparece" data-de="0.48" data-a="0.56" points="78,214 104,86 226,52 322,128 282,240"/><path class="e-via" data-t="dibuja" data-de="0.52" data-a="0.6" pathLength="1" d="M91 150L304 184"/><path class="e-via" data-t="dibuja" data-de="0.56" data-a="0.64" pathLength="1" d="M165 69L190 232"/><g class="e-casa" data-t="sube" data-de="0.58" data-a="0.65"><rect x="112" y="100" width="36" height="32" rx="3"/><path d="M118 116h24"/></g><g class="e-casa" data-t="sube" data-de="0.61" data-a="0.68"><rect x="192" y="82" width="44" height="36" rx="3"/><path d="M198 100h32"/></g><g class="e-casa" data-t="sube" data-de="0.64" data-a="0.71"><rect x="248" y="108" width="38" height="32" rx="3"/><path d="M254 124h26"/></g><g class="e-casa" data-t="sube" data-de="0.67" data-a="0.74"><rect x="110" y="170" width="48" height="34" rx="3"/><path d="M116 187h36"/></g><g class="e-casa" data-t="sube" data-de="0.70" data-a="0.77"><rect x="206" y="182" width="46" height="36" rx="3"/><path d="M212 200h34"/></g><path class="e-lado" data-t="dibuja" data-de="0.240" data-a="0.300" pathLength="1" d="M78 214L104 86"/><path class="e-cota" data-t="aparece" data-de="0.280" data-a="0.320" d="M65 211L91 83M70 212l-10 -2M96 84l-10 -2"/><path class="e-lado" data-t="dibuja" data-de="0.295" data-a="0.355" pathLength="1" d="M104 86L226 52"/><path class="e-cota" data-t="aparece" data-de="0.335" data-a="0.375" d="M101 73L223 39M102 78l-3 -10M224 44l-3 -10"/><path class="e-lado" data-t="dibuja" data-de="0.350" data-a="0.410" pathLength="1" d="M226 52L322 128"/><path class="e-cota" data-t="aparece" data-de="0.390" data-a="0.430" d="M234 42L330 118M231 46l6 -8M327 122l6 -8"/><path class="e-lado" data-t="dibuja" data-de="0.405" data-a="0.465" pathLength="1" d="M322 128L282 240"/><path class="e-cota" data-t="aparece" data-de="0.445" data-a="0.485" d="M334 132L294 244M330 131l9 3M290 243l9 3"/><path class="e-cierre" data-t="dibuja" data-de="0.76" data-a="0.86" pathLength="1" d="M282 240L78 214"/><g class="e-estacion" data-t="brota" data-de="0.170" data-a="0.220"><circle cx="78" cy="214" r="9"/><circle class="e-nucleo" cx="78" cy="214" r="3"/><text x="48" y="235">A</text></g><g class="e-visto" data-t="brota" data-de="0.840" data-a="0.890"><circle cx="78" cy="214" r="11"/><path d="M73 214l4 4l7-8"/></g><g class="e-estacion" data-t="brota" data-de="0.182" data-a="0.232"><circle cx="104" cy="86" r="9"/><circle class="e-nucleo" cx="104" cy="86" r="3"/><text x="80" y="76">B</text></g><g class="e-visto" data-t="brota" data-de="0.862" data-a="0.912"><circle cx="104" cy="86" r="11"/><path d="M99 86l4 4l7-8"/></g><g class="e-estacion" data-t="brota" data-de="0.194" data-a="0.244"><circle cx="226" cy="52" r="9"/><circle class="e-nucleo" cx="226" cy="52" r="3"/><text x="232" y="34">C</text></g><g class="e-visto" data-t="brota" data-de="0.884" data-a="0.934"><circle cx="226" cy="52" r="11"/><path d="M221 52l4 4l7-8"/></g><g class="e-estacion" data-t="brota" data-de="0.206" data-a="0.256"><circle cx="322" cy="128" r="9"/><circle class="e-nucleo" cx="322" cy="128" r="3"/><text x="351" y="128">D</text></g><g class="e-visto" data-t="brota" data-de="0.906" data-a="0.956"><circle cx="322" cy="128" r="11"/><path d="M317 128l4 4l7-8"/></g><g class="e-estacion" data-t="brota" data-de="0.218" data-a="0.268"><circle cx="282" cy="240" r="9"/><circle class="e-nucleo" cx="282" cy="240" r="3"/><text x="301" y="267">E</text></g><g class="e-visto" data-t="brota" data-de="0.928" data-a="0.978"><circle cx="282" cy="240" r="11"/><path d="M277 240l4 4l7-8"/></g></svg>
+        <figcaption><span class="como__estado">Plano de ejemplo: del punto levantado a la poligonal cerrada.</span><span class="como__avance" aria-hidden="true"><i></i></span></figcaption>
+      </figure>
     <ol class="ruta" role="list">
       <li class="paso"><span class="paso__num">Paso 1</span><span class="paso__verbo">Levanto</span><p>Pregunto lo justo y miro lo que ya tienes.</p></li>
       <li class="paso"><span class="paso__num">Paso 2</span><span class="paso__verbo">Mido</span><p>Propuesta escrita con alcance, plazo y precio. Anticipo del 50&nbsp;%.</p></li>
       <li class="paso"><span class="paso__num">Paso 3</span><span class="paso__verbo">Construyo</span><p>Con mis herramientas de IA y control de calidad propio.</p></li>
       <li class="paso"><span class="paso__num">Paso 4</span><span class="paso__verbo">Verifico</span><p>Reviso medido (pantallas, enlaces, datos) antes de entregarte. Pagas el 50&nbsp;% restante al recibir.</p></li>
     </ol>
+    </div>
   </section>
 
   

@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEMO · Hostal La Cordillera · Cali</title>
+<meta name="description" content="Negocio ficticio de ejemplo. Habitaciones sencillas y salidas a senderos cerca de Pance, en Cali.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="DEMO · Hostal La Cordillera">
+<meta property="og:description" content="Negocio ficticio de ejemplo. Duerme cerca del río y sal temprano a caminar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://geomatix7.github.io/assets/ejemplos/hostal-la-cordillera-1200.webp">
+<meta name="theme-color" content="#9ED0E4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%239ed0e4'/%3E%3Ccircle cx='23' cy='10' r='4' fill='%23f2b233'/%3E%3Cpath d='M1 24l9-13 5 6 5-9 11 16a16 16 0 01-30 0z' fill='%231f5c47'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&amp;family=Alegreya:ital,wght@0,500;0,800;1,800;1,900&amp;display=swap">
+<style>
+/* Hostal La Cordillera: un día entero en el paisaje. Bajar la página es pasar de la mañana a la noche. */
+:root{
+  --tinta:#10251D;
+  --hoja:#FFFCF2;
+  --rio:#1B6474;
+  --heliconia:#B53620;
+  --sol:#F4B62F;
+  --noche:#0F1A36;
+  --luna:#F6EFD9;
+  --f-titulo:'Alegreya', 'Palatino Linotype', Palatino, Georgia, serif;
+  --f-texto:'Alegreya Sans', 'Candara', 'Trebuchet MS', system-ui, sans-serif;
+  --salida:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:4rem}
+body{margin:0;background:#9ED0E4;color:var(--tinta);font:500 1.1875rem/1.5 var(--f-texto);overflow-x:hidden}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-underline-offset:.2em}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Paisaje */
+.paisaje{position:fixed;inset:0;height:100vh;height:100lvh;z-index:-1;overflow:hidden;pointer-events:none}
+.capa{position:absolute;inset:0;will-change:transform}
+.capa svg,.cielo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cielo{position:absolute;inset:0}
+.noche-v,.tarde-v,.luces{opacity:0}
+
+/* Colores de cada capa: de día, al atardecer y de noche */
+#c-lejos .dia-v{--a:#6F9DB6;--b:#8DB6C9;--c:#5A87A3}
+#c-lejos .tarde-v{--a:#6B4F86;--b:#9A5F8C;--c:#54406F}
+#c-lejos .noche-v{--a:#1E2D5C;--b:#283A6E;--c:#17244C}
+#c-medio .dia-v{--a:#3D7F69;--b:#2F6A58;--c:#55976F}
+#c-medio .tarde-v{--a:#48405F;--b:#362F4E;--c:#655070}
+#c-medio .noche-v{--a:#122C3F;--b:#0C2132;--c:#19384A}
+#c-valle .dia-v{--pasto:#7CB56A;--pasto2:#5F9D57;--agua:#63BBD0;--brillo:#DFF4F4;--piedra:#A9B3AC;--muro:#FBF6E6;--muro2:#E5DCC2;--teja:#B9533A;--teja2:#943E2C;--verde:#2E7D5B;--rojo:#C4442F;--vidrio:#3C6C78;--madera:#7A5134;--camino:#E3CF9F;--arbol:#2F6B45;--arbol2:#44855A}
+#c-valle .noche-v{--pasto:#143A3A;--pasto2:#0F2E31;--agua:#1F4272;--brillo:#8FB4E0;--piedra:#2E3E55;--muro:#48537A;--muro2:#3A4468;--teja:#3D2B46;--teja2:#2F2138;--verde:#173C3C;--rojo:#4B2A45;--vidrio:#FFD56E;--madera:#2A2435;--camino:#34415A;--arbol:#0B2327;--arbol2:#123032}
+#c-frente .dia-v{--h1:#1F5A36;--h2:#2F7A44;--h3:#48944E;--tallo:#8DA93C;--nudo:#5F7A28;--flor:#D8432A;--punta:#F6BE30}
+#c-frente .noche-v{--h1:#061A18;--h2:#0A2521;--h3:#10312A;--tallo:#17302A;--nudo:#0C211C;--flor:#451F33;--punta:#5C4A32}
+
+/* Movimiento propio del paisaje */
+.js .nube{animation:deriva 60s ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(-40px)}to{transform:translateX(70px)}}
+.js .onda{animation:onda 3.6s ease-in-out infinite alternate}
+.js .onda:nth-of-type(even){animation-duration:4.8s;animation-delay:-2s}
+@keyframes onda{from{transform:translateX(-12px);opacity:.35}to{transform:translateX(16px);opacity:1}}
+.js .humo{transform-box:fill-box;transform-origin:center;animation:humo 5s linear infinite}
+.js .humo:nth-of-type(2){animation-delay:-1.7s}
+.js .humo:nth-of-type(3){animation-delay:-3.4s}
+@keyframes humo{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.85}100%{transform:translate(34px,-92px) scale(1.7);opacity:0}}
+.js .luciernaga{animation:vuela 7s ease-in-out infinite alternate}
+.js .luciernaga:nth-of-type(3n){animation-duration:5.4s;animation-delay:-2s}
+.js .luciernaga:nth-of-type(3n+1){animation-duration:9s;animation-delay:-5s}
+@keyframes vuela{0%{transform:translate(0,0);opacity:.2}35%{opacity:1}55%{transform:translate(22px,-26px);opacity:.35}80%{opacity:1}100%{transform:translate(-14px,-12px);opacity:.5}}
+.js .titila{animation:titila 3.2s ease-in-out infinite alternate}
+.js .titila:nth-of-type(odd){animation-delay:-1.6s}
+@keyframes titila{to{opacity:.15}}
+.quieto .paisaje *,.oculta .paisaje *,.es-dia .solo-noche *,.es-noche .solo-dia *{animation-play-state:paused}
+
+/* Cabecera fija */
+.tope{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.625rem .75rem;pointer-events:none}
+.tope > *{pointer-events:auto;display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1rem;border-radius:999px;background:var(--hoja);border:2px solid var(--tinta);font-size:1rem;font-weight:700;line-height:1.15}
+.tope b{font:900 italic 1.125rem var(--f-titulo);color:var(--heliconia)}
+.tope a{text-decoration:none}
+
+main{position:relative}
+.momento{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:5.5rem clamp(1rem, 5vw, 5.5rem) 6.5rem}
+.momento--der{justify-content:flex-end}
+.momento--centro{justify-content:center}
+
+/* Portada: el título vive en el cielo */
+.portada{align-items:flex-start;padding-top:clamp(5rem, 13vh, 9rem)}
+.portada__texto{max-width:52rem;transition:color 400ms ease;text-shadow:0 0 18px rgb(214 236 230 / .9), 0 0 4px rgb(214 236 230 / .7)}
+.portada h1{font-family:var(--f-titulo);font-weight:900;font-style:italic;line-height:.86;letter-spacing:-.015em}
+.portada h1 span{display:block;font-size:clamp(2rem, 4vw, 3.5rem);font-weight:800}
+.portada h1 strong{display:block;font-size:clamp(3.25rem, 8.6vw, 8rem);font-weight:900}
+.portada .frase{margin-top:1.25rem;max-width:24ch;font:800 clamp(1.5rem, 2.6vw, 2.125rem)/1.15 var(--f-titulo)}
+.portada .intro{margin-top:.75rem;max-width:34ch;font-weight:700}
+.es-noche .portada__texto{color:var(--luna);text-shadow:0 0 18px rgb(10 17 48 / .95), 0 0 4px rgb(10 17 48 / .9)}
+.botones{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:.5rem 1.5rem;border:2px solid var(--tinta);border-radius:999px;background:var(--sol);color:var(--tinta);font:800 1.1875rem/1.2 var(--f-texto);text-decoration:none;text-align:center;text-shadow:none;cursor:pointer;transition:transform 140ms var(--salida), background-color 160ms ease}
+.btn--hoja{background:var(--hoja)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{background:#FFD26A}.btn--hoja:hover{background:#fff}}
+
+/* Tarjetas de cada momento del día */
+.ficha{position:relative;width:min(100%, 31rem);background:var(--hoja);border:2px solid var(--tinta);border-radius:28px 6px 28px 6px;box-shadow:10px 10px 0 rgb(16 37 29 / .28);overflow:hidden}
+.ficha__cuando{display:flex;align-items:center;gap:.75rem;padding:.75rem 1.5rem;background:var(--tinta);color:var(--luna);font:800 italic 1.5rem/1.1 var(--f-titulo)}
+.ficha__cuando svg{width:2.25rem;height:2.25rem;flex:none}
+.ficha__cuerpo{padding:1.25rem 1.5rem 1.5rem}
+.ficha h2{font:800 clamp(2rem, 4vw, 2.75rem)/1 var(--f-titulo);text-wrap:balance}
+.ficha h2 + p{margin-top:.5rem}
+.valor{display:block;margin-top:1rem;font:900 italic clamp(2.25rem, 4.5vw, 3rem)/1 var(--f-titulo);color:var(--heliconia)}
+.ficha .dibujo{display:block;width:100%;height:auto;margin-top:1rem;border-radius:14px}
+.nota{margin-top:1rem;padding-top:.875rem;border-top:2px dashed rgb(16 37 29 / .4);font-size:1.0625rem}
+
+/* Habitaciones */
+.cuartos{display:grid;gap:1.25rem;width:min(100%, 62rem)}
+.cuartos h2{justify-self:start;background:var(--hoja);border:2px solid var(--tinta);border-radius:999px;padding:.25rem 1.5rem .5rem;font:900 italic clamp(1.75rem, 4vw, 2.75rem)/1.1 var(--f-titulo)}
+.cuartos__rejilla{display:grid;gap:1.25rem}
+.cuarto{width:100%}
+.cuarto h3{font:800 1.75rem/1.1 var(--f-titulo)}
+.cuarto .valor small{font:700 1.0625rem var(--f-texto);color:var(--tinta)}
+
+/* La noche: primero se ve la casa encendida y luego las reservas */
+.anochece{align-items:flex-start;text-align:center;padding-top:clamp(5rem, 12vh, 8rem)}
+.anochece__texto{max-width:40rem;text-shadow:0 0 16px rgb(214 236 230 / .95), 0 0 4px rgb(214 236 230 / .9)}
+.es-noche .anochece__texto{color:var(--luna);text-shadow:0 0 16px rgb(10 17 48 / .95), 0 0 4px rgb(10 17 48 / .9)}
+.anochece h2{font:900 italic clamp(2.5rem, 7vw, 5rem)/1 var(--f-titulo);text-wrap:balance}
+.anochece p{margin:.75rem auto 1.25rem;max-width:30ch;font-weight:700;font-size:1.3125rem}
+.es-noche .anochece :focus-visible{outline-color:var(--sol)}
+/* La noche: reservas */
+.ficha--noche{width:min(100%, 66rem);background:var(--noche);color:var(--luna);border-color:var(--luna);box-shadow:none}
+.ficha--noche :focus-visible{outline-color:var(--sol)}
+.ficha--noche .ficha__cuando{background:#1A2850}
+.reserva{display:grid;gap:2rem}
+.reserva > *{min-width:0}
+fieldset{border:0}
+legend{padding:0;margin-bottom:.5rem;font-weight:800}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr));gap:.5rem;margin-bottom:1.25rem}
+.tipo{position:relative}
+.tipo input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tipo span{display:block;height:100%;padding:.625rem 1rem;border:2px solid rgb(246 239 217 / .45);border-radius:14px;line-height:1.3;transition:background-color 150ms ease, color 150ms ease, transform 140ms var(--salida)}
+.tipo small{display:block;font-size:1rem}
+.tipo input:checked + span{background:var(--luna);color:var(--noche);border-color:var(--luna)}
+.tipo input:active + span{transform:scale(.97)}
+.tipo input:focus-visible + span{outline:3px solid var(--sol);outline-offset:3px}
+.mes{display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px}
+.mes b{text-align:center;font-weight:700;font-size:.9375rem;color:#B9C3EA}
+.dia{min-height:2.875rem;padding:0;border:1px solid rgb(246 239 217 / .3);border-radius:10px;background:none;cursor:pointer;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color 120ms ease, transform 120ms var(--salida)}
+.dia:active{transform:scale(.95)}
+.dia i{display:block;font-style:normal;font-weight:400;font-size:.6875rem}
+.dia[data-estado="ocupado"]{border-style:dashed;color:#8E99C4;text-decoration:line-through;cursor:not-allowed}
+.dia[data-estado="pasado"]{border-color:transparent;color:#7F8AB8;cursor:default}
+.dia.en-rango{background:#3A4B86}
+.dia.punta{background:var(--sol);border-color:var(--sol);color:var(--noche)}
+@media (hover:hover) and (pointer:fine){.dia:not([data-estado]):not(.punta):hover{background:#26386B}}
+.leyenda{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-top:.875rem;font-size:1rem}
+.leyenda span{display:inline-flex;align-items:center;gap:.4rem}
+.leyenda i{width:1rem;height:1rem;border-radius:4px;border:1px solid var(--luna)}
+.leyenda i.l-ocu{border-style:dashed;border-color:#8E99C4}
+.leyenda i.l-sel{background:var(--sol);border-color:var(--sol)}
+.cuenta{align-self:start;padding:1.25rem;border-radius:20px;background:#1A2850}
+.cuenta h3{font:900 italic 1.75rem/1.1 var(--f-titulo)}
+.cuenta dl > div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid rgb(246 239 217 / .2)}
+.cuenta dd{text-align:right;font-weight:800}
+.extra{display:flex;align-items:center;gap:.75rem;min-height:3rem;margin-top:.5rem;cursor:pointer}
+.extra input{width:1.375rem;height:1.375rem;flex:none;accent-color:var(--sol)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-top:.75rem;font-weight:800}
+.total output{font:900 italic 2.25rem/1 var(--f-titulo);color:var(--sol)}
+.cuenta .btn{width:100%;margin-top:1rem;border-color:var(--sol)}
+.aclara{margin-top:.75rem;font-size:1rem;color:#C9D1F0}
+
+.antes{display:grid;gap:1.75rem;margin-top:2rem;padding-top:1.75rem;border-top:2px dashed rgb(246 239 217 / .35)}
+.antes h3{font:800 1.5rem/1.2 var(--f-titulo);margin-bottom:.5rem}
+details{border-bottom:1px solid rgb(246 239 217 / .3)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3rem;cursor:pointer;font-weight:800;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.75rem;line-height:1;color:var(--sol);transition:transform 180ms var(--salida)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:.75rem}
+.antes li{padding:.375rem 0}
+
+footer{padding:2rem clamp(1rem, 5vw, 5.5rem) 8rem;background:var(--noche);color:var(--luna);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;align-items:center;font-size:1.0625rem}
+footer a{display:inline-flex;align-items:center;min-height:2.75rem}
+footer :focus-visible{outline-color:var(--sol)}
+
+/* Reloj del paisaje: mover la hora y pausar */
+.reloj{position:fixed;left:50%;bottom:.75rem;z-index:5;transform:translateX(-50%);display:none;align-items:center;gap:.625rem;width:min(100% - 1.5rem, 27rem);padding:.25rem .375rem .25rem 1rem;background:var(--hoja);border:2px solid var(--tinta);border-radius:999px;font-size:1rem;font-weight:800}
+.js .reloj{display:flex}
+.reloj output{min-width:5.25rem}
+.reloj input{flex:1;min-width:0;height:2.75rem;accent-color:var(--heliconia);cursor:pointer}
+.reloj button{flex:none;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:0;border-radius:50%;background:var(--tinta);color:var(--hoja);cursor:pointer;transition:transform 140ms var(--salida)}
+.reloj button:active{transform:scale(.94)}
+.reloj button svg{width:1.125rem;height:1.125rem;fill:currentColor}
+.reloj .ic-play,.quieto .reloj .ic-pausa{display:none}
+.quieto .reloj .ic-play{display:block}
+
+.aviso{width:min(100% - 2rem, 26rem);padding:1.5rem;border:2px solid var(--tinta);border-radius:28px 6px 28px 6px;background:var(--hoja);color:var(--tinta)}
+.aviso::backdrop{background:rgb(10 17 48 / .72)}
+.aviso h2{font:900 italic 1.875rem/1.1 var(--f-titulo);margin-bottom:.5rem}
+.aviso blockquote{margin:1rem 0;padding:.875rem 1rem;background:#EAF1E2;border-radius:14px;font-weight:700}
+.aviso .btn{width:100%}
+
+@media (min-width:48rem){
+  .cuartos__rejilla{grid-template-columns:1fr 1fr}
+  .antes{grid-template-columns:1fr 1fr;gap:2.5rem}
+}
+@media (min-width:64rem){
+  .reserva{grid-template-columns:minmax(0,1fr) 22rem;gap:2.5rem}
+  .reloj{left:auto;right:1.25rem;bottom:1.25rem;transform:none}
+}
+@media (max-width:30rem){
+  .momento{padding-inline:.875rem}
+  .ficha__cuerpo{padding:1rem .875rem 1.25rem}
+  .mes{gap:2px}
+  .dia i{display:none}
+  .tope b + span{display:none}
+  .anochece{padding-top:10.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reloj button{display:none}
+}
+</style>
+</head>
+<body class="">
+<script>document.documentElement.classList.add('js','es-dia')</script>
+
+<!-- Dibujos de cada capa; los colores los pone la versión de día, tarde o noche -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="g-lejos">
+      <path fill="var(--a)" d="M-200 470L-40 420L60 442L190 338L246 372L322 268L372 318L428 296L520 392L592 356L668 286L722 236L758 184C776 172 812 178 832 196C844 210 842 228 832 242C826 224 810 214 794 220L812 276L872 332L946 282L1000 330L1078 236L1122 262L1184 214L1250 296L1320 326L1398 262L1486 352L1570 318L1800 430V1200H-200Z"/>
+      <path fill="var(--b)" d="M190 338L246 372L232 420L170 455L-40 500L60 442ZM322 268L372 318L352 366L300 420L268 336ZM722 236L758 184C768 179 780 178 792 180L768 236L778 300L700 370L668 286ZM1078 236L1122 262L1096 330L1026 392L1000 330ZM1184 214L1250 296L1208 338L1192 282ZM1398 262L1486 352L1420 352L1402 300L1340 360L1320 326Z"/>
+      <path fill="var(--c)" d="M-200 520C40 440 160 486 300 456C440 424 500 500 650 468C800 436 900 396 1040 452C1180 508 1290 396 1420 420C1550 444 1640 408 1800 440V1200H-200Z"/>
+    </g>
+    <path id="p-arbol" d="M0 0C-16 0-22-18-12-28C-18-40-6-54 4-50C8-64 28-62 30-48C44-48 48-30 38-22C46-8 32 2 20 0Z"/>
+    <g id="g-medio">
+      <path fill="var(--a)" d="M-200 560C40 476 210 462 370 524C500 574 580 482 720 500C850 516 900 604 1050 566C1200 528 1300 438 1460 468C1580 490 1700 520 1800 500V1200H-200Z"/>
+      <g fill="var(--b)">
+        <use href="#p-arbol" x="20" y="516"/><use href="#p-arbol" x="52" y="508"/><use href="#p-arbol" x="190" y="488"/><use href="#p-arbol" x="222" y="496"/><use href="#p-arbol" x="250" y="500"/><use href="#p-arbol" x="560" y="522"/><use href="#p-arbol" x="592" y="512"/><use href="#p-arbol" x="1150" y="534"/><use href="#p-arbol" x="1190" y="520"/><use href="#p-arbol" x="1352" y="478"/><use href="#p-arbol" x="1388" y="476"/><use href="#p-arbol" x="1424" y="480"/>
+      </g>
+      <path fill="var(--c)" d="M-200 640C0 580 180 560 340 600C480 636 520 596 620 588C560 640 420 660 260 700C120 736-60 760-200 760ZM1800 572C1640 540 1500 548 1380 588C1300 614 1240 612 1180 600C1240 650 1360 660 1500 700C1620 734 1720 750 1800 740Z"/>
+    </g>
+    <g id="g-valle">
+      <path fill="var(--pasto)" d="M-200 672C60 620 300 636 500 664C700 692 900 640 1080 640C1260 640 1480 600 1800 646V1200H-200Z"/>
+      <path fill="var(--pasto2)" d="M-200 790C80 730 300 760 520 800C640 822 700 780 760 790C700 850 640 900 640 1200H-200ZM1800 742C1560 712 1380 760 1240 766C1150 770 1080 820 1000 860C960 920 1000 1000 1000 1200H1800Z"/>
+      <!-- río -->
+      <path fill="var(--agua)" d="M1216 648C1120 668 1086 690 1130 712C1190 742 1160 770 1080 782C940 802 790 790 716 844C640 900 690 960 600 1200H1010C1000 1000 930 940 960 888C1000 826 1200 828 1244 766C1282 712 1180 696 1196 678C1204 668 1230 658 1262 648Z"/>
+      <g fill="var(--piedra)"><ellipse cx="760" cy="858" rx="26" ry="14"/><ellipse cx="792" cy="868" rx="16" ry="9"/><ellipse cx="1086" cy="800" rx="22" ry="11"/><ellipse cx="1166" cy="716" rx="12" ry="7"/><ellipse cx="930" cy="872" rx="20" ry="11"/></g>
+      <!-- camino a la casa -->
+      <path fill="var(--camino)" d="M826 734C812 760 740 768 660 800C560 840 520 900 500 1200H590C598 930 640 862 716 818C790 776 868 770 866 734Z"/>
+      <!-- árboles junto a la casa -->
+      <g fill="var(--arbol)"><use href="#p-arbol" transform="translate(690 716) scale(1.7)"/><use href="#p-arbol" transform="translate(1024 692) scale(1.3)"/></g>
+      <g fill="var(--arbol2)"><use href="#p-arbol" transform="translate(648 724) scale(1.2)"/><use href="#p-arbol" transform="translate(1066 700) scale(.9)"/></g>
+      <!-- casa de dos pisos con chambrana -->
+      <ellipse cx="870" cy="734" rx="168" ry="14" fill="var(--pasto2)"/>
+      <path fill="var(--teja2)" d="M946 552h24v44h-24z"/>
+      <path fill="var(--muro)" d="M748 600H992V732H748Z"/>
+      <path fill="var(--muro2)" d="M954 600H992V732H954Z"/>
+      <path fill="var(--teja)" d="M722 608L790 556H950L1018 608Z"/>
+      <path fill="var(--teja2)" d="M722 606H1018V616H722Z"/>
+      <path stroke="var(--teja2)" stroke-width="3" fill="none" d="M812 560l-26 46M842 560l-12 46M872 560v46M902 560l12 46M932 560l26 46"/>
+      <path fill="var(--madera)" d="M740 664H1000V672H740Z"/>
+      <g fill="var(--verde)"><path d="M766 622h42v42h-42zM932 622h42v42h-42zM766 686h42v34h-42zM932 686h42v34h-42z"/></g>
+      <g fill="var(--vidrio)"><path d="M773 628h28v36h-28zM939 628h28v36h-28zM773 692h28v22h-28zM939 692h28v22h-28z"/></g>
+      <path fill="var(--rojo)" d="M846 620h48v44h-48zM848 686h44v46h-44z"/>
+      <path fill="var(--vidrio)" d="M855 628h30v36h-30z"/>
+      <path stroke="var(--rojo)" stroke-width="4" fill="none" d="M740 646H846M894 646H1000M752 646v18M770 646v18M788 646v18M806 646v18M824 646v18M840 646v18M900 646v18M918 646v18M936 646v18M954 646v18M972 646v18M990 646v18"/>
+      <path stroke="var(--verde)" stroke-width="6" fill="none" d="M744 672v60M838 672v60M900 672v60M996 672v60"/>
+    </g>
+    <g id="g-hoja"><path d="M0 0C60-30 170-40 250 10C180-6 150 6 186 40C130 6 100 14 120 52C80 18 40 12 0 0Z"/></g>
+    <g id="g-guadua">
+      <path fill="var(--tallo)" d="M-11 0h22v-560h-22z"/>
+      <path fill="var(--nudo)" d="M-13-92h26v9h-26zM-13-190h26v9h-26zM-13-288h26v9h-26zM-13-386h26v9h-26zM-13-484h26v9h-26z"/>
+      <path fill="var(--h3)" d="M0-470C40-520 90-528 128-512C86-506 50-488 6-462ZM0-390C-44-430-92-436-130-424C-90-416-52-400-4-380ZM0-300C36-336 80-344 112-336C80-326 44-312 6-292Z"/>
+    </g>
+    <g id="g-heliconia">
+      <path fill="none" stroke="var(--nudo)" stroke-width="9" d="M0 0C4-60-2-120 10-180"/>
+      <g fill="var(--flor)"><path d="M2-70C30-92 64-90 82-112C76-74 40-56 4-54ZM8-104C-22-122-54-118-74-142C-70-104-34-88 4-88ZM6-138C32-158 60-156 76-178C70-144 40-128 8-122ZM8-168C-14-186-38-186-52-206C-48-176-20-160 8-154Z"/></g>
+      <g fill="var(--punta)"><path d="M82-112l8-20-24 12ZM-74-142l-8-20 24 12ZM76-178l7-19-22 11ZM-52-206l-6-17 19 9ZM10-180c-10-18-6-34 6-46 8 16 6 32-6 46Z"/></g>
+    </g>
+    <g id="g-frente">
+      <use href="#g-guadua" x="52" y="1010"/><use href="#g-guadua" transform="translate(118 1040) rotate(5) scale(.92)"/>
+      <use href="#g-guadua" transform="translate(1546 1020) rotate(-4)"/>
+      <g fill="var(--h1)"><use href="#g-hoja" transform="translate(-40 860) rotate(-52) scale(1.5)"/><use href="#g-hoja" transform="translate(-60 930) rotate(-18) scale(1.7)"/><use href="#g-hoja" transform="translate(1660 850) rotate(236) scale(1.55) "/><use href="#g-hoja" transform="translate(1680 940) rotate(196) scale(1.7)"/></g>
+      <g fill="var(--h2)"><use href="#g-hoja" transform="translate(40 960) rotate(-70) scale(1.15)"/><use href="#g-hoja" transform="translate(90 980) rotate(-24) scale(1.2)"/><use href="#g-hoja" transform="translate(1560 970) rotate(250) scale(1.2)"/><use href="#g-hoja" transform="translate(1520 990) rotate(205) scale(1.25)"/></g>
+      <use href="#g-heliconia" transform="translate(262 942) scale(1.15)"/><use href="#g-heliconia" transform="translate(330 960) scale(.8)"/>
+      <use href="#g-heliconia" transform="translate(1340 950) scale(1.05)"/>
+      <path fill="var(--h1)" d="M-200 920C40 866 180 900 300 912C420 924 460 872 540 902C580 917 590 870 620 920C640 884 660 896 668 924C720 896 760 930 840 926C880 900 892 872 900 916C930 874 950 892 954 920C1010 886 1040 924 1110 912C1200 896 1240 934 1330 908C1460 870 1600 884 1800 860V1200H-200Z"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="paisaje" aria-hidden="true">
+  <div class="cielo">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <path fill="#9ED0E4" d="M-200-200H1800V1100H-200Z"/>
+      <path fill="#B7DDE8" d="M-200 236C200 214 500 272 820 250C1140 228 1420 270 1800 232V1100H-200Z"/>
+      <path fill="#D3EBE7" d="M-200 344C180 368 460 318 800 340C1140 362 1420 322 1800 352V1100H-200Z"/>
+      <path fill="#F4ECCB" d="M-200 440C240 416 520 462 860 440C1180 420 1440 458 1800 436V1100H-200Z"/>
+    </svg>
+    <svg class="tarde-v" data-tarde viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <path fill="#514C87" d="M-200-200H1800V1100H-200Z"/>
+      <path fill="#97578B" d="M-200 172C200 150 500 208 820 186C1140 164 1420 206 1800 168V1100H-200Z"/>
+      <path fill="#E2725C" d="M-200 270C180 294 460 244 800 266C1140 288 1420 248 1800 278V1100H-200Z"/>
+      <path fill="#F5B968" d="M-200 368C240 344 520 390 860 368C1180 348 1440 386 1800 364V1100H-200Z"/>
+    </svg>
+    <svg class="noche-v solo-noche" data-noche viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <path fill="#0A1130" d="M-200-200H1800V1100H-200Z"/>
+      <path fill="#101A42" d="M-200 210C200 188 500 246 820 224C1140 202 1420 244 1800 206V1100H-200Z"/>
+      <path fill="#182654" d="M-200 330C180 354 460 304 800 326C1140 348 1420 308 1800 338V1100H-200Z"/>
+      <path fill="#22346A" d="M-200 440C240 416 520 462 860 440C1180 420 1440 458 1800 436V1100H-200Z"/>
+      <g fill="#F6EFD9">
+        <circle cx="70" cy="60" r="2"/><circle cx="160" cy="170" r="1.5"/><circle class="titila" cx="240" cy="90" r="3"/><circle cx="330" cy="40" r="1.5"/><circle cx="392" cy="210" r="2"/><circle class="titila" cx="470" cy="120" r="2.5"/><circle cx="540" cy="52" r="1.5"/><circle cx="604" cy="168" r="2.5"/><circle class="titila" cx="668" cy="86" r="2"/><circle cx="720" cy="30" r="2"/><circle cx="770" cy="138" r="1.5"/><circle class="titila" cx="826" cy="64" r="3"/><circle cx="880" cy="180" r="2"/><circle cx="930" cy="34" r="1.5"/><circle class="titila" cx="1004" cy="110" r="2.5"/><circle cx="1060" cy="196" r="1.5"/><circle cx="1122" cy="58" r="2"/><circle class="titila" cx="1210" cy="150" r="2"/><circle cx="1282" cy="80" r="3"/><circle cx="1350" cy="200" r="1.5"/><circle class="titila" cx="1424" cy="46" r="2"/><circle cx="1500" cy="130" r="2"/><circle cx="1566" cy="70" r="1.5"/><circle cx="120" cy="300" r="1.5"/><circle class="titila" cx="630" cy="262" r="2"/><circle cx="910" cy="276" r="1.5"/><circle cx="1470" cy="262" r="2"/><circle cx="286" cy="286" r="1.5"/>
+      </g>
+      <g id="luna"><path fill="#F6EFD9" d="M22-46A50 50 0 1 0 48 22A40 40 0 0 1 22-46Z"/></g>
+    </svg>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <g id="sol" style="transform:translate(1110px,170px)"><circle r="74" fill="#F9D77A" opacity=".5"/><circle r="52" fill="#F4B62F"/></g>
+      <g class="solo-dia" data-dia>
+        <g class="nube" fill="#FFFCF2"><path d="M236 150c4-22 30-30 46-20 8-30 56-36 70-6 22-12 48 2 46 24 16 0 26 8 28 18H214c0-10 8-16 22-16z"/></g>
+        <g class="nube" style="animation-delay:-28s" fill="#FFFCF2"><path d="M1268 86c4-16 22-22 34-14 6-22 42-26 52-4 16-9 36 2 34 18 12 0 20 6 21 13h-157c0-8 6-13 16-13z"/></g>
+        <path fill="none" stroke="#10251D" stroke-width="3" stroke-linecap="round" d="M980 196q12-12 24 0q12-12 24 0M1046 160q9-9 18 0q9-9 18 0"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="capa" data-capa="18" id="c-lejos">
+    <svg class="dia-v" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-lejos"/></svg>
+    <svg class="tarde-v" data-tarde viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-lejos"/></svg>
+    <svg class="noche-v" data-noche viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-lejos"/></svg>
+  </div>
+  <div class="capa" data-capa="40" id="c-medio">
+    <svg class="dia-v" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-medio"/></svg>
+    <svg class="tarde-v" data-tarde viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-medio"/></svg>
+    <svg class="noche-v" data-noche viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-medio"/></svg>
+  </div>
+  <div class="capa" data-capa="66" id="c-valle">
+    <svg class="dia-v" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-valle"/></svg>
+    <svg class="noche-v" data-noche viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-valle"/></svg>
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85">
+        <path class="onda" d="M1136 690h30"/><path class="onda" d="M1150 750h44"/><path class="onda" d="M1000 806h56"/><path class="onda" d="M880 824h40"/><path class="onda" d="M770 888h62"/><path class="onda" d="M850 920h44"/><path class="onda" d="M686 956h70"/><path class="onda" d="M1200 658h22"/>
+      </g>
+      <g class="solo-dia" data-dia fill="#FFFCF2"><circle class="humo" cx="958" cy="540" r="11"/><circle class="humo" cx="958" cy="540" r="11"/><circle class="humo" cx="958" cy="540" r="11"/></g>
+      <g class="luces" data-noche fill="#FFD56E">
+        <circle cx="787" cy="646" r="46" opacity=".18"/><circle cx="953" cy="646" r="46" opacity=".18"/><circle cx="870" cy="646" r="52" opacity=".18"/><circle cx="787" cy="703" r="34" opacity=".2"/><circle cx="953" cy="703" r="34" opacity=".2"/>
+      </g>
+      <g class="solo-noche luces" data-noche fill="#FFE58A">
+        <circle class="luciernaga" cx="700" cy="770" r="4"/><circle class="luciernaga" cx="742" cy="718" r="3"/><circle class="luciernaga" cx="1030" cy="742" r="4"/><circle class="luciernaga" cx="1080" cy="700" r="3"/><circle class="luciernaga" cx="640" cy="850" r="4"/><circle class="luciernaga" cx="1006" cy="866" r="3"/><circle class="luciernaga" cx="880" cy="780" r="3"/><circle class="luciernaga" cx="360" cy="760" r="4"/><circle class="luciernaga" cx="1290" cy="730" r="4"/><circle class="luciernaga" cx="520" cy="700" r="3"/><circle class="luciernaga" cx="1380" cy="820" r="3"/><circle class="luciernaga" cx="240" cy="820" r="3"/>
+      </g>
+    </svg>
+  </div>
+  <div class="capa" data-capa="120" id="c-frente">
+    <svg class="dia-v" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-frente"/></svg>
+    <svg class="noche-v" data-noche viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><use href="#g-frente"/></svg>
+  </div>
+</div>
+
+<header class="tope">
+  <p><b>Demo</b> <span>·</span> negocio ficticio</p>
+  <a href="../../">Volver a GeomatiX</a>
+</header>
+
+<main>
+<section class="momento portada" data-p="0" aria-labelledby="t-nombre">
+  <div class="portada__texto">
+    <h1 id="t-nombre"><span>Hostal</span> <strong>La Cordillera</strong></h1>
+    <p class="frase">Duerme cerca del río y sal temprano a caminar.</p>
+    <p class="intro">Habitaciones sencillas y salidas a senderos cerca de Pance, en Cali.</p>
+    <div class="botones">
+      <a class="btn" href="#reservar">Ver disponibilidad</a>
+      <button class="btn btn--hoja" type="button" popovertarget="aviso-wa">WhatsApp (demo)</button>
+    </div>
+  </div>
+</section>
+
+<section class="momento" data-p="0.2" aria-labelledby="t-caminata">
+  <article class="ficha">
+    <p class="ficha__cuando">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#F4B62F" d="M8 29a12 12 0 0124 0z"/><path stroke="#F4B62F" stroke-width="3" stroke-linecap="round" d="M20 8v5M7 14l4 4M33 14l-4 4M3 33h34"/></svg>
+      Por la mañana
+    </p>
+    <div class="ficha__cuerpo">
+      <h2 id="t-caminata">Caminata al río</h2>
+      <p>Con guía, medio día.</p>
+      <span class="valor">$45.000</span>
+      <svg class="dibujo" viewBox="0 0 400 150" role="img" aria-label="Dibujo de un sendero que baja hasta el río">
+        <path fill="#CDE9F0" d="M0 0h400v150H0z"/><path fill="#6F9DB6" d="M0 92L70 34l40 30 52-48 62 62 48-36 56 46 72-58v120H0z"/><path fill="#3D7F69" d="M0 96c60-30 120-10 180 4s150-32 220-10v60H0z"/><path fill="#63BBD0" d="M400 112c-70-4-96 12-150 14s-90-12-150 8-70 16-100 16h400z"/>
+        <path fill="none" stroke="#F4ECCB" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14" d="M22 142c40-30 96-6 128-30s18-38 62-40"/>
+        <path fill="#7A5134" d="M306 68h7v54h-7z"/><path fill="#FFFCF2" stroke="#10251D" stroke-width="2" d="M280 58h56l12 12-12 12h-56z"/><text x="286" y="75" font-size="17" font-weight="800" fill="#10251D">Al río</text>
+      </svg>
+      <p class="nota">Te enviamos la ubicación exacta para que llegues sin perderte.</p>
+    </div>
+  </article>
+</section>
+
+<section class="momento momento--der" data-p="0.4" aria-labelledby="t-sol">
+  <article class="ficha">
+    <p class="ficha__cuando">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="8" fill="#F4B62F"/><path stroke="#F4B62F" stroke-width="3" stroke-linecap="round" d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4"/></svg>
+      Al mediodía
+    </p>
+    <div class="ficha__cuerpo">
+      <h2 id="t-sol">Día de sol</h2>
+      <p>Zona verde y almuerzo.</p>
+      <span class="valor">$48.000</span>
+      <svg class="dibujo" viewBox="0 0 400 150" role="img" aria-label="Dibujo de una hamaca entre dos árboles y un plato de almuerzo">
+        <path fill="#FBE7AE" d="M0 0h400v150H0z"/><path fill="#7CB56A" d="M0 108c90-20 180 6 260-4s100-6 140 2v44H0z"/>
+        <path stroke="#7A5134" stroke-width="10" stroke-linecap="round" d="M46 132V46M236 132V40"/><g fill="#2F6B45"><circle cx="46" cy="36" r="28"/><circle cx="24" cy="52" r="18"/><circle cx="236" cy="30" r="30"/><circle cx="262" cy="46" r="18"/></g>
+        <path fill="#C4442F" d="M50 66c40 46 142 46 182 0-12 66-170 66-182 0z"/><path fill="none" stroke="#FFFCF2" stroke-width="4" d="M66 88c36 24 112 24 150 0"/>
+        <ellipse cx="320" cy="124" rx="56" ry="18" fill="#FFFCF2" stroke="#10251D" stroke-width="2"/><ellipse cx="304" cy="120" rx="18" ry="9" fill="#F4ECCB"/><ellipse cx="336" cy="119" rx="17" ry="8" fill="#8E3B24"/><path fill="#F4B62F" d="M308 130c8-8 24-8 30 0z"/>
+      </svg>
+    </div>
+  </article>
+</section>
+
+<section class="momento momento--centro" data-p="0.62" aria-labelledby="t-cuartos">
+  <div class="cuartos">
+    <h2 id="t-cuartos">Al caer la tarde</h2>
+    <div class="cuartos__rejilla">
+      <article class="ficha cuarto">
+        <div class="ficha__cuerpo">
+          <h3>Habitación doble</h3>
+          <p>Baño privado y desayuno.</p>
+          <span class="valor">$140.000 <small>la noche</small></span>
+          <svg class="dibujo" viewBox="0 0 400 170" role="img" aria-label="Dibujo de una cama doble con una ventana a la montaña">
+            <path fill="#F3D9B8" d="M0 0h400v170H0z"/><path fill="#514C87" d="M242 22h114v80H242z"/><path fill="#E2725C" d="M242 64h114v38H242z"/><path fill="#2A2F55" d="M242 102l36-44 24 24 22-30 32 40v10z"/><path fill="none" stroke="#7A5134" stroke-width="8" d="M242 22h114v80H242zM299 22v80"/>
+            <path fill="#7A5134" d="M36 62c0-14 10-22 24-22h132c14 0 24 8 24 22v88h-16v-16H52v16H36z"/><path fill="#FFFCF2" d="M48 90h156v36H48z"/><g fill="#fff" stroke="#10251D" stroke-width="2"><rect x="58" y="72" width="60" height="26" rx="10"/><rect x="134" y="72" width="60" height="26" rx="10"/></g><path fill="#2E7D5B" d="M44 100h164v36H44z"/><path fill="#F4B62F" d="M44 100h164v11H44z"/><path fill="#245F47" d="M44 130h164v6H44z"/>
+            <path fill="#8A6A4A" d="M0 148h400v22H0z"/><path fill="#B9533A" d="M280 120h34l-5 30h-24z"/><path fill="#2F6B45" d="M297 122c-30-6-30-34-30-34 18 2 28 12 30 26 0-18 8-36 28-40 0 0 0 38-28 48z"/>
+          </svg>
+        </div>
+      </article>
+      <article class="ficha cuarto">
+        <div class="ficha__cuerpo">
+          <h3>Cama en habitación compartida</h3>
+          <p>Casillero y desayuno.</p>
+          <span class="valor">$55.000 <small>la noche</small></span>
+          <svg class="dibujo" viewBox="0 0 400 170" role="img" aria-label="Dibujo de un camarote y un casillero">
+            <path fill="#DCE7D2" d="M0 0h400v170H0z"/><path fill="#7A5134" d="M48 14h12v136H48zM226 14h12v136h-12zM60 60h166v10H60zM60 122h166v10H60z"/><path fill="#FFFCF2" d="M60 42h166v18H60zM60 104h166v18H60z"/><path fill="#C4442F" d="M118 38h108v22H118z"/><path fill="#1B6474" d="M118 100h108v22H118z"/><path fill="#fff" stroke="#10251D" stroke-width="2" d="M66 30h36c6 0 8 14 0 14H66c-8 0-6-14 0-14zM66 92h36c6 0 8 14 0 14H66c-8 0-6-14 0-14z"/><path stroke="#7A5134" stroke-width="5" d="M248 34v114M270 34v114M248 54h22M248 76h22M248 98h22M248 120h22"/>
+            <path fill="#2E7D5B" d="M300 36h60v114h-60z"/><path stroke="#10251D" stroke-width="2" fill="none" d="M300 93h60M312 50h36M312 58h36M312 108h36M312 116h36"/><circle cx="348" cy="78" r="4" fill="#F4B62F"/><circle cx="348" cy="134" r="4" fill="#F4B62F"/><path fill="#8A6A4A" d="M0 148h400v22H0z"/>
+          </svg>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="momento momento--centro anochece" data-p="0.93" aria-labelledby="t-noche">
+  <div class="anochece__texto">
+    <h2 id="t-noche">Cae la noche en Pance</h2>
+    <p>Luz encendida, río cerca y desayuno incluido en todas las habitaciones.</p>
+    <a class="btn" href="#reservar">Mirar las fechas</a>
+  </div>
+</section>
+
+<section class="momento momento--centro" id="reservar" data-p="0.97" aria-labelledby="t-reserva">
+  <div class="ficha ficha--noche">
+    <p class="ficha__cuando">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#F6EFD9" d="M25 6a15 15 0 1 0 9 23A13 13 0 0 1 25 6z"/></svg>
+      Y por la noche, a dormir
+    </p>
+    <div class="ficha__cuerpo">
+      <h2 id="t-reserva">Mira las fechas</h2>
+      <p>La disponibilidad es simulada: es una demo y no hay cupos reales.</p>
+      <noscript><p><strong>El calendario de muestra necesita JavaScript. Habitación doble: $140.000 la noche. Cama compartida: $55.000 la noche.</strong></p></noscript>
+
+      <div class="reserva" id="reserva" hidden style="margin-top:1.25rem">
+        <div>
+          <fieldset>
+            <legend>Tipo de habitación</legend>
+            <div class="tipos">
+              <label class="tipo"><input type="radio" name="cuarto" value="doble" data-precio="140000" data-nombre="Habitación doble" checked><span>Doble<small>$140.000 la noche</small></span></label>
+              <label class="tipo"><input type="radio" name="cuarto" value="compartida" data-precio="55000" data-nombre="Cama compartida"><span>Cama compartida<small>$55.000 la noche</small></span></label>
+            </div>
+          </fieldset>
+          <p id="ayuda-mes" role="status">Toca el día de llegada y luego el de salida.</p>
+          <div class="mes" id="mes" role="group" aria-label="Calendario de muestra" aria-describedby="ayuda-mes" style="margin-top:.75rem"></div>
+          <p class="leyenda" aria-hidden="true"><span><i></i>libre</span><span><i class="l-ocu"></i>ocupado</span><span><i class="l-sel"></i>tu estadía</span></p>
+        </div>
+
+        <div class="cuenta">
+          <h3>Tu estadía</h3>
+          <dl aria-live="polite">
+            <div><dt>Llegada</dt><dd id="r-llega">sin elegir</dd></div>
+            <div><dt>Salida</dt><dd id="r-sale">sin elegir</dd></div>
+            <div><dt>Noches</dt><dd id="r-noches">0</dd></div>
+          </dl>
+          <label class="extra"><input type="checkbox" id="extra"><span>Sumar la caminata al río ($45.000)</span></label>
+          <p class="total"><span>Estimado</span> <output id="r-total" aria-live="polite">$0</output></p>
+          <button class="btn" type="button" id="preguntar" popovertarget="aviso-fechas" disabled>Preguntar (demo)</button>
+          <p class="aclara">Preguntas por fechas y te respondemos por WhatsApp. Aquí no se envía nada.</p>
+        </div>
+      </div>
+
+      <div class="antes">
+        <div>
+          <h3>Antes de venir</h3>
+          <details open><summary>¿Aceptan mascotas?</summary><p>Sí, en las habitaciones del primer piso. Avísanos al reservar.</p></details>
+          <details><summary>¿Hay parqueadero?</summary><p>Sí, para huéspedes y sin costo.</p></details>
+        </div>
+        <div>
+          <h3>Cómo llegar</h3>
+          <ul>
+            <li><strong>Vía a Pance, kilómetro 4</strong></li>
+            <li>Barrio Pance, Cali</li>
+            <li>Recepción todos los días, de 7:00 a. m. a 9:00 p. m.</li>
+          </ul>
+          <div class="botones"><button class="btn btn--hoja" type="button" popovertarget="aviso-wa">WhatsApp (demo)</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Hostal La Cordillera es un negocio ficticio. Página de muestra de GeomatiX.</p>
+  <a href="../../">Volver al sitio de GeomatiX</a>
+</footer>
+
+<div class="reloj">
+  <output id="momento-txt" for="hora">Mañana</output>
+  <input type="range" id="hora" min="0" max="100" value="0" aria-label="Hora del paisaje, de la mañana a la noche">
+  <button type="button" id="pausa" aria-label="Pausar el movimiento del paisaje">
+    <svg class="ic-pausa" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>
+    <svg class="ic-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 2l12 7-12 7z"/></svg>
+  </button>
+</div>
+
+<div class="aviso" id="aviso-wa" popover>
+  <h2>Esto es una demo</h2>
+  <p>No se abre ningún chat. En la página de un negocio real, este botón abriría WhatsApp con este mensaje:</p>
+  <blockquote>Hola, vi la página de Hostal La Cordillera y quiero más información.</blockquote>
+  <button class="btn" type="button" popovertarget="aviso-wa" popovertargetaction="hide">Entendido</button>
+</div>
+<div class="aviso" id="aviso-fechas" popover>
+  <h2>Esto es una demo</h2>
+  <p>No se envió nada. En la página de un negocio real, se abriría WhatsApp con este mensaje:</p>
+  <blockquote id="mensaje-fechas"></blockquote>
+  <button class="btn" type="button" popovertarget="aviso-fechas" popovertargetaction="hide">Entendido</button>
+</div>
+
+<script>
+(() => {
+  const d = document, raiz = d.documentElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = id => d.getElementById(id);
+  const todos = s => [...d.querySelectorAll(s)];
+
+  /* ---------- El día: el scroll (o el control) mueve la hora ---------- */
+  const capas = todos('[data-capa]'), tarde = todos('[data-tarde]'), noche = todos('[data-noche]'), dia = todos('[data-dia]');
+  const sol = $('sol'), luna = $('luna'), rango = $('hora'), texto = $('momento-txt'), tema = d.querySelector('meta[name="theme-color"]');
+  const momentos = todos('[data-p]');
+  let puntos = [], medio = 720, pedido = false, manual = null;
+  const lim = x => Math.min(1, Math.max(0, x));
+  const suave = (a, b, x) => { const t = lim((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  function medir() {
+    puntos = momentos.map((m, i) => ({ y: i ? m.offsetTop + Math.min(m.offsetHeight, innerHeight) / 2 : innerHeight / 2, p: +m.dataset.p }));
+    medio = Math.min(800, innerWidth / innerHeight * 450);   // mitad del ancho visible, en unidades del dibujo
+    pintar();
+  }
+  function horaDelScroll() {
+    const y = scrollY + innerHeight / 2;
+    if (y <= puntos[0].y) return puntos[0].p;
+    for (let i = 1; i < puntos.length; i++) {
+      const a = puntos[i - 1], b = puntos[i];
+      if (y <= b.y) return a.p + (b.p - a.p) * (y - a.y) / (b.y - a.y);
+    }
+    return lim(puntos[puntos.length - 1].p + (y - puntos[puntos.length - 1].y) / innerHeight * .1);
+  }
+  function pintar() {
+    pedido = false;
+    const p = manual ?? horaDelScroll();
+    const n = suave(.66, .88, p), t = suave(.42, .62, p) * (1 - suave(.74, .9, p));
+    tarde.forEach(e => e.style.opacity = t);
+    noche.forEach(e => e.style.opacity = n);
+    dia.forEach(e => e.style.opacity = 1 - suave(.5, .7, p));
+    const q = quieto.matches ? 0 : p;
+    capas.forEach(c => c.style.transform = `translate3d(0,${-q * c.dataset.capa}px,0)`);
+    // el sol sube, cruza y se esconde detrás de la montaña; la luna sale después
+    const k = lim(p / .68);
+    const sx = 800 + medio * (.5 - .75 * (quieto.matches ? 0 : k));
+    const alto = medio < 360 ? 82 : 190;            // en celular el sol pasa por encima del título
+    const sy = quieto.matches ? alto - 20 : alto - Math.sin(Math.PI * k) * (alto - 80) * .8 + suave(.45, .7, p) * 380;
+    sol.style.transform = `translate(${sx}px,${sy}px)`;
+    sol.style.opacity = 1 - suave(.66, .74, p);
+    const luz = medio < 360 ? 100 : 140;
+    luna.style.transform = `translate(${800 + medio * .55}px,${quieto.matches ? luz : luz + (1 - n) * 220}px)`;
+    raiz.classList.toggle('es-noche', n > .45);
+    raiz.classList.toggle('es-dia', n < .1);
+    tema.content = n > .5 ? '#0A1130' : t > .5 ? '#514C87' : '#9ED0E4';
+    const nombre = p < .3 ? 'Mañana' : p < .52 ? 'Mediodía' : p < .76 ? 'Tarde' : 'Noche';
+    texto.textContent = nombre;
+    rango.setAttribute('aria-valuetext', nombre);
+    if (manual === null) rango.value = Math.round(p * 100);
+  }
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+  // al hacer scroll manda otra vez la página
+  addEventListener('scroll', () => { manual = null; pedir(); }, { passive: true });
+  addEventListener('resize', medir);
+  addEventListener('load', medir);
+  quieto.addEventListener('change', medir);
+  rango.addEventListener('input', () => { manual = rango.value / 100; pedir(); });
+
+  d.addEventListener('visibilitychange', () => raiz.classList.toggle('oculta', d.hidden));
+  const pausa = $('pausa');
+  pausa.addEventListener('click', () => {
+    const p = raiz.classList.toggle('quieto');
+    pausa.setAttribute('aria-label', p ? 'Reanudar el movimiento del paisaje' : 'Pausar el movimiento del paisaje');
+  });
+
+  /* ---------- Disponibilidad simulada ---------- */
+  const mes = $('mes'), preguntar = $('preguntar'), extra = $('extra');
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const LARGO = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const SEM = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const inicio = new Date(hoy); inicio.setDate(hoy.getDate() - (hoy.getDay() + 6) % 7);
+  const fechas = Array.from({ length: 35 }, (_, i) => { const x = new Date(inicio); x.setDate(inicio.getDate() + i); return x; });
+  const huella = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h; };
+  const pesos = n => '$' + n.toLocaleString('es-CO');
+  const tipo = () => d.querySelector('input[name="cuarto"]:checked');
+  let llega = null, sale = null, foco = fechas.findIndex(x => +x === +hoy);
+
+  const estado = i => fechas[i] < hoy ? 'pasado' : huella(tipo().value + fechas[i].toDateString()) % 10 < 3 ? 'ocupado' : '';
+
+  mes.innerHTML = ['lun','mar','mié','jue','vie','sáb','dom'].map(x => `<b aria-hidden="true">${x}</b>`).join('') +
+    fechas.map((x, i) => `<button type="button" class="dia" data-i="${i}">${x.getDate()}<i>${MES[x.getMonth()]}</i></button>`).join('');
+  const botones = [...mes.querySelectorAll('.dia')];
+
+  function calendario() {
+    botones.forEach((b, i) => {
+      const e = estado(i), punta = i === llega || i === sale, dentro = llega !== null && sale !== null && i > llega && i < sale;
+      if (e && !punta) b.dataset.estado = e; else delete b.dataset.estado;
+      b.classList.toggle('punta', punta);
+      b.classList.toggle('en-rango', dentro);
+      b.setAttribute('aria-pressed', punta);
+      b.setAttribute('aria-disabled', e === 'pasado' || (e === 'ocupado' && !punta));
+      b.tabIndex = i === foco ? 0 : -1;
+      const x = fechas[i];
+      b.setAttribute('aria-label', `${SEM[(x.getDay() + 6) % 7]} ${x.getDate()} de ${LARGO[x.getMonth()]}${e ? ', ' + e : ', libre'}${i === llega ? ', llegada' : i === sale ? ', salida' : ''}`);
+    });
+  }
+  const corta = i => `${fechas[i].getDate()} ${MES[fechas[i].getMonth()]}`;
+  const larga = i => `${fechas[i].getDate()} de ${LARGO[fechas[i].getMonth()]}`;
+  function cuenta() {
+    const noches = llega !== null && sale !== null ? sale - llega : 0;
+    const total = noches * +tipo().dataset.precio + (noches && extra.checked ? 45000 : 0);
+    $('r-llega').textContent = llega === null ? 'sin elegir' : corta(llega);
+    $('r-sale').textContent = sale === null ? 'sin elegir' : corta(sale);
+    $('r-noches').textContent = noches;
+    $('r-total').textContent = pesos(total);
+    preguntar.disabled = !noches;
+    if (noches) $('mensaje-fechas').textContent =
+      `Hola, vi la página de Hostal La Cordillera y quiero saber si hay ${tipo().dataset.nombre.toLowerCase()} del ${larga(llega)} al ${larga(sale)} (${noches} ${noches === 1 ? 'noche' : 'noches'})${extra.checked ? ', con caminata al río' : ''}.`;
+  }
+  const ayuda = $('ayuda-mes');
+  function elegir(i) {
+    if (fechas[i] < hoy) return;
+    // la salida puede caer en un día ocupado: esa noche ya no se duerme ahí
+    const sigue = llega !== null && sale === null && i > llega;
+    const libreHasta = sigue && botones.slice(llega, i).every((_, k) => !estado(llega + k));
+    if (libreHasta) { sale = i; ayuda.textContent = 'Listo. Toca otro día libre para cambiar las fechas.'; }
+    else if (!estado(i)) {
+      llega = i; sale = null;
+      ayuda.textContent = sigue ? 'En medio hay noches ocupadas: empezamos desde este día. Elige la salida.' : 'Ahora toca el día de salida.';
+    } else { ayuda.textContent = 'Esa noche está ocupada. Elige un día libre.'; return; }
+    calendario(); cuenta();
+  }
+  mes.addEventListener('click', e => { const b = e.target.closest('.dia'); if (b) { foco = +b.dataset.i; elegir(foco); calendario(); } });
+  mes.addEventListener('keydown', e => {
+    const paso = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    if (!paso) return;
+    e.preventDefault();
+    foco = Math.min(34, Math.max(0, foco + paso));
+    calendario(); botones[foco].focus();
+  });
+  d.querySelectorAll('input[name="cuarto"]').forEach(r => r.addEventListener('change', () => { llega = sale = null; ayuda.textContent = 'Toca el día de llegada y luego el de salida.'; calendario(); cuenta(); }));
+  extra.addEventListener('change', cuenta);
+
+  $('reserva').hidden = false;
+  calendario(); cuenta(); medir();
+})();
+</script>
+</body>
+</html>
