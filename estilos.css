@@ -884,6 +884,7 @@ details.filtro__mas[open] > summary { margin-bottom: var(--s-3); }
   .hoja-a4 .cv__h2 { font-size: 11pt; }
   .hoja-a4 .proy h3 { font-size: 10pt; }
   .hoja-a4 .proy .cv__dato, .hoja-a4 .cv__lateral dt { font-size: 8.5pt; }
+  .hoja-a4 .cv__lateral { gap: 4mm; }
   .cv__cab { gap: 4mm; padding-bottom: 3mm; }
   .cv__cab { grid-template-columns: minmax(0, 1fr) auto; }
   .cv__mapa { display: block; width: 24mm; }
